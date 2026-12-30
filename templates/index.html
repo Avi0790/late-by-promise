@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late by Promise: Olist deliveries</title>
+<style>
+@font-face{font-family:"Archivo Variable";font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,[[font]]) format("woff2")}
+:root{color-scheme:light;--ink:#10264f;--soft:#4c5d7e;--line:#d5dce8;--tint:#eef3fb;--post:#ffd028;--blue:#2a6fdb;--orange:#f47230;--green:#00a383}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:var(--post);padding:52px 0 0}
+h1{font-size:clamp(34px,5.6vw,64px);line-height:1.02;font-weight:800;font-stretch:80%;letter-spacing:-.01em;margin:0 0 20px;max-width:17ch;text-wrap:balance}
+header p{max-width:60ch;margin:0 0 8px}
+header .chart{margin-top:20px}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:750;font-stretch:85%;margin:0 0 14px;max-width:26ch;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}p{max-width:68ch;margin:0 0 14px}.note{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px}.two>*{min-width:0}
+@media(max-width:760px){.two{grid-template-columns:1fr}header{padding-top:32px}section{padding:42px 0}}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px "Archivo Variable",Archivo,Arial,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 10px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.tool{background:var(--tint);border-radius:6px;padding:24px;margin:24px 0}
+.tool label{display:block;font-weight:650;margin-bottom:8px}input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}.out b{display:block;font-size:34px;font-weight:800;font-stretch:80%;line-height:1.1;font-variant-numeric:tabular-nums}
+.out span{font-size:15px}@media(max-width:560px){.out{grid-template-columns:1fr}.out div{display:flex;gap:12px;align-items:baseline}.tool{padding:18px}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:650}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:7px 10px;border-radius:4px;font-size:14px;line-height:1.35;max-width:240px;opacity:0}
+li{max-width:68ch;margin-bottom:8px}a{color:#1d56b0}footer{padding:32px 0 60px;font-size:15px;color:var(--soft)}
+</style></head><body>
+<header><div class="w"><h1>Promised in [[promised0]] days. Arrived in [[actual0]]. Still late for 1 order in [[one_in]].</h1>
+<p>Olist, a Brazilian marketplace, padded its delivery dates by about 12 days and still missed [[late]] of them. This project uses [[orders]] real orders to ask where the time goes, what lateness costs in reviews, and whether a better date can be promised.</p>
+<div class="chart" id="hist"></div></div></header>
+<main class="w">
+<section><h2>A model could promise [[saved]] days less at the same late rate</h2>
+<p>For each month from March to August 2018, a model learned only from earlier orders and set a date for [[test_n]] new ones. A date is always a trade: promise more days and fewer orders are late.</p>
+<div class="tool"><label for="r">Orders allowed to be late: <span id="rv"></span></label><input type="range" id="r" min="2.5" max="15" step="0.1"><div class="out" id="out" aria-live="polite"></div></div>
+<div class="key"><span><i style="background:var(--blue)"></i>Model for each order</span><span><i style="background:var(--green)"></i>Simple table by state</span><span><i style="background:var(--orange)"></i>Olist's dates, all moved by the same days</span></div>
+<div id="curve"></div>
+<p style="margin-top:20px">At Olist's own late rate of [[o_late]], the model promises [[m_days]] days on average against [[o_days]]. The saving is [[saved]] days, with a 95% range of [[s_lo]] to [[s_hi]]. A simple table by state reaches only [[t_days]], so the detail in the model matters.</p>
+<h3>Where it falls short</h3>
+<p>The model did not see the March 2018 delays coming: [[march_m]] of its orders would have been late, against [[march_o]] for Olist. Much of the gain comes from June, when Olist promised [[june_o]] days and the model [[june_m]]. Leaving out any one month moves the saving between [[one_lo]] and [[one_hi]] days.</p>
+<details><summary>Results by month and by state</summary><p class="note">The model is shown at one setting, the one closest to Olist's late rate over the whole test period.</p><div class="scroll" id="months"></div><br><div class="scroll" id="states"></div></details></section>
+<section><h2>Most of the delay happens after the seller has shipped</h2>
+<p>In [[carrier_share]] of late orders the seller handed the parcel over in time. In [[seller_share]] the seller missed the limit first.</p>
+<p>The sellers who do cause delays are few. [[flagged]] of [[sellers]] sellers miss the handover limit at more than twice the average rate of [[miss_mean]], with 95% certainty. They ship [[fl_orders]] of the orders and cause [[fl_missed]] of the missed handovers.</p>
+<p class="note">Ranking by the raw rate would flag [[naive]] sellers. [[naive_small]] of those have fewer than five orders, so one bad day puts them on the list. Here each rate is pulled toward the average until there is enough evidence.</p>
+<details><summary>The 12 sellers with the most missed handovers</summary><div class="scroll" id="sellers"></div></details></section>
+<section><h2>For late orders, the survey usually beats the parcel</h2>
+<p>[[low_late]] of late orders get one or two stars, against [[low_ok]] of the others. Part of that comes from timing. Olist sends the survey about [[sent_days]] days after the promised date, even if nothing has arrived. For late orders, [[sent_share]] of surveys were sent by the day of arrival.</p>
+<div class="two"><div><h3>Average stars by arrival</h3><div id="score"></div></div>
+<div><h3>Same delay, different survey time</h3><div class="key"><span><i style="background:var(--blue)"></i>Sent after arrival</span><span><i style="background:var(--orange)"></i>Sent by the day of arrival</span></div><div id="survey"></div></div></div>
+<p style="margin-top:20px">Among orders one to four days late, a survey sent by the day of arrival scores [[gap]] stars lower (95% range [[gap_lo]] to [[gap_hi]], [[gap_n]] reviews), comparing the same delay, state and month. Customers do not choose when it is sent, which makes this fairer than comparing when they answered. It is still not an experiment.</p></section>
+<section><h2>Do late customers stay away? The data cannot say</h2>
+<p>[[rep_late]] of customers with a late first order bought again within 180 days, against [[rep_ok]] of the others. After adjusting for state, month and order value, the odds ratio is [[rep_or]], with a range of [[rep_lo]] to [[rep_hi]] (p&nbsp;=&nbsp;[[rep_p]]). That fits a real loss and it fits no effect.</p>
+<p>Few customers return at all, so [[rep_n]] late first orders are not enough to settle it.</p></section>
+<section><h2>What I would do with this</h2><ol>
+<li>Send the survey after the parcel arrives, or ask about the delay separately. Test it on half of the orders first.</li>
+<li>Run the model's dates beside the current ones for a month, with an alert when late orders rise, because it did not foresee March 2018.</li>
+<li>Talk to the [[flagged]] flagged sellers about handover, starting with those with the most missed limits.</li>
+<li>Look at the carrier routes next. That is where most late orders lose their time.</li></ol>
+<h3>What the data cannot show</h3>
+<p>The orders are a sample from 2017 and 2018. There are no costs or margins, so nothing here is stated in money. Carrier names are missing. Only delivered orders are included. The model assumes that the seller's handover limit is known at checkout; without it the saving is [[nohand]] days.</p></section></main>
+<footer class="w">Data: Olist, published at <a href="https://github.com/olist/work-at-olist-data">github.com/olist/work-at-olist-data</a> under the MIT License. Analysis by Avinaya Khadka. Not affiliated with Olist.</footer>
+<div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),C={model:'#2a6fdb',state:'#00a383',olist:'#f47230'},pc=(v,d=1)=>(100*v).toFixed(d)+'%';
+const T=(x,y,s,a='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg>`;
+const narrow=innerWidth<620;
+function draw(){
+ {const W=narrow?380:1030,H=narrow?240:290,b=H-34,mx=Math.max(...D.hist.map(d=>d.orders)),bw=W/51,x=d=>(d+30)*bw;let s='';
+ D.hist.forEach(d=>{const h=d.orders/mx*(b-46),k=d.days_after_promise,L=k>0;s+=`<rect x="${x(k)+.8}" y="${b-h}" width="${bw-1.6}" height="${h}" fill="${L?'#b3261e':'#10264f'}"/><rect x="${x(k)}" y="30" width="${bw}" height="${b-30}" fill="transparent" data-t="${d.orders.toLocaleString('en-US')} orders, ${k==0?'on the promised day':Math.abs(k)+(k==-30||k==20?' or more':'')+' days '+(k<0?'early':'late')}"/>`});
+ const px=x(1);s+=`<line x1="${px}" x2="${px}" y1="24" y2="${b}" stroke="#10264f" stroke-width="2"/>`+T(px-8,20,'On time or early','end')+T(px+8,20,narrow?'Late':'Late: [[late]]','start');
+ [-30,-20,-10,0,10,20].forEach(k=>s+=T(x(k)+bw/2,H-12,k==0?'promised':k<0?-k+(k==-30?'+':'')+(narrow?'':' days early'):k+(k==20?'+':'')+(narrow?'':' days late'),k==-30?'start':k==20?'end':'middle'));
+ $('hist').innerHTML=svg(W,H,s,'Orders by days before or after the promised date')}
+ curve();
+ {const W=460,rows=D.score,h=34;let s='';rows.forEach((r,i)=>{const y=i*h+4,w=r.avg_score/5*230,l=r.arrival.slice(3);s+=T(0,y+17,l[0].toUpperCase()+l.slice(1),'start')+`<rect x="170" y="${y}" width="${w}" height="24" rx="3" fill="${C.model}" data-t="${r.reviews.toLocaleString('en-US')} reviews, ${pc(r.one_star_share,0)} with one star"/>`+T(178+w,y+17,r.avg_score.toFixed(2),'start')});$('score').innerHTML=svg(W,rows.length*h,s,'Average stars by days early or late')}
+ {const W=460,H=230,b=196,y=v=>b-v/5*170;let s='';[1,2,3,4,5].forEach(v=>s+=`<line x1="24" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#d5dce8"/>`+T(12,y(v)+5,v,'middle','s'));
+ D.survey.forEach(r=>{const x=34+(r.days_late-1)*108+(r.sent_first?44:0);s+=`<rect x="${x}" y="${y(r.score)}" width="42" height="${b-y(r.score)}" fill="${r.sent_first?C.olist:C.model}" data-t="${r.reviews} reviews"/>`+T(x+21,y(r.score)-6,r.score.toFixed(1))});
+ [1,2,3,4].forEach(k=>s+=T(34+(k-1)*108+43,218,k+(k>1?' days':' day')+' late'));$('survey').innerHTML=svg(W,H,s,'Average stars by days late and survey time')}
+}
+const at=(c,l)=>{c=[...c].sort((a,b)=>a.late-b.late);if(l<c[0].late||l>c.at(-1).late)return null;for(let i=1;i<c.length;i++)if(l<=c[i].late){const a=c[i-1],b=c[i];return a.days+(b.days-a.days)*(l-a.late)/(b.late-a.late)}};
+function curve(){const l=+$('r').value/100,W=narrow?380:1030,H=narrow?300:360,L=40,B=H-48,X=v=>L+(v-.02)/.14*(W-L-12),Y=v=>B-(v-14)/20*(B-14);let s='';
+ [15,20,25,30].forEach(v=>s+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d5dce8"/>`+T(L-8,Y(v)+5,v,'end','s'));(narrow?[.04,.08,.12,.16]:[.02,.04,.06,.08,.1,.12,.14,.16]).forEach(v=>s+=T(X(v)-(v==.16?10:0),B+20,pc(v,0),'middle','s'));
+ s+=T((L+W)/2,H-6,'Orders late','middle','s')+T(L,8,'Average days promised','start','s')+`<line x1="${X(l)}" x2="${X(l)}" y1="14" y2="${B}" stroke="#10264f" stroke-dasharray="4 4"/>`;
+ for(const n of['olist','state','model']){const p=[];for(let v=.02;v<=.1601;v+=.001){const d=at(D.curves[n],v);if(d!=null&&d<=34)p.push(X(v).toFixed(1)+','+Y(d).toFixed(1))}s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${C[n]}" stroke-width="2.5"/>`;const d=at(D.curves[n],l);if(d!=null)s+=`<circle cx="${X(l)}" cy="${Y(d)}" r="5" fill="${C[n]}" stroke="#fff" stroke-width="2"/>`}
+ const o=D.olist;s+=`<circle cx="${X(o.late)}" cy="${Y(o.days)}" r="8" fill="none" stroke="#10264f" stroke-width="2"/>`+T(X(o.late)+12,Y(o.days)-10,'What Olist did','start');$('curve').innerHTML=svg(W,H,s,'Average days promised against share of late orders for three methods');
+ $('rv').textContent=pc(l);$('out').innerHTML=[['model','Model'],['state','Table by state'],['olist',"Olist's dates, moved"]].map(([k,n])=>{const d=at(D.curves[k],l);return`<div><b>${d==null?'–':d.toFixed(1)}</b><span>days promised<br>${n}</span></div>`}).join('')}
+const table=(h,r)=>`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const hd=['Orders','Olist: days','Olist: late','Model: days','Model: late'],rw=x=>[x.orders.toLocaleString('en-US'),x.olist_days.toFixed(1),pc(x.olist_late),x.model_days.toFixed(1),pc(x.model_late)];
+$('months').innerHTML=table(['Month',...hd],D.months.map(x=>[x.month,...rw(x)]));$('states').innerHTML=table(['State',...hd],D.states.map(x=>[x.customer_state,...rw(x)]));
+$('sellers').innerHTML=table(['Seller ID','Orders','Missed handovers','Raw rate','Adjusted rate','Late orders'],D.sellers.map(x=>[x.seller,x.n,x.k,pc(x.raw),pc(x.rate),x.late]));
+$('r').value=(100*D.olist.late).toFixed(1);$('r').oninput=curve;draw();
+const tip=$('tip');addEventListener('pointermove',e=>{const t=e.target.dataset?.t;tip.style.opacity=t?1:0;if(t){tip.textContent=t;tip.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';tip.style.top=e.clientY+16+'px'}});
+</script></body></html>

@@ -1,0 +1,23 @@
+name: Build from the published data and test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env: {OLIST_DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/olist", OMP_NUM_THREADS: "1"}
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: olist}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt && playwright install --with-deps chromium
+      - run: ruff check .
+      - run: python src/load.py
+      - run: python src/findings.py
+      - run: python src/promise_model.py
+      - run: python src/build.py
+      - run: pytest -q

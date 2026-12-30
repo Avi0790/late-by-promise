@@ -1,0 +1,965 @@
+{
+ "sql": {
+  "01_monthly_lateness": {
+   "question": "How often are orders late, and how much slack is in the promise?",
+   "limit": "November 2017 is Black Friday. The February and March 2018 peak has no explanation in the data.",
+   "rows": [
+    {
+     "month": "2017-01",
+     "orders": 750,
+     "late_rate": 0.0293,
+     "avg_promised_days": 40.2,
+     "avg_actual_days": 12.8
+    },
+    {
+     "month": "2017-02",
+     "orders": 1653,
+     "late_rate": 0.0296,
+     "avg_promised_days": 32.5,
+     "avg_actual_days": 13.3
+    },
+    {
+     "month": "2017-03",
+     "orders": 2546,
+     "late_rate": 0.0456,
+     "avg_promised_days": 25.4,
+     "avg_actual_days": 13.0
+    },
+    {
+     "month": "2017-04",
+     "orders": 2303,
+     "late_rate": 0.0656,
+     "avg_promised_days": 28.0,
+     "avg_actual_days": 15.0
+    },
+    {
+     "month": "2017-05",
+     "orders": 3545,
+     "late_rate": 0.0299,
+     "avg_promised_days": 24.9,
+     "avg_actual_days": 11.4
+    },
+    {
+     "month": "2017-06",
+     "orders": 3135,
+     "late_rate": 0.0303,
+     "avg_promised_days": 24.7,
+     "avg_actual_days": 12.0
+    },
+    {
+     "month": "2017-07",
+     "orders": 3872,
+     "late_rate": 0.0279,
+     "avg_promised_days": 24.0,
+     "avg_actual_days": 11.5
+    },
+    {
+     "month": "2017-08",
+     "orders": 4193,
+     "late_rate": 0.0291,
+     "avg_promised_days": 24.1,
+     "avg_actual_days": 11.0
+    },
+    {
+     "month": "2017-09",
+     "orders": 4150,
+     "late_rate": 0.0439,
+     "avg_promised_days": 23.1,
+     "avg_actual_days": 11.7
+    },
+    {
+     "month": "2017-10",
+     "orders": 4478,
+     "late_rate": 0.0418,
+     "avg_promised_days": 23.7,
+     "avg_actual_days": 11.7
+    },
+    {
+     "month": "2017-11",
+     "orders": 7288,
+     "late_rate": 0.124,
+     "avg_promised_days": 23.2,
+     "avg_actual_days": 15.1
+    },
+    {
+     "month": "2017-12",
+     "orders": 5513,
+     "late_rate": 0.0746,
+     "avg_promised_days": 28.3,
+     "avg_actual_days": 15.3
+    },
+    {
+     "month": "2018-01",
+     "orders": 7069,
+     "late_rate": 0.057,
+     "avg_promised_days": 26.9,
+     "avg_actual_days": 14.0
+    },
+    {
+     "month": "2018-02",
+     "orders": 6555,
+     "late_rate": 0.1413,
+     "avg_promised_days": 25.2,
+     "avg_actual_days": 16.9
+    },
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "late_rate": 0.1896,
+     "avg_promised_days": 22.7,
+     "avg_actual_days": 16.2
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "late_rate": 0.045,
+     "avg_promised_days": 24.3,
+     "avg_actual_days": 11.4
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "late_rate": 0.0656,
+     "avg_promised_days": 23.5,
+     "avg_actual_days": 11.3
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "late_rate": 0.0116,
+     "avg_promised_days": 28.4,
+     "avg_actual_days": 9.2
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "late_rate": 0.0338,
+     "avg_promised_days": 20.3,
+     "avg_actual_days": 8.9
+    },
+    {
+     "month": "2018-08",
+     "orders": 6351,
+     "late_rate": 0.0619,
+     "avg_promised_days": 15.8,
+     "avg_actual_days": 7.7
+    }
+   ]
+  },
+  "02_who_was_late": {
+   "question": "When an order is late, did the seller or the carrier lose the time?",
+   "limit": "'Seller' means handed to the carrier after the seller's own limit. Both can contribute; the seller is named first.",
+   "rows": [
+    {
+     "situation": "Seller on time, late afterwards",
+     "late_orders": 4719,
+     "share_of_late_orders": 0.7226
+    },
+    {
+     "situation": "Seller missed the handover limit",
+     "late_orders": 1811,
+     "share_of_late_orders": 0.2773
+    },
+    {
+     "situation": "Unknown",
+     "late_orders": 1,
+     "share_of_late_orders": 0.0002
+    }
+   ]
+  },
+  "03_score_by_days_late": {
+   "question": "How does the review score change with each day of delay?",
+   "limit": "Describes a link. Late orders also differ in distance, season and product.",
+   "rows": [
+    {
+     "arrival": "1: 7+ days early",
+     "reviews": 75487,
+     "avg_score": 4.31,
+     "one_star_share": 0.0646
+    },
+    {
+     "arrival": "2: 1-6 days early",
+     "reviews": 12415,
+     "avg_score": 4.18,
+     "one_star_share": 0.0721
+    },
+    {
+     "arrival": "3: on the promised day",
+     "reviews": 1280,
+     "avg_score": 4.04,
+     "one_star_share": 0.0844
+    },
+    {
+     "arrival": "4: 1-3 days late",
+     "reviews": 1851,
+     "avg_score": 3.29,
+     "one_star_share": 0.2518
+    },
+    {
+     "arrival": "5: 4-7 days late",
+     "reviews": 1748,
+     "avg_score": 2.11,
+     "one_star_share": 0.5847
+    },
+    {
+     "arrival": "6: 8-14 days late",
+     "reviews": 1446,
+     "avg_score": 1.67,
+     "one_star_share": 0.7061
+    },
+    {
+     "arrival": "7: 15+ days late",
+     "reviews": 1333,
+     "avg_score": 1.73,
+     "one_star_share": 0.6879
+    }
+   ]
+  },
+  "04_review_before_arrival": {
+   "question": "Do customers rate the delivery before they have the product?",
+   "limit": "People who wait to answer may be more patient, so the difference is not purely an effect of timing.",
+   "rows": [
+    {
+     "delivery": "Late",
+     "review_time": "Reviewed after arrival",
+     "reviews": 1904,
+     "share": 0.2985,
+     "avg_score": 3.72,
+     "one_star_share": 0.1355
+    },
+    {
+     "delivery": "Late",
+     "review_time": "Reviewed before arrival",
+     "reviews": 4474,
+     "share": 0.7015,
+     "avg_score": 1.66,
+     "one_star_share": 0.7081
+    },
+    {
+     "delivery": "On time",
+     "review_time": "Reviewed after arrival",
+     "reviews": 88894,
+     "share": 0.9968,
+     "avg_score": 4.29,
+     "one_star_share": 0.0657
+    },
+    {
+     "delivery": "On time",
+     "review_time": "Reviewed before arrival",
+     "reviews": 288,
+     "share": 0.0032,
+     "avg_score": 4.03,
+     "one_star_share": 0.1181
+    }
+   ]
+  },
+  "05_repeat_purchase": {
+   "question": "Do customers whose first order was late come back less often?",
+   "limit": "Only 180 days after delivery are observed. The regression in results/findings.json adds state and month.",
+   "rows": [
+    {
+     "first_order": "First order late",
+     "customers": 2636,
+     "returned_within_180_days": 0.0137
+    },
+    {
+     "first_order": "First order on time",
+     "customers": 49112,
+     "returned_within_180_days": 0.0188
+    }
+   ]
+  },
+  "06_states": {
+   "question": "Which destinations are late most often, and are they promised enough time?",
+   "limit": "States with fewer than 300 orders are left out.",
+   "rows": [
+    {
+     "state": "AL",
+     "orders": 396,
+     "late_rate": 0.2146,
+     "avg_promised_days": 33.1,
+     "avg_actual_days": 24.5,
+     "days_for_90_percent": 40.0
+    },
+    {
+     "state": "MA",
+     "orders": 713,
+     "late_rate": 0.1753,
+     "avg_promised_days": 30.9,
+     "avg_actual_days": 21.5,
+     "days_for_90_percent": 34.0
+    },
+    {
+     "state": "SE",
+     "orders": 332,
+     "late_rate": 0.1536,
+     "avg_promised_days": 31.2,
+     "avg_actual_days": 21.4,
+     "days_for_90_percent": 35.0
+    },
+    {
+     "state": "PI",
+     "orders": 475,
+     "late_rate": 0.1389,
+     "avg_promised_days": 30.6,
+     "avg_actual_days": 19.4,
+     "days_for_90_percent": 30.0
+    },
+    {
+     "state": "CE",
+     "orders": 1273,
+     "late_rate": 0.1383,
+     "avg_promised_days": 31.8,
+     "avg_actual_days": 21.2,
+     "days_for_90_percent": 35.0
+    },
+    {
+     "state": "BA",
+     "orders": 3253,
+     "late_rate": 0.1217,
+     "avg_promised_days": 30.0,
+     "avg_actual_days": 19.3,
+     "days_for_90_percent": 32.0
+    },
+    {
+     "state": "RJ",
+     "orders": 12310,
+     "late_rate": 0.1214,
+     "avg_promised_days": 26.9,
+     "avg_actual_days": 15.2,
+     "days_for_90_percent": 29.0
+    },
+    {
+     "state": "PA",
+     "orders": 942,
+     "late_rate": 0.1125,
+     "avg_promised_days": 37.7,
+     "avg_actual_days": 23.7,
+     "days_for_90_percent": 39.0
+    },
+    {
+     "state": "ES",
+     "orders": 1992,
+     "late_rate": 0.1074,
+     "avg_promised_days": 26.2,
+     "avg_actual_days": 15.7,
+     "days_for_90_percent": 25.0
+    },
+    {
+     "state": "PB",
+     "orders": 516,
+     "late_rate": 0.1047,
+     "avg_promised_days": 33.6,
+     "avg_actual_days": 20.4,
+     "days_for_90_percent": 35.0
+    },
+    {
+     "state": "MS",
+     "orders": 701,
+     "late_rate": 0.097,
+     "avg_promised_days": 26.6,
+     "avg_actual_days": 15.5,
+     "days_for_90_percent": 25.0
+    },
+    {
+     "state": "PE",
+     "orders": 1587,
+     "late_rate": 0.0964,
+     "avg_promised_days": 31.6,
+     "avg_actual_days": 18.4,
+     "days_for_90_percent": 31.0
+    },
+    {
+     "state": "RN",
+     "orders": 470,
+     "late_rate": 0.0936,
+     "avg_promised_days": 32.6,
+     "avg_actual_days": 19.2,
+     "days_for_90_percent": 32.0
+    },
+    {
+     "state": "SC",
+     "orders": 3537,
+     "late_rate": 0.0823,
+     "avg_promised_days": 26.3,
+     "avg_actual_days": 14.9,
+     "days_for_90_percent": 26.0
+    },
+    {
+     "state": "GO",
+     "orders": 1950,
+     "late_rate": 0.0656,
+     "avg_promised_days": 27.6,
+     "avg_actual_days": 15.5,
+     "days_for_90_percent": 25.0
+    },
+    {
+     "state": "RS",
+     "orders": 5327,
+     "late_rate": 0.061,
+     "avg_promised_days": 29.1,
+     "avg_actual_days": 15.2,
+     "days_for_90_percent": 26.0
+    },
+    {
+     "state": "MT",
+     "orders": 885,
+     "late_rate": 0.0599,
+     "avg_promised_days": 32.3,
+     "avg_actual_days": 18.0,
+     "days_for_90_percent": 28.0
+    },
+    {
+     "state": "DF",
+     "orders": 2074,
+     "late_rate": 0.0569,
+     "avg_promised_days": 24.8,
+     "avg_actual_days": 12.9,
+     "days_for_90_percent": 22.0
+    },
+    {
+     "state": "MG",
+     "orders": 11319,
+     "late_rate": 0.0459,
+     "avg_promised_days": 25.1,
+     "avg_actual_days": 11.9,
+     "days_for_90_percent": 20.0
+    },
+    {
+     "state": "SP",
+     "orders": 40399,
+     "late_rate": 0.045,
+     "avg_promised_days": 19.7,
+     "avg_actual_days": 8.7,
+     "days_for_90_percent": 16.0
+    },
+    {
+     "state": "PR",
+     "orders": 4903,
+     "late_rate": 0.0406,
+     "avg_promised_days": 25.1,
+     "avg_actual_days": 11.9,
+     "days_for_90_percent": 20.0
+    }
+   ]
+  },
+  "07_seller_concentration": {
+   "question": "Is lateness a problem of a few sellers?",
+   "limit": "Only orders with one seller, so the responsibility is clear.",
+   "rows": [
+    {
+     "top_sellers": 10,
+     "share_of_sellers": 0.0034,
+     "share_of_late_orders": 0.1563,
+     "share_of_all_orders": 0.138
+    },
+    {
+     "top_sellers": 50,
+     "share_of_sellers": 0.0171,
+     "share_of_late_orders": 0.3805,
+     "share_of_all_orders": 0.321
+    },
+    {
+     "top_sellers": 100,
+     "share_of_sellers": 0.0342,
+     "share_of_late_orders": 0.5041,
+     "share_of_all_orders": 0.421
+    },
+    {
+     "top_sellers": 200,
+     "share_of_sellers": 0.0684,
+     "share_of_late_orders": 0.653,
+     "share_of_all_orders": 0.5536
+    }
+   ]
+  },
+  "08_payment_match": {
+   "question": "Do payments equal goods plus freight?",
+   "limit": "Small differences can be installment interest, which the data does not show separately.",
+   "rows": [
+    {
+     "result": "Equal",
+     "orders": 98335,
+     "share": 0.99665,
+     "difference_brl": -0.59,
+     "share_in_installments": 0.514
+    },
+    {
+     "result": "Paid more",
+     "orders": 249,
+     "share": 0.00252,
+     "difference_brl": 3079.55,
+     "share_in_installments": 0.964
+    },
+    {
+     "result": "Paid less",
+     "orders": 81,
+     "share": 0.00082,
+     "difference_brl": -4898.47,
+     "share_in_installments": 0.506
+    },
+    {
+     "result": "No payment recorded",
+     "orders": 1,
+     "share": 1e-05,
+     "difference_brl": -143.46,
+     "share_in_installments": NaN
+    }
+   ]
+  },
+  "09_data_problems": {
+   "question": "What is wrong with the raw data?",
+   "limit": "These rows stay in the data. Each count says how much a result could be affected.",
+   "rows": [
+    {
+     "problem": "Handed to carrier before approval",
+     "rows": 1359
+    },
+    {
+     "problem": "Orders without items",
+     "rows": 775
+    },
+    {
+     "problem": "Delivered orders without review",
+     "rows": 643
+    },
+    {
+     "problem": "Products without a category",
+     "rows": 610
+    },
+    {
+     "problem": "Orders with several reviews",
+     "rows": 547
+    },
+    {
+     "problem": "Delivered orders without distance",
+     "rows": 482
+    },
+    {
+     "problem": "Delivered before handed to carrier",
+     "rows": 23
+    },
+    {
+     "problem": "Delivered, but no delivery date",
+     "rows": 8
+    }
+   ]
+  },
+  "10_arrival_vs_promise": {
+   "question": "How far from the promised day do orders arrive?",
+   "limit": "The ends are grouped: 30 or more days early, 20 or more days late.",
+   "rows": [
+    {
+     "days_after_promise": -30,
+     "orders": 2522
+    },
+    {
+     "days_after_promise": -29,
+     "orders": 486
+    },
+    {
+     "days_after_promise": -28,
+     "orders": 748
+    },
+    {
+     "days_after_promise": -27,
+     "orders": 815
+    },
+    {
+     "days_after_promise": -26,
+     "orders": 790
+    },
+    {
+     "days_after_promise": -25,
+     "orders": 910
+    },
+    {
+     "days_after_promise": -24,
+     "orders": 1063
+    },
+    {
+     "days_after_promise": -23,
+     "orders": 1257
+    },
+    {
+     "days_after_promise": -22,
+     "orders": 1841
+    },
+    {
+     "days_after_promise": -21,
+     "orders": 2808
+    },
+    {
+     "days_after_promise": -20,
+     "orders": 2958
+    },
+    {
+     "days_after_promise": -19,
+     "orders": 2712
+    },
+    {
+     "days_after_promise": -18,
+     "orders": 3127
+    },
+    {
+     "days_after_promise": -17,
+     "orders": 3411
+    },
+    {
+     "days_after_promise": -16,
+     "orders": 3901
+    },
+    {
+     "days_after_promise": -15,
+     "orders": 5344
+    },
+    {
+     "days_after_promise": -14,
+     "orders": 7124
+    },
+    {
+     "days_after_promise": -13,
+     "orders": 5960
+    },
+    {
+     "days_after_promise": -12,
+     "orders": 4556
+    },
+    {
+     "days_after_promise": -11,
+     "orders": 4616
+    },
+    {
+     "days_after_promise": -10,
+     "orders": 4646
+    },
+    {
+     "days_after_promise": -9,
+     "orders": 4626
+    },
+    {
+     "days_after_promise": -8,
+     "orders": 4825
+    },
+    {
+     "days_after_promise": -7,
+     "orders": 4836
+    },
+    {
+     "days_after_promise": -6,
+     "orders": 3624
+    },
+    {
+     "days_after_promise": -5,
+     "orders": 2219
+    },
+    {
+     "days_after_promise": -4,
+     "orders": 1917
+    },
+    {
+     "days_after_promise": -3,
+     "orders": 1728
+    },
+    {
+     "days_after_promise": -2,
+     "orders": 1550
+    },
+    {
+     "days_after_promise": -1,
+     "orders": 1461
+    },
+    {
+     "days_after_promise": 0,
+     "orders": 1291
+    },
+    {
+     "days_after_promise": 1,
+     "orders": 824
+    },
+    {
+     "days_after_promise": 2,
+     "orders": 545
+    },
+    {
+     "days_after_promise": 3,
+     "orders": 500
+    },
+    {
+     "days_after_promise": 4,
+     "orders": 453
+    },
+    {
+     "days_after_promise": 5,
+     "orders": 447
+    },
+    {
+     "days_after_promise": 6,
+     "orders": 419
+    },
+    {
+     "days_after_promise": 7,
+     "orders": 483
+    },
+    {
+     "days_after_promise": 8,
+     "orders": 336
+    },
+    {
+     "days_after_promise": 9,
+     "orders": 227
+    },
+    {
+     "days_after_promise": 10,
+     "orders": 207
+    },
+    {
+     "days_after_promise": 11,
+     "orders": 181
+    },
+    {
+     "days_after_promise": 12,
+     "orders": 160
+    },
+    {
+     "days_after_promise": 13,
+     "orders": 196
+    },
+    {
+     "days_after_promise": 14,
+     "orders": 171
+    },
+    {
+     "days_after_promise": 15,
+     "orders": 159
+    },
+    {
+     "days_after_promise": 16,
+     "orders": 98
+    },
+    {
+     "days_after_promise": 17,
+     "orders": 89
+    },
+    {
+     "days_after_promise": 18,
+     "orders": 76
+    },
+    {
+     "days_after_promise": 19,
+     "orders": 77
+    },
+    {
+     "days_after_promise": 20,
+     "orders": 883
+    }
+   ]
+  }
+ },
+ "orders": 96203,
+ "late_rate": 0.06788769580990198,
+ "avg_promised": 24.284793613504775,
+ "avg_actual": 12.476825047035955,
+ "people": 93096,
+ "survey_timing": {
+  "median_days_after_promise": 2.0,
+  "sent_by_arrival_share": 0.8359987456883036,
+  "late_reviews": 6378,
+  "gap": -0.872191944020335,
+  "ci": [
+   -1.0433175676055326,
+   -0.7010663204351373
+  ],
+  "n": 2287,
+  "by_day": [
+   {
+    "days_late": 1,
+    "sent_first": false,
+    "score": 3.7430167597765363,
+    "reviews": 716
+   },
+   {
+    "days_late": 1,
+    "sent_first": true,
+    "score": 3.650485436893204,
+    "reviews": 103
+   },
+   {
+    "days_late": 2,
+    "sent_first": false,
+    "score": 3.7708333333333335,
+    "reviews": 144
+   },
+   {
+    "days_late": 2,
+    "sent_first": true,
+    "score": 2.961734693877551,
+    "reviews": 392
+   },
+   {
+    "days_late": 3,
+    "sent_first": false,
+    "score": 3.8777777777777778,
+    "reviews": 90
+   },
+   {
+    "days_late": 3,
+    "sent_first": true,
+    "score": 2.41871921182266,
+    "reviews": 406
+   },
+   {
+    "days_late": 4,
+    "sent_first": false,
+    "score": 4.132075471698113,
+    "reviews": 53
+   },
+   {
+    "days_late": 4,
+    "sent_first": true,
+    "score": 2.2715404699738904,
+    "reviews": 383
+   }
+  ],
+  "gap_by_answer_time_not_used": -2.06398336044297
+ },
+ "late_and_score": {
+  "low_score_late": 0.623549702100972,
+  "low_score_on_time": 0.0924065394362091,
+  "odds_ratio": 15.961452901085288,
+  "ci": [
+   15.04369526282514,
+   16.935199381705612
+  ],
+  "n": 95560,
+  "share_of_low_scores_from_late": 0.32550335570469796
+ },
+ "repeat": {
+  "late": 0.013657056145675266,
+  "on_time": 0.01875305424336211,
+  "difference": -0.005095998097686844,
+  "ci": [
+   -0.009069655883210563,
+   0.00022395219920778083
+  ],
+  "n_late": 2636,
+  "n_on_time": 49112,
+  "odds_ratio": 0.7875436988918266,
+  "or_ci": [
+   0.5605123682234263,
+   1.1065323672161889
+  ],
+  "p_value": 0.16865979515988894
+ },
+ "sellers": {
+  "sellers": 2925,
+  "mean_rate": 0.08985568313494154,
+  "prior": [
+   0.5777051990179848,
+   4.87830682858106
+  ],
+  "flagged": 98,
+  "flagged_orders_share": 0.08021700200147477,
+  "flagged_missed_share": 0.31910902696365767,
+  "naive_flagged": 574,
+  "naive_under_5_orders": 250,
+  "top": [
+   {
+    "seller": "7c67e144",
+    "n": 963,
+    "k": 288,
+    "raw": 0.29906542056074764,
+    "rate": 0.29797709097271224,
+    "late": 89
+   },
+   {
+    "seller": "06a2c3af",
+    "n": 388,
+    "k": 121,
+    "raw": 0.3118556701030928,
+    "rate": 0.30899948528551113,
+    "late": 74
+   },
+   {
+    "seller": "88460e8e",
+    "n": 227,
+    "k": 116,
+    "raw": 0.5110132158590308,
+    "rate": 0.5015043671366819,
+    "late": 42
+   },
+   {
+    "seller": "81602554",
+    "n": 355,
+    "k": 90,
+    "raw": 0.2535211267605634,
+    "rate": 0.2512864321211064,
+    "late": 51
+   },
+   {
+    "seller": "92eb0f42",
+    "n": 328,
+    "k": 86,
+    "raw": 0.2621951219512195,
+    "rate": 0.2596375596066693,
+    "late": 16
+   },
+   {
+    "seller": "4c2b2301",
+    "n": 253,
+    "k": 82,
+    "raw": 0.3241106719367589,
+    "rate": 0.3195039053307066,
+    "late": 24
+   },
+   {
+    "seller": "37515688",
+    "n": 221,
+    "k": 79,
+    "raw": 0.3574660633484163,
+    "rate": 0.3514046921806587,
+    "late": 18
+   },
+   {
+    "seller": "7aa4334b",
+    "n": 211,
+    "k": 77,
+    "raw": 0.36492890995260663,
+    "rate": 0.3583994016720889,
+    "late": 25
+   },
+   {
+    "seller": "b2ba3715",
+    "n": 319,
+    "k": 76,
+    "raw": 0.23824451410658307,
+    "rate": 0.2360187586615103,
+    "late": 22
+   },
+   {
+    "seller": "c70c1b0d",
+    "n": 258,
+    "k": 61,
+    "raw": 0.2364341085271318,
+    "rate": 0.23373049916419156,
+    "late": 14
+   },
+   {
+    "seller": "2eb70248",
+    "n": 185,
+    "k": 60,
+    "raw": 0.32432432432432434,
+    "rate": 0.31806664727517053,
+    "late": 21
+   },
+   {
+    "seller": "1ca7077d",
+    "n": 106,
+    "k": 55,
+    "raw": 0.5188679245283019,
+    "rate": 0.49865147862329473,
+    "late": 18
+   }
+  ]
+ }
+}

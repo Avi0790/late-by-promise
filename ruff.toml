@@ -1,0 +1,5 @@
+line-length = 400
+extend-exclude = ["data"]
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E731", "B905", "E402"]
