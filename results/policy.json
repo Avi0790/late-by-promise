@@ -1,0 +1,3214 @@
+{
+ "settings": {
+  "freeze_date": "2018-03-01",
+  "target_late_rate": 0.06,
+  "chosen_by": "lowest pinball loss on orders bought 2017-09-01 to 2018-01-14",
+  "first": {
+   "correction": true,
+   "state_rule": "raise only",
+   "clean_level": false,
+   "threshold": 3.0,
+   "extra_days": 6
+  },
+  "second": {
+   "correction": false,
+   "state_rule": "none",
+   "clean_level": true,
+   "threshold": 3.0,
+   "extra_days": 10
+  }
+ },
+ "tried": {
+  "first": [
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 0,
+    "pinball": 1.7229949404276157,
+    "late": 0.15676513791415048,
+    "promised_days": 19.59800881344867
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 2,
+    "pinball": 1.569627876611719,
+    "late": 0.12905989880855231,
+    "promised_days": 20.75632446548066
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 4,
+    "pinball": 1.466489309613188,
+    "late": 0.1099640933572711,
+    "promised_days": 21.91464011751265
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 6,
+    "pinball": 1.3997878243838753,
+    "late": 0.09425493716337523,
+    "promised_days": 23.072955769544638
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 2,
+    "pinball": 1.5697666068222627,
+    "late": 0.12983515586747185,
+    "promised_days": 20.67227027909254
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 4,
+    "pinball": 1.4652978619226378,
+    "late": 0.11139219846580709,
+    "promised_days": 21.746531744736412
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 6,
+    "pinball": 1.3962053207116047,
+    "late": 0.09605026929982047,
+    "promised_days": 22.820793210380284
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 2,
+    "pinball": 1.6605598172025462,
+    "late": 0.14534029704586257,
+    "promised_days": 19.990288885261954
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 4,
+    "pinball": 1.6188934225559006,
+    "late": 0.13717969642565692,
+    "promised_days": 20.38256895707524
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 6,
+    "pinball": 1.592487351069039,
+    "late": 0.13089603394809857,
+    "promised_days": 20.774849028888525
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 0,
+    "pinball": 1.6775053043904036,
+    "late": 0.14844132528154072,
+    "promised_days": 20.02925575322344
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 2,
+    "pinball": 1.5356854904520976,
+    "late": 0.12244981230618573,
+    "promised_days": 21.187571405255426
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 4,
+    "pinball": 1.441237963114086,
+    "late": 0.10437408193243022,
+    "promised_days": 22.345887057287417
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 6,
+    "pinball": 1.3814321854088467,
+    "late": 0.0890321527664436,
+    "promised_days": 23.504202709319404
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 2,
+    "pinball": 1.535497796637833,
+    "late": 0.1232658723682063,
+    "promised_days": 21.10351721886731
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 4,
+    "pinball": 1.439312061367717,
+    "late": 0.10567977803166313,
+    "promised_days": 22.17777868451118
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 6,
+    "pinball": 1.3769928186714546,
+    "late": 0.09066427289048475,
+    "promised_days": 23.25204015015505
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 2,
+    "pinball": 1.619395299494043,
+    "late": 0.1379957564876775,
+    "promised_days": 20.421535825036724
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 4,
+    "pinball": 1.5807075240737722,
+    "late": 0.1299167618736739,
+    "promised_days": 20.81381589685001
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 6,
+    "pinball": 1.5572800718132858,
+    "late": 0.12387791741472172,
+    "promised_days": 21.206095968663295
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 0,
+    "pinball": 1.8007573037375553,
+    "late": 0.17957401664762526,
+    "promised_days": 19.115717316794516
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 2,
+    "pinball": 1.6206234698873843,
+    "late": 0.1458299330830749,
+    "promised_days": 20.274032968826507
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 4,
+    "pinball": 1.501408519667048,
+    "late": 0.12318426636200425,
+    "promised_days": 21.432348620858495
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 2.0,
+    "extra_days": 6,
+    "pinball": 1.4250367227027914,
+    "late": 0.10551656601925902,
+    "promised_days": 22.590664272890486
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 2,
+    "pinball": 1.6213334421413421,
+    "late": 0.14713562918230783,
+    "promised_days": 20.189978782438388
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 4,
+    "pinball": 1.5007067080137104,
+    "late": 0.12510200750775258,
+    "promised_days": 21.26424024808226
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 3.0,
+    "extra_days": 6,
+    "pinball": 1.4219438550677337,
+    "late": 0.10771992818671454,
+    "promised_days": 22.33850171372613
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 2,
+    "pinball": 1.7262036885914807,
+    "late": 0.1653337685653664,
+    "promised_days": 19.5079973886078
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 4,
+    "pinball": 1.6775191774114577,
+    "late": 0.1556634568304227,
+    "promised_days": 19.900277460421087
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": false,
+    "threshold": 4.0,
+    "extra_days": 6,
+    "pinball": 1.6468287905989885,
+    "late": 0.14835971927533867,
+    "promised_days": 20.292557532234373
+   }
+  ],
+  "second": [
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 0,
+    "pinball": 1.6034478537620374,
+    "late": 0.13056960992329036,
+    "promised_days": 20.765749959196995
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 2,
+    "pinball": 1.4790329688265063,
+    "late": 0.10669985310918884,
+    "promised_days": 22.065896850008162
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 4,
+    "pinball": 1.3987261302431864,
+    "late": 0.08870572874163539,
+    "promised_days": 23.366043740819325
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 6,
+    "pinball": 1.3527346172678314,
+    "late": 0.0749959196996899,
+    "promised_days": 24.66619063163049
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 8,
+    "pinball": 1.3323265872368213,
+    "late": 0.0634486698220989,
+    "promised_days": 25.966337522441652
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 10,
+    "pinball": 1.333952178880366,
+    "late": 0.05488003917088298,
+    "promised_days": 27.266484413252815
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 2,
+    "pinball": 1.4779884119471196,
+    "late": 0.10739350416190632,
+    "promised_days": 21.981842663620043
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 4,
+    "pinball": 1.395494532397585,
+    "late": 0.08984821282846417,
+    "promised_days": 23.197935368043087
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 6,
+    "pinball": 1.3465407213970952,
+    "late": 0.07650563081442795,
+    "promised_days": 24.414028072466134
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 8,
+    "pinball": 1.322517545291334,
+    "late": 0.065039986943039,
+    "promised_days": 25.63012077688918
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 10,
+    "pinball": 1.320405581850825,
+    "late": 0.056512159294924105,
+    "promised_days": 26.846213481312226
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 2,
+    "pinball": 1.544867798269953,
+    "late": 0.11816549698057777,
+    "promised_days": 21.409294924106415
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 4,
+    "pinball": 1.509300636526849,
+    "late": 0.10894401827974538,
+    "promised_days": 22.052839889015832
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 6,
+    "pinball": 1.4914419781295907,
+    "late": 0.10286437081769219,
+    "promised_days": 22.69638485392525
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 8,
+    "pinball": 1.4847225395789136,
+    "late": 0.09698873837114412,
+    "promised_days": 23.339929818834666
+   },
+   {
+    "correction": false,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 10,
+    "pinball": 1.4892239268810188,
+    "late": 0.09282683205483924,
+    "promised_days": 23.983474783744082
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 0,
+    "pinball": 1.7229949404276157,
+    "late": 0.15676513791415048,
+    "promised_days": 19.59800881344867
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 2,
+    "pinball": 1.5639791088624126,
+    "late": 0.12693814264729883,
+    "promised_days": 20.898155704259832
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 4,
+    "pinball": 1.459190468418476,
+    "late": 0.10625102007507753,
+    "promised_days": 22.198302595071
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 6,
+    "pinball": 1.3938583319732338,
+    "late": 0.089603394809858,
+    "promised_days": 23.498449485882162
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 8,
+    "pinball": 1.3587612208258535,
+    "late": 0.07772972090745879,
+    "promised_days": 24.798596376693325
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 10,
+    "pinball": 1.3472482454708672,
+    "late": 0.06667210706708014,
+    "promised_days": 26.09874326750449
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 2,
+    "pinball": 1.5641178390729562,
+    "late": 0.12771339970621837,
+    "promised_days": 20.814101517871716
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 4,
+    "pinball": 1.4579990207279259,
+    "late": 0.10767912518361351,
+    "promised_days": 22.03019422229476
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 6,
+    "pinball": 1.3902758283009635,
+    "late": 0.09139872694630324,
+    "promised_days": 23.246286926717808
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 8,
+    "pinball": 1.3520532071160445,
+    "late": 0.07981067406561122,
+    "promised_days": 24.462379631140852
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 10,
+    "pinball": 1.3368842826832061,
+    "late": 0.06883466623143464,
+    "promised_days": 25.678472335563896
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 2,
+    "pinball": 1.6504602578749796,
+    "late": 0.14183123877917414,
+    "promised_days": 20.24155377835809
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 4,
+    "pinball": 1.605059572384528,
+    "late": 0.1312224579729068,
+    "promised_days": 20.885098743267505
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 6,
+    "pinball": 1.5797339644197816,
+    "late": 0.12318426636200425,
+    "promised_days": 21.528643708176922
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 8,
+    "pinball": 1.5682813775093851,
+    "late": 0.11820629998367879,
+    "promised_days": 22.17218867308634
+   },
+   {
+    "correction": true,
+    "state_rule": "none",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 10,
+    "pinball": 1.5673151623959527,
+    "late": 0.11294271258364616,
+    "promised_days": 22.815733637995756
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 0,
+    "pinball": 1.6775053043904036,
+    "late": 0.14844132528154072,
+    "promised_days": 20.02925575322344
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 2,
+    "pinball": 1.530567161743105,
+    "late": 0.12016484413252815,
+    "promised_days": 21.3294026440346
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 4,
+    "pinball": 1.4349591969968993,
+    "late": 0.10049779663783255,
+    "promised_days": 22.629549534845765
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 6,
+    "pinball": 1.3769716011098423,
+    "late": 0.08442141341602742,
+    "promised_days": 23.92969642565693
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 8,
+    "pinball": 1.3479949404276161,
+    "late": 0.07299657254773952,
+    "promised_days": 25.22984331646809
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 10,
+    "pinball": 1.3414191284478543,
+    "late": 0.06283662477558348,
+    "promised_days": 26.529990207279255
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 2,
+    "pinball": 1.5303794679288398,
+    "late": 0.12098090419454872,
+    "promised_days": 21.245348457646482
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 4,
+    "pinball": 1.433033295250531,
+    "late": 0.10180349273706545,
+    "promised_days": 22.46144116206953
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 6,
+    "pinball": 1.3725322343724506,
+    "late": 0.08605353354006855,
+    "promised_days": 23.677533866492574
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 8,
+    "pinball": 1.3404300636526856,
+    "late": 0.07495511669658887,
+    "promised_days": 24.893626570915618
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 10,
+    "pinball": 1.3301574995919705,
+    "late": 0.06483597192753386,
+    "promised_days": 26.109719275338666
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 2,
+    "pinball": 1.6104790272564065,
+    "late": 0.13448669822098908,
+    "promised_days": 20.672800718132855
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 4,
+    "pinball": 1.568832218051249,
+    "late": 0.1238371144116207,
+    "promised_days": 21.31634568304227
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 6,
+    "pinball": 1.5473828953811004,
+    "late": 0.1163293618410315,
+    "promised_days": 21.95989064795169
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 8,
+    "pinball": 1.53854170066917,
+    "late": 0.11188183450301942,
+    "promised_days": 22.603435612861105
+   },
+   {
+    "correction": true,
+    "state_rule": "raise only",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 10,
+    "pinball": 1.5393300146890818,
+    "late": 0.10686306512159295,
+    "promised_days": 23.246980577770525
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 0,
+    "pinball": 1.8007573037375553,
+    "late": 0.17957401664762526,
+    "promised_days": 19.115717316794516
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 2,
+    "pinball": 1.6128529459768244,
+    "late": 0.14289211685980088,
+    "promised_days": 20.41586420760568
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 4,
+    "pinball": 1.490886241227355,
+    "late": 0.11820629998367879,
+    "promised_days": 21.716011098416843
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 6,
+    "pinball": 1.4154757630161585,
+    "late": 0.09951852456340787,
+    "promised_days": 23.016157989228006
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 8,
+    "pinball": 1.3734421413416034,
+    "late": 0.08691039660519015,
+    "promised_days": 24.31630488003917
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 2.0,
+    "extra_days": 10,
+    "pinball": 1.3565839725803825,
+    "late": 0.07511832870899299,
+    "promised_days": 25.616451770850336
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 2,
+    "pinball": 1.6135629182307822,
+    "late": 0.14419781295903378,
+    "promised_days": 20.33181002121756
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 4,
+    "pinball": 1.490184429574017,
+    "late": 0.12012404112942712,
+    "promised_days": 21.547902725640608
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 6,
+    "pinball": 1.4123828953811004,
+    "late": 0.1017218867308634,
+    "promised_days": 22.763995430063652
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 8,
+    "pinball": 1.3674685816876126,
+    "late": 0.08935857679125184,
+    "promised_days": 23.9800881344867
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 3.0,
+    "extra_days": 10,
+    "pinball": 1.3471176758609438,
+    "late": 0.07772972090745879,
+    "promised_days": 25.196180838909743
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 2,
+    "pinball": 1.713207116043741,
+    "late": 0.1607230292149502,
+    "promised_days": 19.759262281703933
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 4,
+    "pinball": 1.659401011914477,
+    "late": 0.1479924922474294,
+    "promised_days": 20.40280724661335
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 6,
+    "pinball": 1.6292606495838098,
+    "late": 0.13889342255590012,
+    "promised_days": 21.04635221152277
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 8,
+    "pinball": 1.6151150644687453,
+    "late": 0.13342582014036233,
+    "promised_days": 21.689897176432186
+   },
+   {
+    "correction": true,
+    "state_rule": "both ways",
+    "clean_level": true,
+    "threshold": 4.0,
+    "extra_days": 10,
+    "pinball": 1.6118230781785545,
+    "late": 0.12840705075893585,
+    "promised_days": 22.333442141341603
+   }
+  ],
+  "reference": [
+   {
+    "rule": "olist",
+    "pinball": 1.4162755018769388,
+    "late": 0.07332299657254773,
+    "promised_days": 24.979190468418476
+   },
+   {
+    "rule": "constant",
+    "pinball": 1.7246074751101683,
+    "late": 0.11016810837277624,
+    "promised_days": 23.818753060225234
+   },
+   {
+    "rule": "state",
+    "pinball": 1.6346417496327734,
+    "late": 0.12240900930308471,
+    "promised_days": 21.809286763505796
+   },
+   {
+    "rule": "route",
+    "pinball": 1.629855557369023,
+    "late": 0.1251428105108536,
+    "promised_days": 21.452056471356293
+   },
+   {
+    "rule": "v1_model",
+    "pinball": 1.5922041782275178,
+    "late": 0.13485392524889833,
+    "promised_days": 20.45050595723845
+   }
+  ]
+ },
+ "table": [
+  {
+   "key": "olist",
+   "name": "Olist's dates",
+   "main": true,
+   "orders": 32802,
+   "promised_days": 23.81342601060911,
+   "actual_days": 11.536827022742516,
+   "late": 0.07182488872629718,
+   "on_time": 0.9281751112737028,
+   "pinball": 1.4173471129809165,
+   "gap_to_target": 0.011824888726297125,
+   "days_late_when_late": 9.477928692699491,
+   "severe": 0.031705383818059873,
+   "late_ci": [
+    0.045749319035061485,
+    0.10250623513150434
+   ],
+   "days_ci": [
+    22.308277351803422,
+    25.48310063773634
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.18963301442239042,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 22.665286305868914,
+     "actual_days": 16.23761245180637,
+     "late": 0.18963301442239042,
+     "on_time": 0.8103669855776096,
+     "pinball": 2.2851320862487507,
+     "gap_to_target": 0.12963301442239036,
+     "days_late_when_late": 10.016566265060241,
+     "severe": 0.09310295587605312
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 24.314504265960576,
+     "actual_days": 11.419388055310385,
+     "late": 0.04501323918799647,
+     "on_time": 0.9549867608120035,
+     "pinball": 1.2416387172697858,
+     "gap_to_target": -0.014986760812003584,
+     "days_late_when_late": 10.395424836601308,
+     "severe": 0.020594292438952635
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 23.52748555341532,
+     "actual_days": 11.336494295451178,
+     "late": 0.06563935397836716,
+     "on_time": 0.9343606460216328,
+     "pinball": 1.1977507778930219,
+     "gap_to_target": 0.005639353978367109,
+     "days_late_when_late": 7.1038374717832955,
+     "severe": 0.021484664394725145
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 28.408628608923884,
+     "actual_days": 9.164534120734908,
+     "late": 0.011646981627296589,
+     "on_time": 0.9883530183727034,
+     "pinball": 1.3101574803149618,
+     "gap_to_target": -0.04835301837270346,
+     "days_late_when_late": 13.352112676056338,
+     "severe": 0.006069553805774278
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 20.32927225471085,
+     "actual_days": 8.887751786874594,
+     "late": 0.03378817413905133,
+     "on_time": 0.9662118258609487,
+     "pinball": 0.9710916179337238,
+     "gap_to_target": -0.026211825860948723,
+     "days_late_when_late": 8.423076923076923,
+     "severe": 0.010721247563352826
+    }
+   ],
+   "vs_olist": null
+  },
+  {
+   "key": "constant",
+   "name": "One number for everyone",
+   "main": true,
+   "orders": 32802,
+   "promised_days": 31.310804219254923,
+   "actual_days": 11.536827022742516,
+   "late": 0.04286324004633864,
+   "on_time": 0.9571367599536613,
+   "pinball": 1.648636058776905,
+   "gap_to_target": -0.017136759953661415,
+   "days_late_when_late": 10.783072546230441,
+   "severe": 0.0212791902932748,
+   "late_ci": [
+    0.023356267551123164,
+    0.06673048941850557
+   ],
+   "days_ci": [
+    30.463637658396102,
+    32.13978775938518
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.1369413108667714,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 28.0,
+     "actual_days": 16.23761245180637,
+     "late": 0.1369413108667714,
+     "on_time": 0.8630586891332286,
+     "pinball": 2.153265743252892,
+     "gap_to_target": 0.07694131086677133,
+     "days_late_when_late": 10.570385818561,
+     "severe": 0.06968442096244466
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 30.0,
+     "actual_days": 11.419388055310385,
+     "late": 0.03324507208002354,
+     "on_time": 0.9667549279199764,
+     "pinball": 1.5012739040894392,
+     "gap_to_target": -0.026754927919976516,
+     "days_late_when_late": 11.623893805309734,
+     "severe": 0.01662253604001177
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 33.0,
+     "actual_days": 11.336494295451178,
+     "late": 0.01659505111868425,
+     "on_time": 0.9834049488813158,
+     "pinball": 1.4460542302563357,
+     "gap_to_target": -0.043404948881315804,
+     "days_late_when_late": 8.8125,
+     "severe": 0.005778633871684694
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 33.0,
+     "actual_days": 9.164534120734908,
+     "late": 0.010662729658792652,
+     "on_time": 0.9893372703412073,
+     "pinball": 1.5731725721784788,
+     "gap_to_target": -0.0493372703412074,
+     "days_late_when_late": 13.415384615384616,
+     "severe": 0.00557742782152231
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 33.0,
+     "actual_days": 8.887751786874594,
+     "late": 0.007147498375568551,
+     "on_time": 0.9928525016244314,
+     "pinball": 1.5341293047433409,
+     "gap_to_target": -0.0528525016244315,
+     "days_late_when_late": 12.227272727272727,
+     "severe": 0.003898635477582846
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 7.497378208645815,
+     "ci": [
+      5.83736272573318,
+      9.074176777874346
+     ]
+    },
+    "late": {
+     "difference": -0.02896164867995854,
+     "ci": [
+      -0.04098274887540302,
+      -0.017474918865934476
+     ]
+    },
+    "pinball": {
+     "difference": 0.23128894579598844,
+     "ci": [
+      0.11211221478277908,
+      0.3282236472848496
+     ]
+    }
+   }
+  },
+  {
+   "key": "state",
+   "name": "Quantile by customer state",
+   "main": true,
+   "orders": 32802,
+   "promised_days": 28.21605389915249,
+   "actual_days": 11.536827022742516,
+   "late": 0.04329004329004329,
+   "on_time": 0.9567099567099567,
+   "pinball": 1.3866447167855627,
+   "gap_to_target": -0.016709956709956765,
+   "days_late_when_late": 8.914084507042254,
+   "severe": 0.01710261569416499,
+   "late_ci": [
+    0.024612754344051233,
+    0.06663866044356397
+   ],
+   "days_ci": [
+    27.54245366303094,
+    28.90455948762295
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.13822647436812793,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 25.88433528487791,
+     "actual_days": 16.23761245180637,
+     "late": 0.13822647436812793,
+     "on_time": 0.861773525631872,
+     "pinball": 1.7373068684849355,
+     "gap_to_target": 0.07822647436812788,
+     "days_late_when_late": 8.381198347107437,
+     "severe": 0.05426245894616593
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 26.888349514563107,
+     "actual_days": 11.419388055310385,
+     "late": 0.025889967637540454,
+     "on_time": 0.9741100323624595,
+     "pinball": 1.2035127978817306,
+     "gap_to_target": -0.0341100323624596,
+     "days_late_when_late": 10.636363636363637,
+     "severe": 0.010738452486025302
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 29.493702770780857,
+     "actual_days": 11.336494295451178,
+     "late": 0.01985479330271151,
+     "on_time": 0.9801452066972884,
+     "pinball": 1.2478263446436517,
+     "gap_to_target": -0.04014520669728854,
+     "days_late_when_late": 7.977611940298507,
+     "severe": 0.006074974070232627
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 29.778379265091864,
+     "actual_days": 9.164534120734908,
+     "late": 0.009514435695538058,
+     "on_time": 0.990485564304462,
+     "pinball": 1.3624868766404212,
+     "gap_to_target": -0.050485564304461994,
+     "days_late_when_late": 13.206896551724139,
+     "severe": 0.005249343832020997
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 29.386939571150098,
+     "actual_days": 8.887751786874594,
+     "late": 0.01364522417153996,
+     "on_time": 0.9863547758284601,
+     "pinball": 1.3660786224821322,
+     "gap_to_target": -0.04635477582846009,
+     "days_late_when_late": 9.976190476190476,
+     "severe": 0.0056855100714749834
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 4.402627888543382,
+     "ci": [
+      2.7745990592410434,
+      5.977000122201393
+     ]
+    },
+    "late": {
+     "difference": -0.028534845436253887,
+     "ci": [
+      -0.038972394233399425,
+      -0.018295400145128198
+     ]
+    },
+    "pinball": {
+     "difference": -0.030702396195353716,
+     "ci": [
+      -0.18120109702350973,
+      0.09706500869432894
+     ]
+    }
+   }
+  },
+  {
+   "key": "route",
+   "name": "Quantile by route",
+   "main": true,
+   "orders": 32802,
+   "promised_days": 27.74702762026706,
+   "actual_days": 11.536827022742516,
+   "late": 0.043686360587769035,
+   "on_time": 0.9563136394122309,
+   "pinball": 1.3610029876227068,
+   "gap_to_target": -0.016313639412231018,
+   "days_late_when_late": 8.890439637124913,
+   "severe": 0.016889214072312662,
+   "late_ci": [
+    0.025917551373219445,
+    0.06591652068287901
+   ],
+   "days_ci": [
+    27.133058438620722,
+    28.35904175111342
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.13437098386405827,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 25.595459088961874,
+     "actual_days": 16.23761245180637,
+     "late": 0.13437098386405827,
+     "on_time": 0.8656290161359417,
+     "pinball": 1.690129944309582,
+     "gap_to_target": 0.07437098386405822,
+     "days_late_when_late": 8.399574920297555,
+     "severe": 0.0522633157218335
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 26.76463665784054,
+     "actual_days": 11.419388055310385,
+     "late": 0.02559576345984113,
+     "on_time": 0.9744042365401588,
+     "pinball": 1.2035922330097095,
+     "gap_to_target": -0.03440423654015892,
+     "days_late_when_late": 11.051724137931034,
+     "severe": 0.011032656663724626
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 28.799525855682322,
+     "actual_days": 11.336494295451178,
+     "late": 0.02341087568528671,
+     "on_time": 0.9765891243147133,
+     "pinball": 1.2245488220477114,
+     "gap_to_target": -0.03658912431471334,
+     "days_late_when_late": 7.550632911392405,
+     "severe": 0.00637131426878056
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 29.073326771653544,
+     "actual_days": 9.164534120734908,
+     "late": 0.01033464566929134,
+     "on_time": 0.9896653543307087,
+     "pinball": 1.3272375328084,
+     "gap_to_target": -0.04966535433070871,
+     "days_late_when_late": 12.841269841269842,
+     "severe": 0.005249343832020997
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 28.812215724496426,
+     "actual_days": 8.887751786874594,
+     "late": 0.01575698505523067,
+     "on_time": 0.9842430149447693,
+     "pinball": 1.34345354126056,
+     "gap_to_target": -0.044243014944769385,
+     "days_late_when_late": 9.391752577319588,
+     "severe": 0.006172839506172839
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 3.9336016096579476,
+     "ci": [
+      2.31935610819048,
+      5.480766771333074
+     ]
+    },
+    "late": {
+     "difference": -0.02813852813852814,
+     "ci": [
+      -0.03866655099093733,
+      -0.017544068116821392
+     ]
+    },
+    "pinball": {
+     "difference": -0.05634412535820965,
+     "ci": [
+      -0.21426016328282346,
+      0.07486903432602499
+     ]
+    }
+   }
+  },
+  {
+   "key": "v1_model",
+   "name": "Version 1 model",
+   "main": true,
+   "orders": 32802,
+   "promised_days": 25.39467105664289,
+   "actual_days": 11.536827022742516,
+   "late": 0.04755807572708981,
+   "on_time": 0.9524419242729102,
+   "pinball": 1.2647064203402238,
+   "gap_to_target": -0.012441924272910243,
+   "days_late_when_late": 9.109615384615385,
+   "severe": 0.019602463264435096,
+   "late_ci": [
+    0.02749111247792482,
+    0.0737215168799583
+   ],
+   "days_ci": [
+    24.590406280574914,
+    26.216619000828587
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.15521919177495358,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 23.834213908325005,
+     "actual_days": 16.23761245180637,
+     "late": 0.15521919177495358,
+     "on_time": 0.8447808082250464,
+     "pinball": 1.807645294873626,
+     "gap_to_target": 0.09521919177495353,
+     "days_late_when_late": 8.709291628334867,
+     "severe": 0.0656861345137798
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 25.597822889085023,
+     "actual_days": 11.419388055310385,
+     "late": 0.02309502794939688,
+     "on_time": 0.9769049720506031,
+     "pinball": 1.1200500147102095,
+     "gap_to_target": -0.03690497205060317,
+     "days_late_when_late": 11.662420382165605,
+     "severe": 0.011326860841423949
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 28.309379167284042,
+     "actual_days": 11.336494295451178,
+     "late": 0.02133649429545118,
+     "on_time": 0.9786635057045489,
+     "pinball": 1.1706919543636103,
+     "gap_to_target": -0.03866350570454888,
+     "days_late_when_late": 7.138888888888889,
+     "severe": 0.005334123573862795
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 25.761811023622048,
+     "actual_days": 9.164534120734908,
+     "late": 0.012631233595800526,
+     "on_time": 0.9873687664041995,
+     "pinball": 1.1374048556430456,
+     "gap_to_target": -0.04736876640419953,
+     "days_late_when_late": 11.207792207792208,
+     "severe": 0.005249343832020997
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 23.3864522417154,
+     "actual_days": 8.887751786874594,
+     "late": 0.015432098765432098,
+     "on_time": 0.9845679012345679,
+     "pinball": 1.0359389213775185,
+     "gap_to_target": -0.044567901234567955,
+     "days_late_when_late": 10.757894736842106,
+     "severe": 0.006172839506172839
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 1.5812450460337784,
+     "ci": [
+      0.08403047702774263,
+      3.132879058819762
+     ]
+    },
+    "late": {
+     "difference": -0.024266812999207365,
+     "ci": [
+      -0.03441062564132175,
+      -0.01528630532634615
+     ]
+    },
+    "pinball": {
+     "difference": -0.15264069264069255,
+     "ci": [
+      -0.25091292762295037,
+      -0.07092910179899665
+     ]
+    }
+   }
+  },
+  {
+   "key": "first_design",
+   "name": "First guarded design (failed)",
+   "main": true,
+   "orders": 32802,
+   "promised_days": 33.650478629351866,
+   "actual_days": 11.536827022742516,
+   "late": 0.015608804341198707,
+   "on_time": 0.9843911956588013,
+   "pinball": 1.4872666300835327,
+   "gap_to_target": -0.04439119565880135,
+   "days_late_when_late": 10.279296875,
+   "severe": 0.00670690811535882,
+   "late_ci": [
+    0.009802955604210465,
+    0.02326091695032883
+   ],
+   "days_ci": [
+    32.20084909423866,
+    34.89638058742095
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.04369555904612309,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 33.71726402970155,
+     "actual_days": 16.23761245180637,
+     "late": 0.04369555904612309,
+     "on_time": 0.9563044409538769,
+     "pinball": 1.4307582464658013,
+     "gap_to_target": -0.01630444095387696,
+     "days_late_when_late": 8.741830065359476,
+     "severe": 0.016992717406825647
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 35.7819947043248,
+     "actual_days": 11.419388055310385,
+     "late": 0.009120329508679022,
+     "on_time": 0.990879670491321,
+     "pinball": 1.578408355398648,
+     "gap_to_target": -0.05087967049132103,
+     "days_late_when_late": 12.790322580645162,
+     "severe": 0.004707266843189173
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 37.196325381538,
+     "actual_days": 11.336494295451178,
+     "late": 0.004741443176766928,
+     "on_time": 0.995258556823233,
+     "pinball": 1.6148584975551947,
+     "gap_to_target": -0.05525855682323313,
+     "days_late_when_late": 13.34375,
+     "severe": 0.0019262112905615648
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 33.21916010498688,
+     "actual_days": 9.164534120734908,
+     "late": 0.006889763779527559,
+     "on_time": 0.9931102362204725,
+     "pinball": 1.5357972440944896,
+     "gap_to_target": -0.05311023622047249,
+     "days_late_when_late": 13.428571428571429,
+     "severe": 0.003937007874015748
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 27.760396361273553,
+     "actual_days": 8.887751786874594,
+     "late": 0.011371020142949967,
+     "on_time": 0.98862897985705,
+     "pinball": 1.262962962962964,
+     "gap_to_target": -0.048628979857050086,
+     "days_late_when_late": 11.485714285714286,
+     "severe": 0.005198180636777128
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 9.83705261874276,
+     "ci": [
+      7.998400862229664,
+      11.568070677311686
+     ]
+    },
+    "late": {
+     "difference": -0.056216084385098467,
+     "ci": [
+      -0.08022029784157,
+      -0.034909354105579264
+     ]
+    },
+    "pinball": {
+     "difference": 0.06991951710261625,
+     "ci": [
+      -0.17643515112087227,
+      0.2593436181399475
+     ]
+    }
+   }
+  },
+  {
+   "key": "policy",
+   "name": "Second guarded design",
+   "main": true,
+   "orders": 32802,
+   "promised_days": 28.630296933113833,
+   "actual_days": 11.536827022742516,
+   "late": 0.023687580025608196,
+   "on_time": 0.9763124199743918,
+   "pinball": 1.2503201024327795,
+   "gap_to_target": -0.03631241997439186,
+   "days_late_when_late": 9.486486486486486,
+   "severe": 0.00942015730748125,
+   "late_ci": [
+    0.01837710651701045,
+    0.030339075562101265
+   ],
+   "days_ci": [
+    26.88644605401485,
+    30.41689448117926
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.04483792660288448,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 34.31443666999857,
+     "actual_days": 16.23761245180637,
+     "late": 0.04483792660288448,
+     "on_time": 0.9551620733971156,
+     "pinball": 1.4844380979580192,
+     "gap_to_target": -0.015162073397115575,
+     "days_late_when_late": 8.9171974522293,
+     "severe": 0.01756390118520634
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 30.66872609591056,
+     "actual_days": 11.419388055310385,
+     "late": 0.016475433951162105,
+     "on_time": 0.9835245660488379,
+     "pinball": 1.3461929979405718,
+     "gap_to_target": -0.04352456604883795,
+     "days_late_when_late": 11.607142857142858,
+     "severe": 0.008679023242130037
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 28.212624092458142,
+     "actual_days": 11.336494295451178,
+     "late": 0.021484664394725145,
+     "on_time": 0.9785153356052748,
+     "pinball": 1.175703067121056,
+     "gap_to_target": -0.03851533560527491,
+     "days_late_when_late": 7.593103448275862,
+     "severe": 0.005482293673136761
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 25.632217847769027,
+     "actual_days": 9.164534120734908,
+     "late": 0.014763779527559055,
+     "on_time": 0.985236220472441,
+     "pinball": 1.154071522309712,
+     "gap_to_target": -0.045236220472441,
+     "days_late_when_late": 11.244444444444444,
+     "severe": 0.007053805774278215
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 23.339831059129306,
+     "actual_days": 8.887751786874594,
+     "late": 0.018843404808317088,
+     "on_time": 0.981156595191683,
+     "pinball": 1.0552339181286559,
+     "gap_to_target": -0.041156595191682965,
+     "days_late_when_late": 9.982758620689655,
+     "severe": 0.007634827810266406
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 4.816870922504726,
+     "ci": [
+      2.2621458376168824,
+      7.221094875610161
+     ]
+    },
+    "late": {
+     "difference": -0.04813730870068898,
+     "ci": [
+      -0.0728562072236533,
+      -0.026684490152506887
+     ]
+    },
+    "pinball": {
+     "difference": -0.167027010548137,
+     "ci": [
+      -0.3623286117241366,
+      -0.022193348118886413
+     ]
+    }
+   }
+  },
+  {
+   "key": "safe_uncorrected",
+   "name": "Checkout-safe model, no correction",
+   "main": false,
+   "orders": 32802,
+   "promised_days": 25.496036827022742,
+   "actual_days": 11.536827022742516,
+   "late": 0.04722273032132187,
+   "on_time": 0.9527772696786782,
+   "pinball": 1.275605146027682,
+   "gap_to_target": -0.012777269678678184,
+   "days_late_when_late": 9.276307295029051,
+   "severe": 0.020090238400097556,
+   "late_ci": [
+    0.02801226941053481,
+    0.07177028917417866
+   ],
+   "days_ci": [
+    24.7290396859029,
+    26.27190617013439
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.14722261887762386,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 24.31443666999857,
+     "actual_days": 16.23761245180637,
+     "late": 0.14722261887762386,
+     "on_time": 0.8527773811223761,
+     "pinball": 1.8043295730401263,
+     "gap_to_target": 0.08722261887762381,
+     "days_late_when_late": 8.964112512124151,
+     "severe": 0.06454376695701843
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 25.846719623418654,
+     "actual_days": 11.419388055310385,
+     "late": 0.024566048837893498,
+     "on_time": 0.9754339511621065,
+     "pinball": 1.1386613709914688,
+     "gap_to_target": -0.035433951162106556,
+     "days_late_when_late": 11.113772455089821,
+     "severe": 0.011768167107972934
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 28.212624092458142,
+     "actual_days": 11.336494295451178,
+     "late": 0.021484664394725145,
+     "on_time": 0.9785153356052748,
+     "pinball": 1.175703067121056,
+     "gap_to_target": -0.03851533560527491,
+     "days_late_when_late": 7.593103448275862,
+     "severe": 0.005482293673136761
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 25.632217847769027,
+     "actual_days": 9.164534120734908,
+     "late": 0.014763779527559055,
+     "on_time": 0.985236220472441,
+     "pinball": 1.154071522309712,
+     "gap_to_target": -0.045236220472441,
+     "days_late_when_late": 11.244444444444444,
+     "severe": 0.007053805774278215
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 23.339831059129306,
+     "actual_days": 8.887751786874594,
+     "late": 0.018843404808317088,
+     "on_time": 0.981156595191683,
+     "pinball": 1.0552339181286559,
+     "gap_to_target": -0.041156595191682965,
+     "days_late_when_late": 9.982758620689655,
+     "severe": 0.007634827810266406
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 1.6826108164136333,
+     "ci": [
+      0.1096570956713898,
+      3.258542173920014
+     ]
+    },
+    "late": {
+     "difference": -0.024602158404975306,
+     "ci": [
+      -0.03484886691057796,
+      -0.014819738653446856
+     ]
+    },
+    "pinball": {
+     "difference": -0.1417419669532345,
+     "ci": [
+      -0.24305932855825055,
+      -0.05843376427629878
+     ]
+    }
+   }
+  },
+  {
+   "key": "without_guard",
+   "name": "Second design without the monitor",
+   "main": false,
+   "orders": 32802,
+   "promised_days": 25.496036827022742,
+   "actual_days": 11.536827022742516,
+   "late": 0.04722273032132187,
+   "on_time": 0.9527772696786782,
+   "pinball": 1.275605146027682,
+   "gap_to_target": -0.012777269678678184,
+   "days_late_when_late": 9.276307295029051,
+   "severe": 0.020090238400097556,
+   "late_ci": [
+    0.02801226941053481,
+    0.07177028917417866
+   ],
+   "days_ci": [
+    24.7290396859029,
+    26.27190617013439
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.14722261887762386,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 24.31443666999857,
+     "actual_days": 16.23761245180637,
+     "late": 0.14722261887762386,
+     "on_time": 0.8527773811223761,
+     "pinball": 1.8043295730401263,
+     "gap_to_target": 0.08722261887762381,
+     "days_late_when_late": 8.964112512124151,
+     "severe": 0.06454376695701843
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 25.846719623418654,
+     "actual_days": 11.419388055310385,
+     "late": 0.024566048837893498,
+     "on_time": 0.9754339511621065,
+     "pinball": 1.1386613709914688,
+     "gap_to_target": -0.035433951162106556,
+     "days_late_when_late": 11.113772455089821,
+     "severe": 0.011768167107972934
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 28.212624092458142,
+     "actual_days": 11.336494295451178,
+     "late": 0.021484664394725145,
+     "on_time": 0.9785153356052748,
+     "pinball": 1.175703067121056,
+     "gap_to_target": -0.03851533560527491,
+     "days_late_when_late": 7.593103448275862,
+     "severe": 0.005482293673136761
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 25.632217847769027,
+     "actual_days": 9.164534120734908,
+     "late": 0.014763779527559055,
+     "on_time": 0.985236220472441,
+     "pinball": 1.154071522309712,
+     "gap_to_target": -0.045236220472441,
+     "days_late_when_late": 11.244444444444444,
+     "severe": 0.007053805774278215
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 23.339831059129306,
+     "actual_days": 8.887751786874594,
+     "late": 0.018843404808317088,
+     "on_time": 0.981156595191683,
+     "pinball": 1.0552339181286559,
+     "gap_to_target": -0.041156595191682965,
+     "days_late_when_late": 9.982758620689655,
+     "severe": 0.007634827810266406
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 1.6826108164136333,
+     "ci": [
+      0.1096570956713898,
+      3.258542173920014
+     ]
+    },
+    "late": {
+     "difference": -0.024602158404975306,
+     "ci": [
+      -0.03484886691057796,
+      -0.014819738653446856
+     ]
+    },
+    "pinball": {
+     "difference": -0.1417419669532345,
+     "ci": [
+      -0.24305932855825055,
+      -0.05843376427629878
+     ]
+    }
+   }
+  },
+  {
+   "key": "state_guarded",
+   "name": "State quantile with the same monitor",
+   "main": false,
+   "orders": 32802,
+   "promised_days": 31.350314005243582,
+   "actual_days": 11.536827022742516,
+   "late": 0.019663435156392902,
+   "on_time": 0.9803365648436071,
+   "pinball": 1.380078044021707,
+   "gap_to_target": -0.04033656484360715,
+   "days_late_when_late": 9.727131782945737,
+   "severe": 0.007895860008536065,
+   "late_ci": [
+    0.015017039333878794,
+    0.025323044741061482
+   ],
+   "days_ci": [
+    29.962187326269152,
+    32.75704944295917
+   ],
+   "worst_month": "2018-03",
+   "worst_month_late": 0.03726974153934028,
+   "months": [
+    {
+     "month": "2018-03",
+     "orders": 7003,
+     "promised_days": 35.884335284877906,
+     "actual_days": 16.23761245180637,
+     "late": 0.03726974153934028,
+     "on_time": 0.9627302584606597,
+     "pinball": 1.5145166357275464,
+     "gap_to_target": -0.02273025846065977,
+     "days_late_when_late": 9.007662835249041,
+     "severe": 0.014850778237898044
+    },
+    {
+     "month": "2018-04",
+     "orders": 6798,
+     "promised_days": 31.710355987055017,
+     "actual_days": 11.419388055310385,
+     "late": 0.01588702559576346,
+     "on_time": 0.9841129744042365,
+     "pinball": 1.401335686966756,
+     "gap_to_target": -0.044112974404236595,
+     "days_late_when_late": 11.574074074074074,
+     "severe": 0.0069137981759340985
+    },
+    {
+     "month": "2018-05",
+     "orders": 6749,
+     "promised_days": 29.493702770780857,
+     "actual_days": 11.336494295451178,
+     "late": 0.01985479330271151,
+     "on_time": 0.9801452066972884,
+     "pinball": 1.2478263446436517,
+     "gap_to_target": -0.04014520669728854,
+     "days_late_when_late": 7.977611940298507,
+     "severe": 0.006074974070232627
+    },
+    {
+     "month": "2018-06",
+     "orders": 6096,
+     "promised_days": 29.778379265091864,
+     "actual_days": 9.164534120734908,
+     "late": 0.009514435695538058,
+     "on_time": 0.990485564304462,
+     "pinball": 1.3624868766404212,
+     "gap_to_target": -0.050485564304461994,
+     "days_late_when_late": 13.206896551724139,
+     "severe": 0.005249343832020997
+    },
+    {
+     "month": "2018-07",
+     "orders": 6156,
+     "promised_days": 29.386939571150098,
+     "actual_days": 8.887751786874594,
+     "late": 0.01364522417153996,
+     "on_time": 0.9863547758284601,
+     "pinball": 1.3660786224821322,
+     "gap_to_target": -0.04635477582846009,
+     "days_late_when_late": 9.976190476190476,
+     "severe": 0.0056855100714749834
+    }
+   ],
+   "vs_olist": {
+    "days": {
+     "difference": 7.536887994634474,
+     "ci": [
+      5.162119824796154,
+      9.651553845232701
+     ]
+    },
+    "late": {
+     "difference": -0.05216145356990427,
+     "ci": [
+      -0.0781812005758134,
+      -0.030190686181468356
+     ]
+    },
+    "pinball": {
+     "difference": -0.037269068959209374,
+     "ci": [
+      -0.2626104058532157,
+      0.12937296326127004
+     ]
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "state": "BA",
+   "orders": 1131,
+   "olist": {
+    "promised_days": 28.42263483642794,
+    "late": 0.16534040671971706,
+    "severe": 0.07338638373121131
+   },
+   "v1_model": {
+    "promised_days": 36.755083996463306,
+    "late": 0.05481874447391689,
+    "severe": 0.02564102564102564
+   },
+   "policy": {
+    "promised_days": 39.41644562334218,
+    "late": 0.032714412024756855,
+    "severe": 0.016799292661361626
+   },
+   "late_change": {
+    "difference": -0.13262599469496023,
+    "ci": [
+     -0.1839630113989445,
+     -0.08749926108873013
+    ]
+   }
+  },
+  {
+   "state": "CE",
+   "orders": 417,
+   "olist": {
+    "promised_days": 29.851318944844124,
+    "late": 0.18944844124700239,
+    "severe": 0.11990407673860912
+   },
+   "v1_model": {
+    "promised_days": 39.02877697841727,
+    "late": 0.11270983213429256,
+    "severe": 0.06474820143884892
+   },
+   "policy": {
+    "promised_days": 42.81534772182254,
+    "late": 0.050359712230215826,
+    "severe": 0.026378896882494004
+   },
+   "late_change": {
+    "difference": -0.13908872901678657,
+    "ci": [
+     -0.2163380376344086,
+     -0.07670568911169345
+    ]
+   }
+  },
+  {
+   "state": "DF",
+   "orders": 745,
+   "olist": {
+    "promised_days": 23.753020134228187,
+    "late": 0.06845637583892618,
+    "severe": 0.020134228187919462
+   },
+   "v1_model": {
+    "promised_days": 24.34228187919463,
+    "late": 0.03758389261744966,
+    "severe": 0.01879194630872483
+   },
+   "policy": {
+    "promised_days": 27.335570469798657,
+    "late": 0.016107382550335572,
+    "severe": 0.008053691275167786
+   },
+   "late_change": {
+    "difference": -0.052348993288590606,
+    "ci": [
+     -0.08484358370892052,
+     -0.024293896557918457
+    ]
+   }
+  },
+  {
+   "state": "ES",
+   "orders": 650,
+   "olist": {
+    "promised_days": 24.71076923076923,
+    "late": 0.1723076923076923,
+    "severe": 0.07076923076923076
+   },
+   "v1_model": {
+    "promised_days": 31.704615384615384,
+    "late": 0.07384615384615385,
+    "severe": 0.03538461538461538
+   },
+   "policy": {
+    "promised_days": 34.95230769230769,
+    "late": 0.04153846153846154,
+    "severe": 0.013846153846153847
+   },
+   "late_change": {
+    "difference": -0.13076923076923078,
+    "ci": [
+     -0.18666545671810553,
+     -0.0745751748650715
+    ]
+   }
+  },
+  {
+   "state": "GO",
+   "orders": 626,
+   "olist": {
+    "promised_days": 26.140575079872203,
+    "late": 0.07507987220447285,
+    "severe": 0.03035143769968051
+   },
+   "v1_model": {
+    "promised_days": 29.78594249201278,
+    "late": 0.036741214057507986,
+    "severe": 0.019169329073482427
+   },
+   "policy": {
+    "promised_days": 32.77635782747604,
+    "late": 0.020766773162939296,
+    "severe": 0.007987220447284345
+   },
+   "late_change": {
+    "difference": -0.054313099041533544,
+    "ci": [
+     -0.08939892511564504,
+     -0.02850968806692201
+    ]
+   }
+  },
+  {
+   "state": "MG",
+   "orders": 3743,
+   "olist": {
+    "promised_days": 24.45391397274913,
+    "late": 0.07266898209991986,
+    "severe": 0.024846379909163774
+   },
+   "v1_model": {
+    "promised_days": 23.50360673256746,
+    "late": 0.06438685546353193,
+    "severe": 0.023243387656959658
+   },
+   "policy": {
+    "promised_days": 26.99064921186214,
+    "late": 0.021106064654020838,
+    "severe": 0.008282126636387924
+   },
+   "late_change": {
+    "difference": -0.05156291744589901,
+    "ci": [
+     -0.08561691060886453,
+     -0.023648971353506815
+    ]
+   }
+  },
+  {
+   "state": "PE",
+   "orders": 546,
+   "olist": {
+    "promised_days": 29.0989010989011,
+    "late": 0.10805860805860806,
+    "severe": 0.06776556776556776
+   },
+   "v1_model": {
+    "promised_days": 37.60622710622711,
+    "late": 0.04945054945054945,
+    "severe": 0.029304029304029304
+   },
+   "policy": {
+    "promised_days": 40.001831501831504,
+    "late": 0.03296703296703297,
+    "severe": 0.020146520146520148
+   },
+   "late_change": {
+    "difference": -0.07509157509157509,
+    "ci": [
+     -0.11485302430751837,
+     -0.04176056993853606
+    ]
+   }
+  },
+  {
+   "state": "PR",
+   "orders": 1678,
+   "olist": {
+    "promised_days": 24.486293206197853,
+    "late": 0.04946364719904649,
+    "severe": 0.015494636471990465
+   },
+   "v1_model": {
+    "promised_days": 22.443980929678187,
+    "late": 0.04052443384982122,
+    "severe": 0.011918951132300357
+   },
+   "policy": {
+    "promised_days": 25.614421930870083,
+    "late": 0.02026221692491061,
+    "severe": 0.007151370679380214
+   },
+   "late_change": {
+    "difference": -0.029201430274135878,
+    "ci": [
+     -0.057719611441661746,
+     -0.00716868021973875
+    ]
+   }
+  },
+  {
+   "state": "RJ",
+   "orders": 3890,
+   "olist": {
+    "promised_days": 30.88637532133676,
+    "late": 0.1077120822622108,
+    "severe": 0.06812339331619537
+   },
+   "v1_model": {
+    "promised_days": 38.33547557840617,
+    "late": 0.06683804627249357,
+    "severe": 0.037275064267352186
+   },
+   "policy": {
+    "promised_days": 41.2413881748072,
+    "late": 0.032647814910025705,
+    "severe": 0.016709511568123392
+   },
+   "late_change": {
+    "difference": -0.07506426735218509,
+    "ci": [
+     -0.11403797480933715,
+     -0.04371103426433111
+    ]
+   }
+  },
+  {
+   "state": "RS",
+   "orders": 1714,
+   "olist": {
+    "promised_days": 29.111435239206536,
+    "late": 0.06359393232205368,
+    "severe": 0.03442240373395566
+   },
+   "v1_model": {
+    "promised_days": 31.820303383897315,
+    "late": 0.047257876312718786,
+    "severe": 0.019836639439906652
+   },
+   "policy": {
+    "promised_days": 35.259626604434075,
+    "late": 0.019836639439906652,
+    "severe": 0.003500583430571762
+   },
+   "late_change": {
+    "difference": -0.043757292882147025,
+    "ci": [
+     -0.07589071549984958,
+     -0.01762138158599559
+    ]
+   }
+  },
+  {
+   "state": "SC",
+   "orders": 1118,
+   "olist": {
+    "promised_days": 26.007155635062613,
+    "late": 0.061717352415026835,
+    "severe": 0.020572450805008944
+   },
+   "v1_model": {
+    "promised_days": 31.561717352415027,
+    "late": 0.016100178890876567,
+    "severe": 0.006261180679785331
+   },
+   "policy": {
+    "promised_days": 34.85062611806798,
+    "late": 0.006261180679785331,
+    "severe": 0.0035778175313059034
+   },
+   "late_change": {
+    "difference": -0.055456171735241505,
+    "ci": [
+     -0.0933480552426821,
+     -0.02703872676814398
+    ]
+   }
+  },
+  {
+   "state": "SP",
+   "orders": 14558,
+   "olist": {
+    "promised_days": 18.929111141640334,
+    "late": 0.040321472729770574,
+    "severe": 0.012089572743508723
+   },
+   "v1_model": {
+    "promised_days": 17.816458304712185,
+    "late": 0.03455144937491414,
+    "severe": 0.00989146860832532
+   },
+   "policy": {
+    "promised_days": 21.147341667811514,
+    "late": 0.01888995741173238,
+    "severe": 0.006113477125978844
+   },
+   "late_change": {
+    "difference": -0.02143151531803819,
+    "ci": [
+     -0.03577628841869994,
+     -0.009891401606585741
+    ]
+   }
+  }
+ ],
+ "policy_vs": {
+  "v1_model": {
+   "days": {
+    "difference": 3.2356258764709467,
+    "ci": [
+     1.3613805729330293,
+     5.20287428923411
+    ]
+   },
+   "late": {
+    "difference": -0.023870495701481618,
+    "ci": [
+     -0.04479190137743196,
+     -0.007532414809930706
+    ]
+   },
+   "pinball": {
+    "difference": -0.014386317907444497,
+    "ci": [
+     -0.13147230130651266,
+     0.08467983527200927
+    ]
+   }
+  },
+  "state": {
+   "days": {
+    "difference": 0.4142430339613438,
+    "ci": [
+     -1.8472663621321577,
+     2.8357996615594616
+    ]
+   },
+   "late": {
+    "difference": -0.019602463264435096,
+    "ci": [
+     -0.03828885977793618,
+     -0.004796486091884425
+    ]
+   },
+   "pinball": {
+    "difference": -0.13632461435278334,
+    "ci": [
+     -0.23555537902161822,
+     -0.047475161808531896
+    ]
+   }
+  },
+  "without_guard": {
+   "days": {
+    "difference": 3.134260106091092,
+    "ci": [
+     1.336673434767896,
+     4.989432401644787
+    ]
+   },
+   "late": {
+    "difference": -0.023535150295713677,
+    "ci": [
+     -0.04292174325205483,
+     -0.008513639403471034
+    ]
+   },
+   "pinball": {
+    "difference": -0.025285043594902547,
+    "ci": [
+     -0.1393099983637125,
+     0.07179293690374518
+    ]
+   }
+  },
+  "state_guarded": {
+   "days": {
+    "difference": -2.7200170721297483,
+    "ci": [
+     -3.5647195739476634,
+     -1.969254270935365
+    ]
+   },
+   "late": {
+    "difference": 0.004024144869215292,
+    "ci": [
+     0.0021523541188277874,
+     0.006040703297099483
+    ]
+   },
+   "pinball": {
+    "difference": -0.12975794158892767,
+    "ci": [
+     -0.17668937690237296,
+     -0.08404403049786575
+    ]
+   }
+  },
+  "first_design": {
+   "days": {
+    "difference": -5.020181696238034,
+    "ci": [
+     -6.666170982492359,
+     -3.3921843394866067
+    ]
+   },
+   "late": {
+    "difference": 0.008078775684409487,
+    "ci": [
+     0.005065764331735119,
+     0.011423891150848133
+    ]
+   },
+   "pinball": {
+    "difference": -0.23694652765075327,
+    "ci": [
+     -0.32056400355354914,
+     -0.15505896250865672
+    ]
+   }
+  }
+ },
+ "without_olists_strike_buffer": {
+  "orders": 29759,
+  "olist": {
+   "orders": 29759,
+   "promised_days": 22.779461675459526,
+   "actual_days": 11.598541617661883,
+   "late": 0.0782284350952653,
+   "on_time": 0.9217715649047347,
+   "pinball": 1.4081783662085425,
+   "gap_to_target": 0.01822843509526524,
+   "days_late_when_late": 9.425257731958762,
+   "severe": 0.03447696495177929
+  },
+  "policy": {
+   "orders": 29759,
+   "promised_days": 28.828388050673745,
+   "actual_days": 11.598541617661883,
+   "late": 0.024160758089989583,
+   "on_time": 0.9758392419100104,
+   "pinball": 1.2598400483887238,
+   "gap_to_target": -0.03583924191001047,
+   "days_late_when_late": 9.356050069541029,
+   "severe": 0.009442521590107195
+  }
+ },
+ "march": {
+  "olist": {
+   "orders": 7003,
+   "promised_days": 22.665286305868914,
+   "actual_days": 16.23761245180637,
+   "late": 0.18963301442239042,
+   "on_time": 0.8103669855776096,
+   "pinball": 2.2851320862487507,
+   "gap_to_target": 0.12963301442239036,
+   "days_late_when_late": 10.016566265060241,
+   "severe": 0.09310295587605312
+  },
+  "without_guard": {
+   "orders": 7003,
+   "promised_days": 24.31443666999857,
+   "actual_days": 16.23761245180637,
+   "late": 0.14722261887762386,
+   "on_time": 0.8527773811223761,
+   "pinball": 1.8043295730401263,
+   "gap_to_target": 0.08722261887762381,
+   "days_late_when_late": 8.964112512124151,
+   "severe": 0.06454376695701843
+  },
+  "policy": {
+   "orders": 7003,
+   "promised_days": 34.31443666999857,
+   "actual_days": 16.23761245180637,
+   "late": 0.04483792660288448,
+   "on_time": 0.9551620733971156,
+   "pinball": 1.4844380979580192,
+   "gap_to_target": -0.015162073397115575,
+   "days_late_when_late": 8.9171974522293,
+   "severe": 0.01756390118520634
+  },
+  "state": {
+   "orders": 7003,
+   "promised_days": 25.88433528487791,
+   "actual_days": 16.23761245180637,
+   "late": 0.13822647436812793,
+   "on_time": 0.861773525631872,
+   "pinball": 1.7373068684849355,
+   "gap_to_target": 0.07822647436812788,
+   "days_late_when_late": 8.381198347107437,
+   "severe": 0.05426245894616593
+  }
+ },
+ "other_months": {
+  "olist": {
+   "orders": 25799,
+   "promised_days": 24.125082367533626,
+   "actual_days": 10.260824062948176,
+   "late": 0.03984650567851467,
+   "on_time": 0.9601534943214853,
+   "pinball": 1.1817915423078422,
+   "gap_to_target": -0.02015349432148538,
+   "days_late_when_late": 8.782101167315176,
+   "severe": 0.01503934261017869
+  },
+  "without_guard": {
+   "orders": 25799,
+   "promised_days": 25.816775844024964,
+   "actual_days": 10.260824062948176,
+   "late": 0.020078297608434437,
+   "on_time": 0.9799217023915656,
+   "pinball": 1.1320857397573558,
+   "gap_to_target": -0.03992170239156562,
+   "days_late_when_late": 9.897683397683398,
+   "severe": 0.008023566804914919
+  },
+  "policy": {
+   "orders": 25799,
+   "promised_days": 27.087367727431296,
+   "actual_days": 10.260824062948176,
+   "late": 0.017946432032249313,
+   "on_time": 0.9820535679677507,
+   "pinball": 1.186770029846119,
+   "gap_to_target": -0.04205356796775074,
+   "days_late_when_late": 9.87257019438445,
+   "severe": 0.007209581766735145
+  },
+  "state": {
+   "orders": 25799,
+   "promised_days": 28.848986394821505,
+   "actual_days": 10.260824062948176,
+   "late": 0.017520058917012287,
+   "on_time": 0.9824799410829878,
+   "pinball": 1.2914593588898806,
+   "gap_to_target": -0.04247994108298776,
+   "days_late_when_late": 10.055309734513274,
+   "severe": 0.00701577580526377
+  }
+ },
+ "alarm_weeks": {
+  "olist": {
+   "orders": 10281,
+   "promised_days": 22.946503258437897,
+   "actual_days": 14.78007975877833,
+   "late": 0.1464838050773271,
+   "on_time": 0.8535161949226728,
+   "pinball": 1.9762221573776875,
+   "gap_to_target": 0.08648380507732706,
+   "days_late_when_late": 10.146082337317397,
+   "severe": 0.07158836689038031
+  },
+  "without_guard": {
+   "orders": 10281,
+   "promised_days": 24.71860713938333,
+   "actual_days": 14.78007975877833,
+   "late": 0.10874428557533314,
+   "on_time": 0.8912557144246669,
+   "pinball": 1.5987433129073054,
+   "gap_to_target": 0.048744285575333085,
+   "days_late_when_late": 9.21824686940966,
+   "severe": 0.047855266997373795
+  },
+  "policy": {
+   "orders": 10281,
+   "promised_days": 34.71860713938333,
+   "actual_days": 14.78007975877833,
+   "late": 0.03365431378270596,
+   "on_time": 0.966345686217294,
+   "pinball": 1.5180702266316517,
+   "gap_to_target": -0.026345686217294093,
+   "days_late_when_late": 9.560693641618498,
+   "severe": 0.01381188600330707
+  }
+ },
+ "august_not_used": {
+  "orders": 6351,
+  "olist": {
+   "orders": 6351,
+   "promised_days": 15.82034325303102,
+   "actual_days": 7.658164068650606,
+   "late": 0.061880018894662256,
+   "on_time": 0.9381199811053378,
+   "pinball": 0.7632309872461034,
+   "gap_to_target": 0.0018800188946622026,
+   "days_late_when_late": 4.419847328244275,
+   "severe": 0.008974964572508267
+  },
+  "policy": {
+   "orders": 6351,
+   "promised_days": 19.32372854668556,
+   "actual_days": 7.658164068650606,
+   "late": 0.015273185325145646,
+   "on_time": 0.9847268146748543,
+   "pinball": 0.7693717524799251,
+   "gap_to_target": -0.044726814674854405,
+   "days_late_when_late": 4.546391752577319,
+   "severe": 0.0026767438198708866
+  }
+ },
+ "interval_10_90": {
+  "asked": 0.8,
+  "got": 0.8126638619596366,
+  "orders_with_crossing": 3.0485945978903724e-05
+ },
+ "monitor": [
+  {
+   "monday": "2017-08-07",
+   "parcels": 896,
+   "share": 0.28348214285714285,
+   "usual": 0.32530429842005204,
+   "z": -1.000693223282628,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-08-14",
+   "parcels": 911,
+   "share": 0.2579582875960483,
+   "usual": 0.34697380864273675,
+   "z": -1.7312525970273482,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-08-21",
+   "parcels": 981,
+   "share": 0.2742099898063201,
+   "usual": 0.3582300275482094,
+   "z": -1.6423058084182192,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-08-28",
+   "parcels": 961,
+   "share": 0.31321540062434966,
+   "usual": 0.3582300275482094,
+   "z": -0.8790640951581259,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-09-04",
+   "parcels": 917,
+   "share": 0.2824427480916031,
+   "usual": 0.34697380864273675,
+   "z": -1.67032983313594,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-09-11",
+   "parcels": 868,
+   "share": 0.3191244239631336,
+   "usual": 0.32530429842005204,
+   "z": -0.11368919849743576,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-09-18",
+   "parcels": 1008,
+   "share": 0.3273809523809524,
+   "usual": 0.3140015509710328,
+   "z": 0.24715937165573715,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-09-25",
+   "parcels": 991,
+   "share": 0.3077699293642785,
+   "usual": 0.29834877174074625,
+   "z": 0.282007419072646,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-10-02",
+   "parcels": 1057,
+   "share": 0.36707663197729423,
+   "usual": 0.29834877174074625,
+   "z": 1.901340409553519,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-10-09",
+   "parcels": 970,
+   "share": 0.37216494845360826,
+   "usual": 0.29834877174074625,
+   "z": 2.028366457902479,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-10-16",
+   "parcels": 961,
+   "share": 0.39334027055150883,
+   "usual": 0.2956260361107107,
+   "z": 3.011596462644159,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2017-10-23",
+   "parcels": 982,
+   "share": 0.3859470468431772,
+   "usual": 0.31049266499431405,
+   "z": 2.0707462141843345,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2017-10-30",
+   "parcels": 1060,
+   "share": 0.3018867924528302,
+   "usual": 0.31616991229374164,
+   "z": -0.39407089263005524,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-11-06",
+   "parcels": 1037,
+   "share": 0.3471552555448409,
+   "usual": 0.31616991229374164,
+   "z": 0.8534166316956191,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-11-13",
+   "parcels": 944,
+   "share": 0.3739406779661017,
+   "usual": 0.31616991229374164,
+   "z": 1.57890323326473,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2017-11-20",
+   "parcels": 1087,
+   "share": 0.5087396504139834,
+   "usual": 0.31616991229374164,
+   "z": 8.166280689403209,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2017-11-27",
+   "parcels": 1227,
+   "share": 0.5321923390383048,
+   "usual": 0.323252688172043,
+   "z": 5.785171430523253,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2017-12-04",
+   "parcels": 1671,
+   "share": 0.5056852184320766,
+   "usual": 0.33726810396289664,
+   "z": 3.7047408543295237,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2017-12-11",
+   "parcels": 2830,
+   "share": 0.6434628975265018,
+   "usual": 0.33726810396289664,
+   "z": 6.82658056782524,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2017-12-18",
+   "parcels": 1939,
+   "share": 0.6699329551315111,
+   "usual": 0.33726810396289664,
+   "z": 7.350720431171242,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2017-12-25",
+   "parcels": 1502,
+   "share": 0.6231691078561917,
+   "usual": 0.33726810396289664,
+   "z": 6.266305869308092,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2018-01-01",
+   "parcels": 1150,
+   "share": 0.6252173913043478,
+   "usual": 0.33726810396289664,
+   "z": 6.243262846053622,
+   "alarm": true,
+   "first_alarm": true
+  },
+  {
+   "monday": "2018-01-08",
+   "parcels": 875,
+   "share": 0.6697142857142857,
+   "usual": 0.33726810396289664,
+   "z": 7.106718490327146,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-01-15",
+   "parcels": 1017,
+   "share": 0.4729596853490659,
+   "usual": 0.33726810396289664,
+   "z": 2.924618138367569,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-01-22",
+   "parcels": 1478,
+   "share": 0.4871447902571042,
+   "usual": 0.33726810396289664,
+   "z": 3.2830542954577413,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-01-29",
+   "parcels": 1802,
+   "share": 0.49944506104328523,
+   "usual": 0.33726810396289664,
+   "z": 3.5758964631841508,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-02-05",
+   "parcels": 1666,
+   "share": 0.48739495798319327,
+   "usual": 0.33726810396289664,
+   "z": 3.302081728604609,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-02-12",
+   "parcels": 1466,
+   "share": 0.5177353342428377,
+   "usual": 0.33726810396289664,
+   "z": 3.9519677539854143,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-02-19",
+   "parcels": 1319,
+   "share": 0.6762699014404853,
+   "usual": 0.33726810396289664,
+   "z": 7.393579881304025,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-02-26",
+   "parcels": 1585,
+   "share": 0.5779179810725552,
+   "usual": 0.33726810396289664,
+   "z": 5.284403615150353,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-03-05",
+   "parcels": 1573,
+   "share": 0.5524475524475524,
+   "usual": 0.33726810396289664,
+   "z": 4.723876240880373,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-03-12",
+   "parcels": 1670,
+   "share": 0.5658682634730539,
+   "usual": 0.33726810396289664,
+   "z": 5.028514715689479,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-03-19",
+   "parcels": 1756,
+   "share": 0.607630979498861,
+   "usual": 0.33726810396289664,
+   "z": 5.956622552116672,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-03-26",
+   "parcels": 1679,
+   "share": 0.5830851697438951,
+   "usual": 0.33726810396289664,
+   "z": 5.408173577768681,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-04-02",
+   "parcels": 1695,
+   "share": 0.5368731563421829,
+   "usual": 0.33726810396289664,
+   "z": 4.392808225661825,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-04-09",
+   "parcels": 1575,
+   "share": 0.48253968253968255,
+   "usual": 0.33726810396289664,
+   "z": 3.1893138675430266,
+   "alarm": true,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-04-16",
+   "parcels": 1487,
+   "share": 0.3665097511768662,
+   "usual": 0.33726810396289664,
+   "z": 0.640680059280864,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-04-23",
+   "parcels": 1379,
+   "share": 0.2828136330674402,
+   "usual": 0.33726810396289664,
+   "z": -1.1897322361661278,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-04-30",
+   "parcels": 1559,
+   "share": 0.2591404746632457,
+   "usual": 0.33726810396289664,
+   "z": -1.7146238762022823,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-05-07",
+   "parcels": 1618,
+   "share": 0.26637824474660077,
+   "usual": 0.35683250336085354,
+   "z": -3.370654094080498,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-05-14",
+   "parcels": 1689,
+   "share": 0.21906453522794553,
+   "usual": 0.35683250336085354,
+   "z": -5.155120203290347,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-05-21",
+   "parcels": 1578,
+   "share": 0.17934093789607097,
+   "usual": 0.35683250336085354,
+   "z": -6.597531000639093,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-05-28",
+   "parcels": 1807,
+   "share": 0.1975650249031544,
+   "usual": 0.32452102399883553,
+   "z": -1.8849803992757055,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-06-04",
+   "parcels": 1640,
+   "share": 0.4329268292682927,
+   "usual": 0.2923502127601352,
+   "z": 2.123353012578308,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-06-11",
+   "parcels": 1169,
+   "share": 0.30538922155688625,
+   "usual": 0.2745959389070205,
+   "z": 0.32127636413092475,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-06-18",
+   "parcels": 1244,
+   "share": 0.21864951768488747,
+   "usual": 0.26275935970492326,
+   "z": -0.5400428004523943,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-06-25",
+   "parcels": 1487,
+   "share": 0.14794889038332212,
+   "usual": 0.26275935970492326,
+   "z": -1.4083287450399018,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-07-02",
+   "parcels": 1446,
+   "share": 0.1334716459197787,
+   "usual": 0.26275935970492326,
+   "z": -1.9880994063297777,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-07-09",
+   "parcels": 1454,
+   "share": 0.13892709766162312,
+   "usual": 0.2391025049455956,
+   "z": -1.9182132274607373,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-07-16",
+   "parcels": 1431,
+   "share": 0.12368972746331237,
+   "usual": 0.2188570264564165,
+   "z": -1.4542676354611688,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-07-23",
+   "parcels": 979,
+   "share": 0.18896833503575078,
+   "usual": 0.20810727129402093,
+   "z": -0.2848710348360937,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-07-30",
+   "parcels": 1361,
+   "share": 0.2005878030859662,
+   "usual": 0.1884529813996127,
+   "z": 0.17957334608484674,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-08-06",
+   "parcels": 1755,
+   "share": 0.1396011396011396,
+   "usual": 0.17275695764323826,
+   "z": -0.5198146781863826,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-08-13",
+   "parcels": 1912,
+   "share": 0.22384937238493724,
+   "usual": 0.16845861270953644,
+   "z": 0.9272066861443953,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-08-20",
+   "parcels": 2044,
+   "share": 0.18101761252446183,
+   "usual": 0.16845861270953644,
+   "z": 0.24900257294823797,
+   "alarm": false,
+   "first_alarm": false
+  },
+  {
+   "monday": "2018-08-27",
+   "parcels": 1973,
+   "share": 0.18297009630005068,
+   "usual": 0.14377501499223086,
+   "z": 1.6418958350093582,
+   "alarm": false,
+   "first_alarm": false
+  }
+ ],
+ "corrections": [
+  {
+   "month": "2018-03",
+   "national": 8.0
+  },
+  {
+   "month": "2018-04",
+   "national": 8.5
+  },
+  {
+   "month": "2018-05",
+   "national": 7.75
+  },
+  {
+   "month": "2018-06",
+   "national": 6.5
+  },
+  {
+   "month": "2018-07",
+   "national": 3.25
+  },
+  {
+   "month": "2018-08",
+   "national": -3.5
+  }
+ ]
+}

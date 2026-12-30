@@ -1,0 +1,19 @@
+{
+ "freeze_date": "2018-03-01",
+ "target_late_rate": 0.06,
+ "chosen_by": "lowest pinball loss on orders bought 2017-09-01 to 2018-01-14",
+ "first": {
+  "correction": true,
+  "state_rule": "raise only",
+  "clean_level": false,
+  "threshold": 3.0,
+  "extra_days": 6
+ },
+ "second": {
+  "correction": false,
+  "state_rule": "none",
+  "clean_level": true,
+  "threshold": 3.0,
+  "extra_days": 10
+ }
+}

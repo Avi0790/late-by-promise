@@ -1,8 +1,12 @@
-"""python src/promise_model.py  ->  results/promise.json
+"""python src/promise_model.py  ->  results/promise.json      RETROSPECTIVE trade-off, not a deployable result
 
-Question: could Olist promise an earlier date without being late more often?
+Question: looking back, how much room was there to promise an earlier date without being late more often?
 
-For each month from March to August 2018 a model learns from the past and sets a delivery promise for that month's
+This compares whole curves, read at the late rate Olist turned out to have. Nobody knew that rate in advance, so the
+answer is an upper-level view of what is possible. src/policy.py asks the practical question: what would a rule fixed in
+advance have done?
+
+For each month from March to July 2018 a model learns from the past and sets a delivery promise for that month's
 orders. A promise is a high quantile of delivery time. Raising the quantile gives safer, longer promises, so each
 method draws a curve: average days promised against share late. Olist's real promise is one point, extended to a
 curve by moving every date by the same number of days.
@@ -23,9 +27,9 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from db import ROOT, connect, frame
+from db import connect, frame, write_json
 
-MONTHS = pd.date_range("2018-03-01", "2018-08-01", freq="MS")
+MONTHS = pd.date_range("2018-03-01", "2018-07-01", freq="MS")
 QUANTILES = [0.70, 0.80, 0.85, 0.90, 0.925, 0.95, 0.97, 0.98]
 GAP = pd.Timedelta(days=45)
 NUM = ["distance_km", "same_state", "log_weight", "log_volume", "freight", "log_value", "items", "sellers", "weekday", "handover_allowed_days", "seller_recent_days", "route_recent_days", "route_recent_q90"]
@@ -48,7 +52,7 @@ def recent(train: pd.DataFrame, orders: pd.DataFrame, asof: pd.Timestamp) -> pd.
     """Recent speed of the seller and of the route, from orders delivered in the 60 days before `asof`."""
     w = train[(train.delivered_at < asof) & (train.delivered_at >= asof - pd.Timedelta(days=60))]
     o = orders.copy()
-    o["seller_recent_days"] = o.seller_id.map(((w.handed_over_at - w.purchased_at).dt.total_seconds() / 86400).groupby(w.seller_id).median())
+    o["seller_recent_days"] = o.lead_seller_id.map(((w.handed_over_at - w.purchased_at).dt.total_seconds() / 86400).groupby(w.lead_seller_id).median())
     g = w.groupby(["seller_state", "customer_state"], observed=True).actual_days
     key = pd.MultiIndex.from_frame(o[["seller_state", "customer_state"]])
     enough = g.size() >= 20
@@ -66,8 +70,11 @@ def curve_point(promise: np.ndarray, actual: np.ndarray) -> dict:
     return {"days": float(promise.mean()), "late": float((actual > promise).mean())}
 
 
-def days_at(curve: list[dict], late: float) -> float:
+def days_at(curve: list[dict], late: float) -> float | None:
+    """Days promised at a late rate, read between measured points. None outside them: np.interp would silently repeat the end point."""
     c = sorted(curve, key=lambda p: p["late"])
+    if not c or not c[0]["late"] <= late <= c[-1]["late"]:
+        return None
     return float(np.interp(late, [p["late"] for p in c], [p["days"] for p in c]))
 
 
@@ -86,9 +93,10 @@ def backtest(d: pd.DataFrame, num: list[str], quantiles: list[float], gap: pd.Ti
     return pd.concat(parts)
 
 
-def saved(t: pd.DataFrame, quantiles: list[float]) -> float:
+def saved(t: pd.DataFrame, quantiles: list[float]) -> float | None:
     y, act = t.actual_days.to_numpy(), t.promised_days.to_numpy()
-    return act.mean() - days_at([curve_point(t[f"model_{q}"].to_numpy(), y) for q in quantiles], (y > act).mean())
+    at = days_at([curve_point(t[f"model_{q}"].to_numpy(), y) for q in quantiles], (y > act).mean())
+    return None if at is None else act.mean() - at
 
 
 def run(d: pd.DataFrame) -> dict:
@@ -107,22 +115,31 @@ def run(d: pd.DataFrame) -> dict:
     for _ in range(400):
         ix = np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))])
         late = (y[ix] > act[ix]).mean()
-        diff.append(act[ix].mean() - days_at([curve_point(pm[q][ix], y[ix]) for q in QUANTILES], late))
-    few = [0.85, 0.90, 0.925]
+        at = days_at([curve_point(pm[q][ix], y[ix]) for q in QUANTILES], late)
+        if at is not None:
+            diff.append(act[ix].mean() - at)
+    few = [0.80, 0.85, 0.90, 0.925, 0.95]
     month = t.purchased_at.dt.strftime("%Y-%m")
     no_gap = backtest(d, NUM, few, pd.Timedelta(0))
     checks = {"without_gap": {"saved": saved(no_gap, few), **curve_point(no_gap["model_0.9"].to_numpy(), y)}, "without_handover_date": saved(backtest(d, [c for c in NUM if c != "handover_allowed_days"], few), few), "without_one_month": {m: saved(t[month != m], QUANTILES) for m in sorted(month.unique())}}
+    # From 23 May to 10 June 2018 Olist raised its own promises to as much as 39 days (the truckers' strike). Cutting dates in those weeks is easy.
+    buffer = t.purchased_at.between("2018-05-23", "2018-06-11", inclusive="left")
+    checks["without_olists_strike_buffer"] = saved(t[~buffer], QUANTILES)
+    checks["bootstrap_draws_out_of_range"] = 400 - len(diff)
+    raw = np.column_stack([t[f"model_{q}"] for q in QUANTILES])
+    checks["orders_with_quantile_crossing"] = float((np.diff(raw, axis=1) < 0).any(axis=1).mean())
+    checks["largest_crossing_days"] = float(max(0, -np.diff(raw, axis=1).min()))
     # Used only to show months and states. It is the curve point closest to Olist's late rate, picked with test data.
     q_pick = min(curves["model"], key=lambda p: abs(p["late"] - now["late"]))["q"]
     pick = t[f"model_{q_pick}"].to_numpy()
     by_month = [{"month": k, "orders": len(g), "olist_days": g.promised_days.mean(), "olist_late": (g.actual_days > g.promised_days).mean(), "model_days": g[f"model_{q_pick}"].mean(), "model_late": (g.actual_days > g[f"model_{q_pick}"]).mean()} for k, g in t.groupby(t.purchased_at.dt.strftime("%Y-%m"))]
     st = t.assign(p=pick).groupby("customer_state", observed=True).apply(lambda g: pd.Series({"orders": len(g), "olist_days": g.promised_days.mean(), "olist_late": (g.actual_days > g.promised_days).mean(), "model_days": g.p.mean(), "model_late": (g.actual_days > g.p).mean()}), include_groups=False).reset_index()
-    return {"test_orders": len(t), "olist": now, "curves": curves, "days_at_olist_late_rate": same, "days_saved": now["days"] - same["model"], "days_saved_ci": [float(np.quantile(diff, 0.025)), float(np.quantile(diff, 0.975))], "late_at_olist_days": {"model": float(np.interp(now["days"], [p["days"] for p in curves["model"]], [p["late"] for p in curves["model"]]))},
+    return {"test_orders": len(t), "olist": now, "curves": curves, "days_at_olist_late_rate": same, "days_saved": now["days"] - same["model"], "days_saved_ci": [float(np.quantile(diff, 0.025)), float(np.quantile(diff, 0.975))], 
             "checks": checks, "chosen_quantile": q_pick, "by_month": by_month, "by_state": st[st.orders >= 300].sort_values("orders", ascending=False).to_dict("records"), "asked_vs_got": [{"asked_on_time": p["q"], "got_on_time": 1 - p["late"]} for p in curves["model"]]}
 
 
 if __name__ == "__main__":
     with connect() as c:
         res = run(frame(c, "SELECT * FROM mart.delivery"))
-    (ROOT / "results/promise.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+    write_json("promise", res)
     print(json.dumps({k: v for k, v in res.items() if k not in ("by_state",)}, default=lambda v: round(float(v), 4))[:5000])
