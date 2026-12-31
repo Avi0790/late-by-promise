@@ -90,7 +90,12 @@ def backtest(d: pd.DataFrame, num: list[str], quantiles: list[float], gap: pd.Ti
             h.fit(tr[num + CAT], tr.actual_days)
             out[f"model_{q}"] = np.ceil(h.predict(te[num + CAT])).clip(1)
         parts.append(out)
-    return pd.concat(parts)
+    t = pd.concat(parts)
+    cols = [f"model_{q}" for q in sorted(quantiles)]
+    raw = t[cols].to_numpy()
+    t["crossed"], t["crossed_days"] = (np.diff(raw, axis=1) < 0).any(axis=1), np.maximum(0, -np.diff(raw, axis=1).min(axis=1))
+    t[cols] = np.sort(raw, axis=1)  # each quantile is fitted alone, so a 95% date can come out before a 90% date; sorting repairs that
+    return t
 
 
 def saved(t: pd.DataFrame, quantiles: list[float]) -> float | None:
@@ -126,9 +131,7 @@ def run(d: pd.DataFrame) -> dict:
     buffer = t.purchased_at.between("2018-05-23", "2018-06-11", inclusive="left")
     checks["without_olists_strike_buffer"] = saved(t[~buffer], QUANTILES)
     checks["bootstrap_draws_out_of_range"] = 400 - len(diff)
-    raw = np.column_stack([t[f"model_{q}"] for q in QUANTILES])
-    checks["orders_with_quantile_crossing"] = float((np.diff(raw, axis=1) < 0).any(axis=1).mean())
-    checks["largest_crossing_days"] = float(max(0, -np.diff(raw, axis=1).min()))
+    checks["orders_with_quantile_crossing_before_repair"], checks["largest_crossing_days"] = float(t.crossed.mean()), float(t.crossed_days.max())
     # Used only to show months and states. It is the curve point closest to Olist's late rate, picked with test data.
     q_pick = min(curves["model"], key=lambda p: abs(p["late"] - now["late"]))["q"]
     pick = t[f"model_{q_pick}"].to_numpy()

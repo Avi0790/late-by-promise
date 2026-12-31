@@ -251,7 +251,7 @@ def main() -> None:
     august, t = t[t.purchased_at >= END], t[t.purchased_at < END]
     draws = week_draws(t)
     rules = {"olist": "Olist's dates", "constant": "One number for everyone", "state": "Quantile by customer state", "route": "Quantile by route", "v1_model": "Version 1 model", "first_design": "First guarded design (failed)", "policy": "Second guarded design"}
-    extra = {"safe_uncorrected": "Checkout-safe model, no correction", "without_guard": "Second design without the monitor", "state_guarded": "State quantile with the same monitor"}
+    extra = {"safe_uncorrected": "Checkout-safe model, no correction", "state_guarded": "State quantile with the same monitor"}
     table = []
     for c_, n in {**rules, **extra}.items():
         m = by_month(t, c_, tau)
@@ -271,7 +271,7 @@ def main() -> None:
     fixed = np.sort(cross, axis=1)
     first_alarm = alarms(w, one["threshold"], one["clean_level"]).alarm
     w = alarms(w, s["threshold"], s["clean_level"]).assign(first_alarm=first_alarm)
-    out = {"settings": settings, "tried": tried, "table": table, "states": states,
+    out = {"settings": settings, "tried": tried, "table": table, "states": states, "v1_vs": {k: paired(t, "v1_model", k, tau, draws) for k in ("constant", "state", "route", "safe_uncorrected")},
            "policy_vs": {k: paired(t, "policy", k, tau, draws) for k in ("v1_model", "state", "without_guard", "state_guarded", "first_design")},
            "without_olists_strike_buffer": {"orders": int((~buffer).sum()), **{k: score(t[~buffer], k, tau) for k in ("olist", "policy")}},
            "march": {k: score(t[~normal], k, tau) for k in ("olist", "without_guard", "policy", "state")}, "other_months": {k: score(t[normal], k, tau) for k in ("olist", "without_guard", "policy", "state")},
