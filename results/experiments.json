@@ -10,27 +10,39 @@
   "options": [
    {
     "smallest_effect": 0.05,
-    "per_arm": 1335,
-    "months_at_average_volume": 10.019751135690303,
-    "months_at_recent_volume": 13.400250941028858
+    "answers_per_arm": 1335,
+    "assigned_if_40_percent_answer": 3338,
+    "assigned_if_60_percent_answer": 2225,
+    "assigned_if_80_percent_answer": 1669,
+    "months_at_average_volume": 16.699585226150504,
+    "months_at_recent_volume": 22.33375156838143
    },
    {
     "smallest_effect": 0.08,
-    "per_arm": 535,
-    "months_at_average_volume": 4.015405885838436,
-    "months_at_recent_volume": 5.370138017565872
+    "answers_per_arm": 535,
+    "assigned_if_40_percent_answer": 1338,
+    "assigned_if_60_percent_answer": 892,
+    "assigned_if_80_percent_answer": 669,
+    "months_at_average_volume": 6.69234314306406,
+    "months_at_recent_volume": 8.950230029276455
    },
    {
     "smallest_effect": 0.1,
-    "per_arm": 347,
-    "months_at_average_volume": 2.6043847521232473,
-    "months_at_recent_volume": 3.4830614805520703
+    "answers_per_arm": 347,
+    "assigned_if_40_percent_answer": 868,
+    "assigned_if_60_percent_answer": 579,
+    "assigned_if_80_percent_answer": 434,
+    "months_at_average_volume": 4.340641253538745,
+    "months_at_recent_volume": 5.805102467586784
    },
    {
     "smallest_effect": 0.15,
-    "per_arm": 159,
-    "months_at_average_volume": 1.1933636184080585,
-    "months_at_recent_volume": 1.5959849435382685
+    "answers_per_arm": 159,
+    "assigned_if_40_percent_answer": 398,
+    "assigned_if_60_percent_answer": 265,
+    "assigned_if_80_percent_answer": 199,
+    "months_at_average_volume": 1.988939364013431,
+    "months_at_recent_volume": 2.6599749058971143
    }
   ],
   "simulated": {
@@ -38,54 +50,124 @@
    "per_arm": 347,
    "power": 0.798,
    "false_alarms": 0.0445
-  }
+  },
+  "missing_answers": [
+   {
+    "answer_control": 0.95,
+    "answer_treated": 0.95,
+    "among_those_who_answer": -0.09999999999999998,
+    "lowest": -0.14500000000000013,
+    "highest": -0.04500000000000004
+   },
+   {
+    "answer_control": 0.8,
+    "answer_treated": 0.8,
+    "among_those_who_answer": -0.09999999999999998,
+    "lowest": -0.2799999999999999,
+    "highest": 0.11999999999999988
+   },
+   {
+    "answer_control": 0.6,
+    "answer_treated": 0.6,
+    "among_those_who_answer": -0.09999999999999998,
+    "lowest": -0.46000000000000013,
+    "highest": 0.3400000000000001
+   },
+   {
+    "answer_control": 0.6,
+    "answer_treated": 0.5,
+    "among_those_who_answer": -0.09999999999999998,
+    "lowest": -0.5217953782342486,
+    "highest": 0.37820462176575165
+   }
+  ]
  },
  "promise": {
-  "baseline_late": 0.07182488872629718,
-  "orders_per_week": 1510.6184210526317,
+  "rule": "olist_plus_3",
+  "baseline_late": 0.0791246039348611,
+  "expected_late": 0.05791761845110898,
+  "orders_per_week": 1426.3813813813815,
+  "clustering": {
+   "orders_per_customer": 1.027047890052673,
+   "correlation": 0.28067825923116924,
+   "design_effect": 1.0167691351105026
+  },
+  "looks": {
+   "number": 3,
+   "limits": [
+    3.4700760194641562,
+    2.453714284595927,
+    2.0034493239460955
+   ],
+   "size_factor": 1.0448658650191647
+  },
   "options": [
    {
     "smallest_effect": 0.01,
-    "per_arm": 9788,
-    "weeks": 12.958931075631275
+    "orders_per_arm": 11446,
+    "customers_per_arm": 11145,
+    "weeks": 16.049003652746926
    },
    {
     "smallest_effect": 0.015,
-    "per_arm": 4198,
-    "weeks": 5.557988624387014
+    "orders_per_arm": 4928,
+    "customers_per_arm": 4799,
+    "weeks": 6.90979294082971
    },
    {
     "smallest_effect": 0.02,
-    "per_arm": 2276,
-    "weeks": 3.0133354237982
+    "orders_per_arm": 2683,
+    "customers_per_arm": 2613,
+    "weeks": 3.761967220017474
    },
    {
     "smallest_effect": 0.03,
-    "per_arm": 934,
-    "weeks": 1.2365796510665725
+    "orders_per_arm": 1112,
+    "customers_per_arm": 1083,
+    "weeks": 1.559190290219691
    }
   ],
   "replayed": {
-   "per_arm": 4198,
-   "power": 1.0,
-   "difference_in_history": -0.04813730870068898,
-   "note": "Replays history. It checks the size of the test, not whether customers accept longer dates."
+   "per_arm": 4928,
+   "power": 0.988,
+   "difference_in_history": -0.021206985483752126
   },
   "conversion_guardrail": [
    {
     "assumed_conversion": 0.01,
+    "relative_margin": 0.05,
     "margin": 0.0005,
     "visitors_per_arm": 621632
    },
    {
+    "assumed_conversion": 0.01,
+    "relative_margin": 0.1,
+    "margin": 0.001,
+    "visitors_per_arm": 155408
+   },
+   {
     "assumed_conversion": 0.02,
+    "relative_margin": 0.05,
     "margin": 0.001,
     "visitors_per_arm": 307677
    },
    {
+    "assumed_conversion": 0.02,
+    "relative_margin": 0.1,
+    "margin": 0.002,
+    "visitors_per_arm": 76920
+   },
+   {
     "assumed_conversion": 0.03,
+    "relative_margin": 0.05,
     "margin": 0.0015,
     "visitors_per_arm": 203025
+   },
+   {
+    "assumed_conversion": 0.03,
+    "relative_margin": 0.1,
+    "margin": 0.003,
+    "visitors_per_arm": 50757
    }
   ]
  }

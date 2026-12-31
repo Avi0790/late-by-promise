@@ -23,7 +23,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:6px 0 0}
 .out{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}.out b,.nums b{display:block;font-size:32px;font-weight:800;font-stretch:80%;line-height:1.1;font-variant-numeric:tabular-nums}.out span,.nums span{font-size:15px}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 24px;margin:20px 0 26px}.nums small{display:block;color:var(--soft);font-size:14px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:650;vertical-align:bottom}td.t,th.t{text-align:left;white-space:normal;min-width:170px}
-th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}th button:hover{text-decoration:underline}tr.go{cursor:pointer}tr.go:hover td{background:var(--tint)}td button{font:inherit;background:none;border:0;padding:0;color:#1d56b0;text-decoration:underline;cursor:pointer}tr.on td{background:#fff3c4}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}th button:hover{text-decoration:underline}tr.go{cursor:pointer}tr.go:hover td{background:var(--tint)}td button{font:inherit;background:none;border:0;padding:0;color:#1d56b0;text-decoration:underline;cursor:pointer}tr.on td{background:#fff3c4}td.no{color:var(--red)}.verdict{border-left:0;background:var(--tint);border-radius:6px;padding:20px 24px;margin:18px 0}.verdict h3{margin:0 0 6px;font-size:22px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:10;background:#fff;padding:8px 12px}
 .bar{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end}.bar label{font-size:15px;display:block}.bar select,.bar input[type=text],.grid input,.grid select{font:inherit;font-size:16px;display:block;margin-top:4px;padding:8px 10px;border:1px solid #9fadc6;border-radius:4px;background:#fff;color:var(--ink);max-width:100%}.check{display:flex!important;gap:8px;align-items:center;padding:9px 0}.check input{width:18px;height:18px;accent-color:var(--ink)}
 .btn{font:inherit;font-size:16px;font-weight:650;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}.btn:hover{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 22px}.grid label{font-size:15px;font-weight:500!important}.grid input{width:100%}fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:8px}
@@ -37,26 +37,35 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 @media(max-width:760px){.nums{grid-template-columns:1fr 1fr}}@media(max-width:560px){.out{grid-template-columns:1fr}.out div{display:flex;gap:12px;align-items:baseline}.tool{padding:18px}.w{padding:0 18px}.bar label,.bar select{width:100%}}
 @media print{nav,.btn{display:none}[data-view]{display:block!important}}
 </style></head><body>
+<a class="skip" href="#content">Skip to content</a>
 <nav aria-label="Views"><div class="w" role="tablist">
-<button role="tab" data-go="story">The story</button><button role="tab" data-go="explore">Explore orders</button><button role="tab" data-go="sellers">Sellers</button><button role="tab" data-go="simulator">Business simulator</button><button role="tab" data-go="method">Method and checks</button></div></nav>
+<button role="tab" data-go="story">The story</button><button role="tab" data-go="decide">Decide</button><button role="tab" data-go="explore">Explore orders</button><button role="tab" data-go="sellers">Sellers</button><button role="tab" data-go="simulator">Business simulator</button><button role="tab" data-go="method">Method and checks</button></div></nav>
 
+<div id="content" tabindex="-1"></div>
 <div data-view="story"><header><div class="w"><h1>Promised in [[promised0]] days. Arrived in [[actual0]]. Still late for 1 order in [[one_in]].</h1>
-<p>Olist, a Brazilian marketplace, padded its delivery dates by about [[slack]] days and still missed [[late]] of them. This project uses [[orders]] real orders to ask where the time goes, what lateness does to reviews, and what a better promise would really achieve.</p>
+<p>Olist, a Brazilian marketplace, padded its delivery dates by about [[slack]] days and still missed [[late]] of them. This project uses [[orders]] real orders to ask why, and what a better promise can and cannot do.</p>
 <div class="chart" id="hist"></div></div></header>
 <main class="w">
-<section><h2>A model fixed in advance cuts late orders by [[v_cut]], but it promises [[v_more]] more days</h2>
-<p>I set the rules using orders up to 1 March 2018 and then scored them on [[test_n]] later orders, bought from March to July 2018. The aim was at most [[target]] late, which is what Olist had managed until then. Lower and further left is better. The lines show 95% ranges.</p>
-<div id="rules"></div>
-<p style="margin-top:18px">Olist's own dates averaged [[o_days]] days with [[o_late]] late. The model averaged [[v_days]] days with [[v_late]] late. That is [[v_fewer]] points fewer late orders (95% range [[v_fewer_ci]]) for [[v_more]] more days (range [[v_more_ci]]).</p>
-<p>A simple table with one number per state gets [[s_late]] late but needs [[s_days]] days. So the model earns its place, and the choice between fewer late orders and shorter dates stays a business decision.</p>
+<section><h2>Three more days would have cut late orders by about a quarter. A model did no better on that count</h2>
+<p>I scored each rule on [[all.orders]] orders over [[all.weeks]] weeks, month by month, using only what was known at the time. Lower means fewer late orders. Further left means shorter dates.</p>
+<div class="bar" style="margin-bottom:12px"><label>Period<select id="rw"><option value="all">All eleven months, Sep 2017 to Jul 2018</option><option value="early">Before 15 January 2018, with Black Friday</option><option value="final">March to July 2018</option></select></label></div>
+<div class="key"><span><i style="background:var(--orange)"></i>Today</span><span><i style="background:var(--green)"></i>Recommended pilot</span><span><i style="background:var(--blue)"></i>Model candidate</span><span><i style="background:#6b7a94"></i>Others</span></div>
+<div id="rules"></div><p class="note" id="rulesnote" aria-live="polite" style="margin-top:8px"></p>
+<p><b>[[rec.name]]:</b> [[rec.all.late]] late against [[cur.all.late]], a drop of [[rec_vs_cur.all.late]] points (95% range [[rec_vs_cur.all.late_ci]]). It is one setting to change.</p>
+<p><b>[[cand.name]]:</b> [[cand.all.late]] late with [[cand_vs_rec.all.days]] fewer days on average, and it leaves [[cand.all.same]] of dates as they are. The difference in late orders between the two could be chance. The model is better targeted, but at the example costs in the simulator it does not pay for itself.</p>
 <details><summary>All rules, with every measure</summary><div class="scroll" id="ruletable"></div><p class="note">Pinball loss weighs days promised against days late at the [[target]] target. Lower is better. Severe means more than 7 days late.</p></details></section>
 
-<section><h2>Looking back, there was room for [[saved]] fewer days. Nobody could have known where</h2>
-<p>If the exact late rate had been known in advance, the model could have matched Olist's [[o_late]] with [[h_days]] days in place of [[o_days]] (saving range [[h_lo]] to [[h_hi]]). An earlier version of this project led with that number. It is a view in hindsight, so it is here as context only.</p>
-<div class="tool"><label for="r">Orders allowed to be late: <span id="rv"></span></label><input type="range" id="r" min="2" max="16" step="0.1"><div class="out" id="out" aria-live="polite"></div></div>
-<div class="key"><span><i style="background:var(--blue)"></i>Model for each order</span><span><i style="background:var(--green)"></i>Simple table by state</span><span><i style="background:var(--orange)"></i>Olist's dates, all moved by the same days</span></div>
-<div id="curve"></div>
-<p class="note" style="margin-top:14px">Olist raised its own promises to almost 40 days for orders bought between 23 May and 10 June 2018. Without those weeks the saving is [[nobuffer]] days.</p></section>
+<section><h2>A later date is not a faster parcel</h2>
+<p>Every rule here changes only the date shown to the customer. The parcels arrive on the same day as before: half within [[median_actual]] days, nine in ten within [[p90_actual]]. What changes is how many promises are kept.</p>
+<div class="bar" style="margin-bottom:14px"><label>Rule<select id="tr"></select></label></div>
+<div class="two"><div><h3>Average days</h3><div id="days"></div></div><div><h3>What happens to each order's label</h3><div class="scroll" id="matrix"></div><p class="note" id="matrixnote" aria-live="polite" style="margin-top:10px"></p></div></div>
+<p style="margin-top:18px">So the gain is in expectations, not in speed. Customers may be happier when a promise holds, but some may not buy when they see a longer date. This data has no visitors who left, so it cannot show that.</p></section>
+
+<section><h2>On its own, the model made things worse before it made them better</h2>
+<p>Used alone, the model also shortens dates. From September to mid-January it promised [[alone_vs_cur.early.days]] days less than Olist and had [[alone.early.late]] late orders against [[cur.early.late]]. From March to July it promised more days and had [[alone.final.late]] against [[cur.final.late]].</p>
+<div class="key"><span><i style="background:var(--orange)"></i>Olist's dates</span><span><i style="background:#6b7a94"></i>Model alone</span><span><i style="background:var(--blue)"></i>Model, only to extend</span></div>
+<div id="bymonth"></div>
+<p style="margin-top:14px">An earlier version of this project showed only the good months. Over all eleven, the model alone has [[alone.all.late]] late against [[cur.all.late]], and [[alone.all.states_worse]] of [[alone.all.states_n]] states get worse. It learned from calm months and was too optimistic when parcels slowed down. Using it only to extend dates removes that risk.</p></section>
 
 <section><h2>In March 2018 parcels slowed down just as promises got shorter</h2>
 <p>[[sl_slow]] of orders bought from 12 February to 31 March were late, against [[sl_before]] in January. Sellers were not slower: they took [[ha_slow]] days to hand over, against [[ha_before]]. Time on the road rose from [[tr_before]] to [[tr_slow]] days, while the average promise fell from [[pr_before]] to [[pr_slow]] days.</p>
@@ -66,14 +75,17 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 <h3>Could it have been seen coming?</h3>
 <p>Every Monday, a monitor counts how many parcels missed their predicted middle date in the past week. That is known at once, with no waiting for late parcels. It was in alarm from [[alarm_from]] to [[alarm_to]]: Black Friday set it off, and it never returned to normal before March.</p>
 <div id="monitor"></div>
-<p style="margin-top:14px">Adding [[extra]] days while the alarm is on would have cut late orders in March from [[mar_w]] to [[mar_p]]. In the other months it made promises longer and hardly changed late orders ([[oth_w]] to [[oth_p]]). Over the full test the balance is too close to call (pinball change [[guard_pin]], range [[guard_pin_ci]]). I would use the monitor to warn a person, not to change dates by itself.</p></section>
+<p style="margin-top:14px">Adding [[extra]] days while the alarm is on would have cut late orders in March from [[mar_w]] to [[mar_p]]. Over all eleven months it helps (pinball change [[guard_all]], range [[guard_all_ci]]), but its settings were chosen on part of them. From March to July alone the gain could be chance (range [[guard_fin_ci]]). I would use it to warn a person first.</p></section>
 
 <section><h2>Distance matters, and late orders are spread out</h2>
 <p>[[inter]] of orders between states are late, against [[same]] within one state. The ten routes with the most late orders have [[top10_late]] of the late orders, but also [[top10_orders]] of all orders. They are busy more than they are bad.</p>
-<div class="bar" style="margin-bottom:10px"><label>Show on the map<select id="mapmetric"><option value="late">Late rate, Jan 2017 to Jul 2018</option><option value="actual">Average days to deliver</option><option value="v1">Late rate with the model, Mar to Jul 2018</option><option value="ol">Late rate with Olist's dates, Mar to Jul 2018</option></select></label></div>
+<div class="bar" style="margin-bottom:10px"><label>Show on the map<select id="mapmetric"><option value="late">Late rate, Jan 2017 to Jul 2018</option><option value="actual">Average days to deliver</option><option value="change">Fewer late orders if the model extends dates</option><option value="extension">Days added on average if the model extends dates</option></select></label></div>
 <div class="two"><div><div class="map" id="map"></div><div id="maplegend"></div><p class="note" id="mapnote" aria-live="polite"></p></div><div class="scroll" id="statetable"></div></div>
+<h3>Where would I try the model?</h3>
+<p>In Bahia the model cuts late orders from [[cand.BA.before]] to [[cand.BA.after]], but the middle order gets [[cand.BA.median]] more days and one in ten gets [[cand.BA.p90]]. In Minas Gerais the middle order keeps its date, and late orders fall from [[cand.MG.before]] to [[cand.MG.after]]. The first is a trade to watch. The second is close to free.</p>
+<div class="scroll" id="pilot"></div><p class="note">Days added: for the middle order, for one in ten, and for one in twenty. Over 7: share of orders with more than 7 extra days. Test: at least 1,000 orders, a clear drop, and no more than 2 days added on average. Test and watch sales: the same, but more days. Withhold: too few orders or no clear drop.</p>
 <h3>By distance</h3><div id="distance"></div>
-<p style="margin-top:14px">An earlier version suggested the model made service worse in Minas Gerais (MG). With the corrected test it does not: [[mg_v]] late, against [[mg_o]] with Olist's dates. [[states_worse]] of [[states_n]] states with enough orders do worse with the model.</p></section>
+</section>
 
 <section><h2>In [[after_share]] of late orders, the seller had handed over in time</h2>
 <p>In [[seller_share]] the handover was late. Even then, the handover delay alone was long enough to explain the late arrival in only [[covers]] of those orders. The data has one handover time per order and no carrier name, so it shows where time was lost, not who is to blame.</p>
@@ -86,18 +98,36 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 <p>[[low_late]] of late orders get one or two stars, against [[low_ok]] of the others. Adjusted for state, product, month and value it is [[adj_late]] against [[adj_ok]]. Part of this comes from timing: Olist sends the survey about [[sent_days]] days after the promised date, even if nothing has arrived. [[sent_share]] of late customers had it by the day of arrival.</p>
 <div class="two"><div><h3>One or two stars, by delay</h3><div id="delay"></div></div>
 <div><h3>Same delay, different survey time</h3><div class="key"><span><i style="background:var(--blue)"></i>Sent after arrival</span><span><i style="background:var(--orange)"></i>Sent by the day of arrival</span></div><div id="survey"></div></div></div>
-<p style="margin-top:18px">Among orders one to four days late, a survey sent by the day of arrival scores [[gap]] stars lower (95% range [[gap_lo]] to [[gap_hi]], [[gap_n]] reviews) at the same delay, state and month. If same-day surveys are counted the other way, or left out, the gap is [[gap_same]] or [[gap_none]]. It is a strong link, not an experiment.</p></section>
+<p style="margin-top:18px">Among orders one to four days late, a survey sent by the day of arrival scores [[gap]] stars lower (95% range [[gap_lo]] to [[gap_hi]], [[gap_n]] reviews) at the same delay, state and month. If same-day surveys are counted the other way, or left out, the gap is [[gap_same]] or [[gap_none]]. This is a link in past data. Whether the timing causes the low scores needs an experiment.</p></section>
 
 <section><h2>Late customers seem to come back less, but the evidence is thin</h2>
 <p>[[rep_late]] of customers with a late first order bought again within 180 days, against [[rep_ok]] of the others. Adjusted, the odds ratio is [[rep_or]] with a range of [[rep_lo]] to [[rep_hi]], which includes no effect. Four other definitions give [[sens_lo]] to [[sens_hi]].</p>
 <p>A survival model that uses every customer finds a rate [[hr]] times as high (range [[hr_lo]] to [[hr_hi]]). All six point the same way and one passes the usual test. That is a reason to measure it properly, not a result to budget with.</p></section>
 
 <section><h2>What I would do</h2><ol>
-<li>Do not promise shorter dates yet. The evidence supports fewer late orders, not faster promises.</li>
-<li>Run the model beside the current dates without showing them to customers, then test it on some customers while watching sales. Longer dates may cost orders, and this data cannot show that.</li>
+<li><b>Pilot [[pilot_days]] more days</b> on half of the customers, and measure sales as well as late orders. With the example costs it stops paying if it loses more than [[rec.money.sales]] of sales.</li>
+<li><b>Run the model unseen,</b> only to extend dates. It has to beat the simple rule on new orders before anyone pays for it.</li>
 <li>Send the review survey after the parcel arrives, first for half of the late orders.</li>
 <li>Use the weekly monitor as an early warning to the delivery team.</li>
-<li>Start with the [[flagged]] flagged sellers, and judge success against sellers who were not contacted.</li></ol></section></main></div>
+<li>Start with the [[flagged]] flagged sellers, and judge success against sellers who were not contacted.</li></ol>
+<p><button class="btn" data-go="decide">Set your own limits</button></p></section></main></div>
+
+<main class="w" data-view="decide" hidden><section><h2>Which rule fits your limits?</h2>
+<p>Set what you can accept. Every rule is checked against every limit, and the reasons are listed. There is no hidden score.</p>
+<form id="limits" class="tool" onsubmit="return false"><div class="grid">
+<label>Period<select id="l_window"><option value="all">All eleven months</option><option value="early">Before 15 January 2018</option><option value="final">March to July 2018</option></select></label>
+<label>Most orders late (%)<input type="number" id="l_max_late" min="0" max="100" step="0.5"></label>
+<label>Most days added on average<input type="number" id="l_max_extra" min="0" max="30" step="0.5"></label>
+<label>Most orders over 7 days late (%)<input type="number" id="l_max_severe" min="0" max="100" step="0.5"></label>
+<label>Most any state may worsen (points)<input type="number" id="l_max_state_increase" min="0" max="100" step="0.5"></label>
+<label>Fewest orders for a result<input type="number" id="l_min_orders" min="300" step="100"></label>
+<label>Most to spend in year one (BRL)<input type="number" id="l_max_cost" min="0" step="1000"></label>
+<label>How sure?<select id="l_confidence"><option value="point">Best estimate</option><option value="range">Whole 95% range</option></select></label>
+<label>If several fit, prefer<select id="l_priority"><option value="cost">Lowest cost</option><option value="days">Shortest dates</option><option value="late">Fewest late orders</option></select></label></div>
+<p style="margin:16px 0 0"><button class="btn" type="button" id="l_reset">Reset limits</button></p></form>
+<div id="verdict" aria-live="polite"></div>
+<h3>Rule by rule</h3><div class="scroll" id="checks"></div><p class="note">Costs are assumptions by type of rule, listed in <code>src/registry.py</code>. States count only with at least the number of orders you set.</p>
+<h3>Days against reliability</h3><p>Rules on the line are not beaten: any other rule with fewer late orders promises more days. A gray ring marks a rule that another one beats on both.</p><div id="pareto"></div><p class="note" id="paretonote" style="margin-top:10px"></p></section></main>
 
 <main class="w" data-view="explore" hidden><section><h2>Explore [[orders]] orders</h2>
 <p>All numbers below follow the filters. Averages and rates are exact for any choice.</p>
@@ -105,7 +135,7 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 <p class="warn" id="few" hidden>Fewer than 300 orders match. Rates this small can move a lot by chance.</p>
 <div class="nums" id="nums" aria-live="polite"></div>
 <h3>Late rate by month of purchase</h3><div id="trend"></div>
-<h3>Rules compared on the same orders</h3><div id="exrules"></div>
+<h3>Rules on the same orders</h3><div id="exrules"></div>
 <h3>Break down</h3><div class="bar" style="margin-bottom:12px"><label>Group by<select id="by"><option value="1">Customer state</option><option value="2">Seller state</option><option value="route">Route</option><option value="0">Month</option></select></label><button class="btn" id="csv">Download this table (CSV)</button></div>
 <div class="scroll" id="breakdown"></div><p class="note">Select a row to filter by it. Groups with fewer than 30 orders are combined. Ranges treat orders as independent, so in bad weeks the true range is wider.</p></section></main>
 
@@ -115,25 +145,34 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 <div id="sdetail" aria-live="polite"></div><p class="note" id="scount"></p><div class="scroll" id="stable"></div><p style="margin-top:12px"><button class="btn" id="smore">Show more</button></p>
 <p class="note">A flag is a reason to ask, not a verdict. The data does not say why a handover was late. IDs are the first 8 characters of Olist's anonymous seller ID.</p></section></main>
 
-<main class="w" data-view="simulator" hidden><section><h2>What would fewer late orders be worth?</h2>
-<p class="warn">Only the two late rates come from the data. Every amount of money is an example to replace with your own. The data holds no costs, so none of this is a measured saving.</p>
+<main class="w" data-view="simulator" hidden><section><h2>What would fewer missed promises be worth?</h2>
+<p class="warn">Only the late rates come from the data. Every amount of money is an example to replace with your own. The data holds no costs, so nothing here is a measured saving.</p>
 <form id="sim" class="tool" onsubmit="return false">
-<fieldset><legend>From the data</legend><div class="grid"><label>Late rate now (%)<input type="number" id="i_baseline_late" min="0" max="100" step="0.1"></label><label>Late rate with the new rule (%)<input type="number" id="i_policy_late" min="0" max="100" step="0.1"></label></div></fieldset>
-<fieldset><legend>Your assumptions</legend><div class="grid"><label>Orders per month<input type="number" id="i_orders_per_month" min="0" step="100"></label><label>Share of orders using the rule (%)<input type="number" id="i_adoption" min="0" max="100" step="5"></label><label>Cost to build (BRL, once)<input type="number" id="i_implementation_cost" min="0" step="1000"></label><label>Cost to run (BRL per month)<input type="number" id="i_running_cost_per_month" min="0" step="100"></label><label>Extra margin from sales (BRL per month)<input type="number" id="i_conversion_gain_per_month" step="500"></label></div><p class="note" style="margin:10px 0 0">Extra margin starts at zero. The rule promises longer dates, so sales could also fall: enter a negative number to test that.</p></fieldset>
-<fieldset style="margin:0"><legend>Cost of one late order (BRL)</legend><label class="check" style="font-weight:500"><input type="checkbox" id="i_total">I know the total and want to enter it directly</label><div class="grid"><label>Support<input type="number" id="i_support_cost" min="0" step="1"></label><label>Compensation<input type="number" id="i_compensation_cost" min="0" step="1"></label><label>Other<input type="number" id="i_other_cost" min="0" step="1"></label><label>Total<input type="number" id="i_total_cost_override" min="0" step="1"></label></div><p class="note" style="margin:10px 0 0">Either the parts or the total is used, never both.</p></fieldset></form>
+<fieldset><legend>From the data</legend><div class="grid"><label>Rule<select id="simrule"></select></label><label>Late rate now (%)<input type="number" id="i_baseline_late" min="0" max="100" step="0.1"></label><label>Late rate with the rule (%)<input type="number" id="i_policy_late" min="0" max="100" step="0.1"></label></div></fieldset>
+<fieldset><legend>Your assumptions</legend><div class="grid"><label>Orders per month<input type="number" id="i_orders_per_month" min="0" step="100"></label><label>Share of orders using the rule (%)<input type="number" id="i_adoption" min="0" max="100" step="5"></label><label>Share of rescued promises that save money (%)<input type="number" id="i_realization" min="0" max="100" step="5"></label><label>Cost to build (BRL, once)<input type="number" id="i_implementation_cost" min="0" step="1000"></label><label>Cost to run (BRL per month)<input type="number" id="i_running_cost_per_month" min="0" step="100"></label><label>Change in sales (%)<input type="number" id="i_sales_change" min="-100" max="100" step="0.1"></label><label>Margin per order (BRL)<input type="number" id="i_margin_per_order" min="0" step="1"></label></div><p class="note" style="margin:10px 0 0">A rescued promise is an order that is no longer late because its date moved. The parcel comes on the same day, so not every one saves a call or a refund. Sales start at no change. Longer dates could lower them.</p></fieldset>
+<fieldset style="margin:0"><legend>Cost of one missed promise (BRL)</legend><label class="check" style="font-weight:500"><input type="checkbox" id="i_total">I know the total and want to enter it directly</label><div class="grid"><label>Support<input type="number" id="i_support_cost" min="0" step="1"></label><label>Compensation<input type="number" id="i_compensation_cost" min="0" step="1"></label><label>Other<input type="number" id="i_other_cost" min="0" step="1"></label><label>Total<input type="number" id="i_total_cost_override" min="0" step="1"></label></div><p class="note" style="margin:10px 0 0">Either the parts or the total is used, never both.</p></fieldset></form>
 <div class="nums" id="simout" aria-live="polite"></div>
-<h3>Three cases</h3><div class="scroll" id="simcases"></div><p class="note">The conservative case takes half of the drop in late orders and 70% of the cost per late order. The optimistic case takes 120% and 130%.</p>
+<h3>Where it breaks even in year one</h3><div class="scroll" id="simeven"></div>
+<h3>When does it pay?</h3><p>First-year result for each cost of a missed promise and each change in sales. Your case is outlined.</p><div id="heat"></div>
+<h3>Compared with other rules</h3><div class="scroll" id="simrules"></div><p class="note">Same assumptions for all. Build and running costs come from the type of rule. More added days look better here only while sales are assumed not to react. Lower the change in sales to test that.</p>
+<h3>Three cases</h3><div class="scroll" id="simcases"></div><p class="note">The conservative case takes half of the drop in late orders and 70% of the cost per missed promise. The optimistic case takes 120% and 130%.</p>
 <h3>What matters most: first-year result when one input moves by 25%</h3><div id="tornado"></div>
-<p><button class="btn" id="simreset">Reset to the examples</button></p></section></main>
+<p><button class="btn" type="button" id="simreset">Reset to the examples</button></p></section></main>
 
 <main class="w" data-view="method" hidden><section><h2>How the rules were tested</h2>
-<p>Settings were chosen on orders bought from September 2017 to 14 January 2018, using only outcomes known on 1 March 2018. Then everything was frozen in <code>config/policy.json</code> and scored on March to July 2018. Each month the model learns again from orders at least 45 days old.</p>
-<p><b>An honest history.</b> My first guarded design failed this test: [[first_days]] days promised. Its correction arrived too late and stayed too long. The second design fixes faults that can be seen in the earlier data, but I wrote it after seeing that first score. I had also seen these months in version 1. Treat the final scores as strong hints, and confirm them on new orders.</p>
+<p>Each month the model learns again from orders at least 45 days old and sets dates for that month. Settings were chosen on orders bought before 15 January 2018, using only outcomes known on 1 March 2018. Then every rule was scored on all eleven months.</p>
+<p><b>This is a look back, not an untouched test.</b> These months had been seen in earlier versions, and the extend-only rule was thought of after seeing them. The added days were chosen by a fixed rule: the fewest that reach [[target]] late. On 1 March 2018 it chose [[frozen_days]] days, which ended at [[p2.all.late]] over all eleven months. With all of them known, it chooses [[pilot_days]]. Only new orders can confirm any of this.</p>
+<p>[[all.weeks]] weeks is not many. The recommended rule meets the target in the best estimate, but in only [[rec.all.sure]] of redrawn histories.</p>
 <h3>Late rate by month</h3><div class="scroll" id="rulemonths"></div>
-<h3>Is every input known at checkout?</h3><p>The seller's shipping limit may be set together with Olist's own promise: within the same states and month, one more day of limit goes with [[limit_link]] more days of promise ([[limit_n]] orders). A model without it gives [[safe_days]] days and [[safe_late]] late, almost the same, so I recommend that version.</p></section>
+<h3>Is every input known at checkout?</h3><p>The seller's shipping limit may be set together with Olist's own promise: within the same states and month, one more day of limit goes with [[limit_link]] more days of promise ([[limit_n]] orders). The candidate does not use it.</p></section>
+<section><h2>In hindsight: how short could dates have been?</h2>
+<p>From March to July 2018 the model could have matched Olist's [[h_late]] late orders with [[h_days]] days in place of [[h_olist]] (saving range [[h_lo]] to [[h_hi]]), if somebody had known that rate in advance. The first version of this project led with that number. Nobody could have acted on it, so it is here for reference.</p>
+<div class="tool"><label for="r">Orders allowed to be late: <span id="rv"></span></label><input type="range" id="r" min="2" max="16" step="0.1"><div class="out" id="out" aria-live="polite"></div></div>
+<div class="key"><span><i style="background:var(--blue)"></i>Model for each order</span><span><i style="background:var(--green)"></i>Simple table by state</span><span><i style="background:var(--orange)"></i>Olist's dates, all moved by the same days</span></div>
+<div id="curve"></div></section>
 <section><h2>Known problems in the data</h2><div class="scroll" id="quality"></div>
 <p style="margin-top:14px">[[never]] more orders were shipped and never got a delivery date. Counted as late, they raise the late rate from [[late]] to [[late_upper]].</p></section>
-<section><h2>What the words mean</h2><dl><dt>Late</dt><dd>Arrived on a day after the promised date.</dd><dt>Late rate</dt><dd>Late orders divided by delivered orders.</dd><dt>Percentage point</dt><dd>The difference between two percentages. From 7% to 5% is 2 points.</dd><dt>95% range</dt><dd>Values that fit the data well. For rules, whole weeks are drawn again and again, because orders in one week share the same traffic.</dd><dt>Missed deadline</dt><dd>The parcel reached the carrier after the seller's shipping limit.</dd><dt>Severe delay</dt><dd>More than 7 days late.</dd><dt>Pinball loss</dt><dd>One score for a promise. It charges a little for each day too long and a lot for each day late.</dd></dl></section>
+<section><h2>What the words mean</h2><dl><dt>Late</dt><dd>Arrived on a day after the promised date.</dd><dt>Late rate</dt><dd>Late orders divided by delivered orders.</dd><dt>Percentage point</dt><dd>The difference between two percentages. From 7% to 5% is 2 points.</dd><dt>95% range</dt><dd>Values that fit the data well. For rules, whole weeks are drawn again and again, because orders in one week share the same traffic.</dd><dt>Missed deadline</dt><dd>The parcel reached the carrier after the seller's shipping limit.</dd><dt>Severe delay</dt><dd>More than 7 days late.</dd><dt>Rescued promise</dt><dd>An order that was late and is on time with a later date. The parcel arrives on the same day.</dd><dt>Pinball loss</dt><dd>One score for a promise. It charges a little for each day too long and a lot for each day late.</dd></dl></section>
 <section><h2>What this cannot show</h2><ul><li>Orders are a sample from January 2017 to July 2018. August is left out because slow orders from that month are missing.</li><li>Nothing about costs, margins, carrier names, or visitors who did not buy.</li><li>Links are adjusted for what is recorded. They are not proof of cause.</li></ul></section></main>
 <footer class="w">Data: Olist, published at <a href="https://github.com/olist/work-at-olist-data">github.com/olist/work-at-olist-data</a> under the MIT License. State outlines: Natural Earth, public domain. Analysis by Avinaya Khadka. Not affiliated with Olist.</footer>
 <div id="tip" role="status"></div>
