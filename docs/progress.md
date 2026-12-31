@@ -17,7 +17,13 @@
 
 ## Test record
 
-TEST_RECORD
+| Check | Result |
+|---|---|
+| Fresh clone, empty database, new download, `make all` | Passed in 7 minutes 46 seconds |
+| Rebuilt files against the committed ones | All numbers and documents match. One display flag was out of date and was corrected |
+| `make lint` | Passed |
+| `make test` | 259 passed, 0 failed, 0 skipped |
+| Accessibility scan (axe, WCAG A and AA) | No findings in six views at three sizes, after tables were made reachable by keyboard |
 
 ## GitHub Actions
 
