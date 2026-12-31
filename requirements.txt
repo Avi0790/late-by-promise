@@ -1,9 +1,10 @@
-pandas>=2.2
-numpy
-scipy
-scikit-learn>=1.5
-statsmodels
-psycopg[binary]>=3.2
-pytest
-playwright
-ruff
+# Exact versions: a different scikit-learn moves some model promises by a day and changes the published numbers.
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+psycopg[binary]==3.3.11
+pytest==9.1.1
+playwright==1.63.0
+ruff==0.17.8

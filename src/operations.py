@@ -66,11 +66,11 @@ def regions(d: pd.DataFrame) -> dict:
     r = d.groupby(["seller_state", "customer_state"]).agg(orders=("order_id", "size"), late=("is_late", "sum"), promised=("promised_days", "mean"), actual=("actual_days", "mean")).reset_index()
     a, b = shrink(r.late.to_numpy(), r.orders.to_numpy())
     r["rate"], r["low"], r["high"] = (a + r.late) / (a + b + r.orders), stats.beta.ppf(0.025, a + r.late, b + r.orders - r.late), stats.beta.ppf(0.975, a + r.late, b + r.orders - r.late)
-    big = r[r.orders >= MIN_ROUTE].assign(raw=lambda x: x.late / x.orders).sort_values("late", ascending=False)
-    top = d.groupby(["seller_state", "customer_state"]).is_late.sum().sort_values(ascending=False)
+    big = r[r.orders >= MIN_ROUTE].assign(raw=lambda x: x.late / x.orders).sort_values(["late", "seller_state", "customer_state"], ascending=[False, True, True])
+    top = d.groupby(["seller_state", "customer_state"]).is_late.sum().sort_values(ascending=False, kind="stable")
     band = pd.cut(d.distance_km, [-1, 100, 300, 600, 1000, 2000, 5000], labels=["under 100 km", "100 to 300", "300 to 600", "600 to 1,000", "1,000 to 2,000", "over 2,000 km"])
     line = lambda n, g: {"name": n, "orders": len(g), "late": g.is_late.mean(), "ci": rate_ci(g), "promised": g.promised_days.mean(), "actual": g.actual_days.mean()}
-    return {"states": sorted(states, key=lambda x: -x["orders"]), "routes": big.to_dict("records"), "routes_total": len(r), "top10_routes_share_of_late": top.head(10).sum() / top.sum(), "top10_routes_share_of_orders": d.groupby(["seller_state", "customer_state"]).size().loc[top.head(10).index].sum() / len(d),
+    return {"states": sorted(states, key=lambda x: (-x["orders"], x["state"])), "routes": big.to_dict("records"), "routes_total": len(r), "top10_routes_share_of_late": top.head(10).sum() / top.sum(), "top10_routes_share_of_orders": d.groupby(["seller_state", "customer_state"]).size().loc[top.head(10).index].sum() / len(d),
             "distance": [line(n, g) for n, g in d.groupby(band, observed=True)], "route_type": [line(n, g) for n, g in d.groupby(np.where(d.customer_state == d.seller_state, "Same state", "Between states"))]}
 
 
@@ -98,7 +98,7 @@ def sellers(d: pd.DataFrame) -> dict:
     h1, _ = seller_rates(x[(x.purchased_at >= "2017-09-01") & (x.purchased_at < "2018-01-01")])
     h2, _ = seller_rates(x[(x.purchased_at >= "2018-01-01") & (x.purchased_at < "2018-05-01")])
     both = h1[h1.n >= 20].join(h2[h2.n >= 20], rsuffix="2", how="inner")
-    show = g[g.n >= 30].sort_values("missed", ascending=False)
+    show = g[g.n >= 30].rename_axis("id").sort_values(["missed", "id"], ascending=[False, True])  # the ID settles ties
     months = sorted(x.month.astype(str).str[:7].unique())
     m = x[x.sole_seller_id.isin(show.index)].assign(m=x.month.astype(str).str[:7]).groupby(["sole_seller_id", "m"]).agg(n=("order_id", "size"), k=("seller_missed_limit", "sum"))
     listing = []

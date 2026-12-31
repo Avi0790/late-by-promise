@@ -5,6 +5,7 @@ import json
 import math
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,5 +33,7 @@ for p in sorted((ROOT / "results").glob("*.json")):
 for name in ["README.md", *(f"docs/{p.name}" for p in (ROOT / "templates/docs").glob("*.md"))]:
     if committed(name) != (ROOT / name).read_text():
         bad.append(f"{name}: text differs")
+if bad:
+    print(len(bad), "differences:", dict(Counter(x.split("/")[0].split(":")[0] for x in bad)))
 print("\n".join(bad[:40]) or "The build matches the committed files.")
 sys.exit(bool(bad))
