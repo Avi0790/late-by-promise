@@ -10,7 +10,7 @@ Ask two or three people who do not know the project. Give them https://avi0790.g
 |---|---|---|
 | 1 | "What does the author want the company to do?" | Try 3 more days on some of the customers |
 | 2 | "Why not use the machine learning model right away?" | It costs more for about the same result, or it did worse in some months |
-| 3 | "Which state on the map has the most late orders?" | Alagoas |
+| 3 | "Which state has the highest share of late orders?" | Alagoas |
 | 4 | "How much may sales fall before this stops paying?" | About 1%, in the simulator |
 | 5 | "Do parcels arrive faster with the new dates?" | No. Only the promise changes |
 
