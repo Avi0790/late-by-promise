@@ -1,16 +1,22 @@
 """python src/policy.py  ->  results/policy.json, config/policy.json, table mart.policy_order
 
-What would a delivery-promise rule, fixed in advance, have done?
+What would each delivery-promise rule have done? src/registry.py lists the rules and their roles.
 
-Timeline (nothing below may cross these lines; tests/ checks it by changing the future):
-  DEVELOPMENT  orders bought 1 Sep 2017 to 14 Jan 2018. Their outcomes were known on the freeze date.
-  FREEZE       1 March 2018. Target, safety rules and settings are chosen here and written to config/policy.json.
-  FINAL TEST   orders bought 1 March to 31 July 2018. Scored once. No setting depends on it.
+Settings are chosen on a FREEZE date, 1 March 2018, from outcomes known by then (orders bought 1 Sep 2017 to 14 Jan 2018).
+tests/ checks this by changing the future.
 
-Inside both periods the rule works as it would in real life:
+Every rule is then scored in rolling months, each forecast made only from what was known on the first of that month:
+  all      September 2017 to July 2018. The main view: 49 weeks, calm and disrupted
+  early    1 Sep 2017 to 14 Jan 2018. Settings were chosen here, so rules with settings have an advantage
+  middle   15 Jan to 28 Feb 2018. Not used for any setting
+  final    March to July 2018. After the freeze
+
+None of this is an untouched test. These months had been looked at in earlier versions of the project, and the
+extend-only rule was thought of after seeing them. It is a careful look back. Only new orders can confirm it.
+
+Inside each period the rules work as they would in real life:
   every month   the model is fitted again on orders bought at least 45 days earlier
-  every month   a correction in days is measured on the last 90 days of known outcomes (model forecasts made before those outcomes)
-  every Monday  a monitor compares how many parcels miss their predicted middle date with the 8 weeks before
+  every Monday  (guarded designs) a monitor compares how many parcels miss their predicted middle date with the weeks before
 
 Outcomes not known yet: an order bought more than 45 days ago and still under way enters at its present age. That is a
 lower limit, and because the target quantile is far below 45 days the quantile stays right. Version 1 dropped them.
@@ -30,11 +36,16 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 
 from db import ROOT, connect, frame, write_json
 from promise_model import CAT, GAP, NUM, features, recent
+from registry import CANDIDATE, CURRENT, MODEL_ALONE, RECOMMENDED, RULES, STORED
 
 SAFE = [c for c in NUM if c != "handover_allowed_days"]
 FREEZE, DEV_START, DEV_END, END = (pd.Timestamp(x) for x in ("2018-03-01", "2017-09-01", "2018-01-15", "2018-08-01"))
 FIRST_FIT = pd.Timestamp("2017-05-01")
 SEVERE = 7  # more than 7 days after the promise
+SHIFTS = [1, 2, 3, 5]  # days added to Olist's date
+CAPS = [3, 5, 7, 10, 14]  # most days the model may add
+WINDOWS = {"all": ("2017-09-01", "2018-08-01"), "early": ("2017-09-01", "2018-01-15"), "middle": ("2018-01-15", "2018-03-01"), "final": ("2018-03-01", "2018-08-01")}
+MIN_STATE = 300
 DAY = pd.Timedelta(days=1)
 
 # Two designs. The first one failed its final test, and that result stays in the report. Its faults show in development
@@ -188,11 +199,25 @@ def week_draws(t: pd.DataFrame, n: int = 1000, seed: int = 3):
 
 
 def paired(t: pd.DataFrame, a: str, b: str, tau: float, draws) -> dict:
-    """Both rules on the same orders. Differences are a minus b."""
+    """Both rules on the same orders. Differences are a minus b. `relative_late` is the change in the late rate as a share of b's."""
     y = t.actual_days.to_numpy(float)
     pa, pb = t[a].to_numpy(float), t[b].to_numpy(float)
-    e = {"days": pa - pb, "late": (y > pa).astype(float) - (y > pb), "pinball": np.maximum(tau * (y - pa), (tau - 1) * (y - pa)) - np.maximum(tau * (y - pb), (tau - 1) * (y - pb))}
-    return {k: {"difference": v.mean(), "ci": list(np.quantile([v[i].mean() for i in draws], [0.025, 0.975]))} for k, v in e.items()}
+    la, lb = (y > pa).astype(float), (y > pb).astype(float)
+    loss = lambda p: np.maximum(tau * (y - p), (tau - 1) * (y - p))
+    e = {"days": pa - pb, "late": la - lb, "severe": (y - pa > SEVERE).astype(float) - (y - pb > SEVERE), "pinball": loss(pa) - loss(pb)}
+    out = {k: {"difference": v.mean(), "ci": list(np.quantile([v[i].mean() for i in draws], [0.025, 0.975]))} for k, v in e.items()}
+    if lb.any():
+        out["relative_late"] = {"difference": la.mean() / lb.mean() - 1, "ci": list(np.quantile([la[i].mean() / lb[i].mean() - 1 for i in draws if lb[i].any()], [0.025, 0.975]))}
+    return out
+
+
+def block_draws(t: pd.DataFrame, weeks: int, n: int = 1000, seed: int = 5):
+    """Runs of neighboring weeks are drawn together. If bad weeks come in runs, this gives a wider, fairer range."""
+    k = week_of(t.purchased_at).to_numpy()
+    g = [np.flatnonzero(k == w) for w in np.unique(k)]
+    rng = np.random.default_rng(seed)
+    need = int(np.ceil(len(g) / weeks))
+    return [np.concatenate([g[(s + j) % len(g)] for s in rng.integers(0, len(g), need) for j in range(weeks)][: len(g)]) for _ in range(n)]
 
 
 def target_rate(d: pd.DataFrame) -> float:
@@ -201,6 +226,31 @@ def target_rate(d: pd.DataFrame) -> float:
     k = known(d, FREEZE)
     k = k[k.purchased_at >= "2017-03-01"]
     return round(float((k.actual_days > k.promised_days).mean()), 2)
+
+
+def state_shift(d: pd.DataFrame, m: pd.Timestamp, tau: float) -> tuple[float, dict]:
+    """Days to add to Olist's own date, by state, from half a year of known outcomes. Never negative."""
+    k = known(d, m)
+    k = k[k.purchased_at >= m - GAP - pd.Timedelta(days=180)]
+    fit = lambda g: max(0.0, np.ceil(smallest_shift(g.actual_days.to_numpy(), g.promised_days.to_numpy(float), tau)))
+    return fit(k), {st: fit(g) for st, g in k.groupby("customer_state", observed=True) if len(g) >= 200}
+
+
+def simple_rules(t: pd.DataFrame, d: pd.DataFrame, tau: float, cap: int) -> pd.DataFrame:
+    """Every rule except the guarded designs, for orders that already have forecasts."""
+    t = t.copy()
+    t["olist"] = t.promised_days.astype(float)
+    for k in SHIFTS:
+        t[f"olist_plus_{k}"] = t.olist + k
+    month, add = t.purchased_at.dt.to_period("M").dt.to_timestamp(), np.zeros(len(t))
+    for m in month.unique():
+        nat, by = state_shift(d, m, tau)
+        i = (month == m).to_numpy()
+        add[i] = t.customer_state[i].astype(str).map(by).fillna(nat)
+    t["olist_by_state"] = t.olist + add
+    t["v1"], t["safe"] = np.ceil(t.v1).clip(1), np.ceil(t.safe).clip(1)
+    t["extend_only"] = np.minimum(np.maximum(t.safe, t.olist), t.olist + cap)
+    return t
 
 
 def develop(d: pd.DataFrame) -> tuple[dict, dict]:
@@ -224,71 +274,124 @@ def develop(d: pd.DataFrame) -> tuple[dict, dict]:
         best = min(rows, key=lambda x: x["pinball"])
         chosen[name], tried[name] = {k: best[k] for k in grid}, rows
     g = f[f.purchased_at >= DEV_START].assign(olist=lambda x: x.promised_days, v1_model=lambda x: np.ceil(x.v1))
-    tried["reference"] = [{"rule": k, **{m: score(g, k, tau)[m] for m in ("pinball", "late", "promised_days")}} for k in ("olist", "constant", "state", "route", "v1_model")]
+    tried["reference"] = [{"rule": k, **{m: score(g, k, tau)[m] for m in ("pinball", "late", "promised_days")}} for k in ("olist", "constant", "state", "route", "v1_model")] + [{"rule": "safe", **{m: score(g.assign(x=np.ceil(g.safe)), "x", tau)[m] for m in ("pinball", "late", "promised_days")}}]
+    # The smallest added number of days that met the target, and the cap with the lowest pinball loss.
+    shift = [{"days": k, "late": score(g.assign(x=g.promised_days + k), "x", tau)["late"], "pinball": score(g.assign(x=g.promised_days + k), "x", tau)["pinball"]} for k in [0, *SHIFTS]]
+    meets = [x["days"] for x in shift if x["days"] and x["late"] <= late]
+    chosen["added_days"] = min(meets) if meets else max(SHIFTS)
+    up = np.maximum(np.ceil(g.safe), g.promised_days)
+    caps = [{"cap": c, **{m: score(g.assign(x=np.minimum(up, g.promised_days + c)), "x", tau)[m] for m in ("pinball", "late", "promised_days")}} for c in CAPS]
+    chosen["extension_cap"] = min(caps, key=lambda x: x["pinball"])["cap"]
+    tried["added_days"], tried["extension_cap"] = shift, caps
     return {"freeze_date": "2018-03-01", "target_late_rate": late, "chosen_by": "lowest pinball loss on orders bought 2017-09-01 to 2018-01-14", **chosen}, tried
+
+
+def window(t: pd.DataFrame, name: str) -> pd.DataFrame:
+    a, b = WINDOWS[name]
+    return t[(t.purchased_at >= a) & (t.purchased_at < b)]
+
+
+def rule_table(t: pd.DataFrame, tau: float, n: int = 1000) -> list[dict]:
+    draws, y, out = week_draws(t, n), t.actual_days.to_numpy(float), []
+    states = {s: g for s, g in t.groupby(t.customer_state.astype(str)) if len(g) >= MIN_STATE}
+    sdraws = {s: week_draws(g, 400) for s, g in states.items()}
+    for key, info in RULES.items():
+        p = t[key].to_numpy(float)
+        e = {"late": (y > p).astype(float), "severe": (y - p > SEVERE).astype(float), "extra": p - t.olist.to_numpy(float)}
+        ci = {k: np.array([v[i].mean() for i in draws]) for k, v in e.items()}
+        months = by_month(t, key, tau)
+        worst = max(months, key=lambda x: x["late"])
+        by_state = []
+        for s, g in states.items():
+            q = paired(g, key, CURRENT, tau, sdraws[s])["late"]
+            by_state.append({"state": s, "orders": len(g), "late": float((g.actual_days > g[key]).mean()), "change": q["difference"], "ci": q["ci"], "extra": float((g[key] - g.olist).mean())})
+        out.append({"key": key, "name": info["name"], "role": info["role"], "main": info["main"], **score(t, key, tau), "extra": e["extra"].mean(), **{f"{k}_ci": list(np.quantile(v, [0.025, 0.975])) for k, v in ci.items()},
+                    "draws_meeting_target": float((ci["late"] <= 1 - tau + 1e-12).mean()), "worst_month": worst["month"], "worst_month_late": worst["late"], "months": months, "states": by_state, "vs_olist": None if key == CURRENT else paired(t, key, CURRENT, tau, draws)})
+    return out
+
+
+def transitions(t: pd.DataFrame, key: str) -> dict:
+    """What a new date changes: the label of an order. The day it arrived is the same in every row of this table."""
+    y, a, b = t.actual_days, t.olist, t[key]
+    late0, late1, sev0, sev1, e = y > a, y > b, y - a > SEVERE, y - b > SEVERE, b - a
+    m = {"on_time_to_on_time": int((~late0 & ~late1).sum()), "on_time_to_late": int((~late0 & late1).sum()), "late_to_on_time": int((late0 & ~late1).sum()), "late_to_late": int((late0 & late1).sum())}
+    return {"rule": key, "orders": len(t), "matrix": m, "late_before": int(late0.sum()), "late_after": int(late1.sum()), "severe_before": int(sev0.sum()), "severe_after": int(sev1.sum()), "severe_cleared": int((sev0 & ~sev1).sum()), "severe_new": int((~sev0 & sev1).sum()),
+            "extended": (e > 0).mean(), "shortened": (e < 0).mean(), "unchanged": (e == 0).mean(), "original_days": a.mean(), "revised_days": b.mean(), "actual_days": y.mean(), "extra_days": e.mean(), "buffer_before": (a - y).mean(), "buffer_after": (b - y).mean(), "on_time_parcels_given_longer_dates": ((e > 0) & ~late0).mean()}
+
+
+def regions(t: pd.DataFrame, key: str, tau: float) -> list[dict]:
+    """Longer dates by state, and a rule set beforehand for where to try the model."""
+    out = []
+    for s, g in t.groupby(t.customer_state.astype(str)):
+        if len(g) < MIN_STATE:
+            continue
+        e, q = g[key] - g.olist, paired(g, key, CURRENT, tau, week_draws(g, 500))
+        r = {"state": s, "orders": len(g), "weeks": int(week_of(g.purchased_at).nunique()), "late_before": (g.actual_days > g.olist).mean(), "late_after": (g.actual_days > g[key]).mean(), "late_change": q["late"], "severe_change": q["severe"], "median_extension": e.median(), "p90": e.quantile(0.9), "p95": e.quantile(0.95), "over_7": (e > 7).mean(), "over_14": (e > 14).mean(), "mean_extension": e.mean()}
+        clear = q["late"]["ci"][1] < 0
+        r["advice"] = "withhold" if not clear or len(g) < 1000 else "test" if r["mean_extension"] <= 2 else "test and watch sales"
+        r["reason"] = "fewer than 1,000 orders" if len(g) < 1000 else "no clear drop in late orders" if not clear else "clear drop, short extension" if r["mean_extension"] <= 2 else "clear drop, but dates grow by more than 2 days on average"
+        out.append(r)
+    return sorted(out, key=lambda x: -x["orders"])
 
 
 def main() -> None:
     with connect() as c:
-        raw = frame(c, "SELECT * FROM mart.delivery_all")
-    d = features(raw)
-    s, tried = develop(d)
+        d = features(frame(c, "SELECT * FROM mart.delivery_all"))
+    settings, tried = develop(d)
     (ROOT / "config").mkdir(exist_ok=True)
-    (ROOT / "config/policy.json").write_text(json.dumps(s, indent=1) + "\n")
-    tau, one, s = 1 - s["target_late_rate"], s["first"], {**s, **s["second"]}
-    settings = json.loads((ROOT / "config/policy.json").read_text())
+    (ROOT / "config/policy.json").write_text(json.dumps(settings, indent=1) + "\n")
+    tau, one, two = 1 - settings["target_late_rate"], settings["first"], settings["second"]
     print(settings)
-    allm = pd.date_range(FIRST_FIT, "2018-08-01", freq="MS")
-    f = forecasts(d, allm, tau)
+    f = forecasts(d, pd.date_range(FIRST_FIT, "2018-08-01", freq="MS"), tau)
     w = monitor(f, pd.date_range("2017-05-01", "2018-08-27", freq="W-MON"))
-    months = pd.date_range(FREEZE, "2018-08-01", freq="MS")
-    t = promise(f, months, w, tau, s)
-    t["first_design"] = promise(f, months, w, tau, one).policy
-    st = promise(f, months, w, tau, {**s, "state_rule": "none"}, "state")
-    t["state_guarded"], t["olist"] = st.policy, t.promised_days.astype(float)
-    t["v1_model"] = np.ceil(t.v1).clip(1)
-    t["safe_uncorrected"] = np.ceil(t.safe).clip(1)
+    months = pd.date_range("2017-09-01", "2018-08-01", freq="MS")
+    base = f[f.purchased_at >= months[0]]
+    t = simple_rules(base, d, tau, settings["extension_cap"])
+    guard2 = promise(f, months, w, tau, two)
+    t["guard_1"], t["guard_2"], t["alarm"] = promise(f, months, w, tau, one).policy, guard2.policy, guard2.alarm
+    t["guard_2_off"] = guard2.without_guard
     august, t = t[t.purchased_at >= END], t[t.purchased_at < END]
-    draws = week_draws(t)
-    rules = {"olist": "Olist's dates", "constant": "One number for everyone", "state": "Quantile by customer state", "route": "Quantile by route", "v1_model": "Version 1 model", "first_design": "First guarded design (failed)", "policy": "Second guarded design"}
-    extra = {"safe_uncorrected": "Checkout-safe model, no correction", "state_guarded": "State quantile with the same monitor"}
-    table = []
-    for c_, n in {**rules, **extra}.items():
-        m = by_month(t, c_, tau)
-        worst = max(m, key=lambda x: x["late"])
-        y, p = t.actual_days.to_numpy(), t[c_].to_numpy(float)
-        ci = lambda v: list(np.quantile([v[i].mean() for i in draws], [0.025, 0.975]))  # noqa: B023
-        table.append({"key": c_, "name": n, "main": c_ in rules, **score(t, c_, tau), "late_ci": ci((y > p).astype(float)), "days_ci": ci(p), "worst_month": worst["month"], "worst_month_late": worst["late"], "months": m, "vs_olist": None if c_ == "olist" else paired(t, c_, "olist", tau, draws)})
-    buffer = t.purchased_at.between("2018-05-23", "2018-06-11", inclusive="left")
-    normal = ~t.purchased_at.between("2018-03-01", "2018-04-01", inclusive="left")
-    states = []
-    for g_, g in t.groupby("customer_state", observed=True):
-        if len(g) < 300:
-            continue
-        dr = week_draws(g, 500)
-        states.append({"state": g_, "orders": len(g), **{k: {x: score(g, k, tau)[x] for x in ("promised_days", "late", "severe")} for k in ("olist", "v1_model", "policy")}, "late_change": paired(g, "policy", "olist", tau, dr)["late"]})
-    cross = np.column_stack([t.low, t.mid, t.high])
+    tables = {k: rule_table(window(t, k), tau) for k in WINDOWS}
+    everything = window(t, "all")
+    # The rule for the pilot: the fewest added days that met the target. On the freeze date it chose settings["added_days"].
+    # Applied to all eleven months, which is what is known today, it chooses the number the registry has to name.
+    late_of = {r["key"]: r["late"] for r in tables["all"]}
+    pilot = min((k for k in SHIFTS if late_of[f"olist_plus_{k}"] <= 1 - tau + 1e-12), default=max(SHIFTS))
+    assert RECOMMENDED == f"olist_plus_{pilot}", f"the rule chooses {pilot} added days, the registry recommends {RECOMMENDED}"
+    draws, last = week_draws(everything), window(t, "final")
+    pairs = {}
+    for a in (MODEL_ALONE, CANDIDATE, RECOMMENDED):
+        pairs[a] = {k: {b: paired(window(t, k), a, b, tau, week_draws(window(t, k), 600)) for b in RULES if b != a} for k in ("all", "early", "final")}
+    month = everything.purchased_at.dt.strftime("%Y-%m")
+    calm = ~everything.purchased_at.between("2018-02-12", "2018-04-01", inclusive="left") & ~everything.purchased_at.between("2017-11-20", "2017-12-04", inclusive="left")
+    sensitivity = {}
+    for a, b in ((RECOMMENDED, CURRENT), (CANDIDATE, CURRENT), (CANDIDATE, RECOMMENDED), (MODEL_ALONE, CURRENT), (MODEL_ALONE, RECOMMENDED)):
+        point = lambda g: {k: v["difference"] for k, v in paired(g, a, b, tau, [np.arange(len(g))]).items() if k in ("late", "pinball", "days")}  # noqa: B023
+        sensitivity[f"{a}/{b}"] = {"without_one_month": {m: point(everything[month != m]) for m in sorted(month.unique())}, "without_disruptions": point(everything[calm]), "one_month_only": {m: point(everything[month == m]) for m in sorted(month.unique())},
+                                   "by_block_length": {str(n): {k: paired(everything, a, b, tau, block_draws(everything, n))[k] for k in ("late", "pinball")} for n in (1, 2, 4, 8)}}
+    q = [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99]
+    up = np.maximum(everything.safe, everything.olist)
+    caps = [{"cap": c_, **{m: score(everything.assign(x=np.minimum(up, everything.olist + (c_ or 999))), "x", tau)[m] for m in ("promised_days", "late", "severe", "pinball")}} for c_ in [*CAPS, None]]
+    cross = np.column_stack([last.low, last.mid, last.high])
     fixed = np.sort(cross, axis=1)
     first_alarm = alarms(w, one["threshold"], one["clean_level"]).alarm
-    w = alarms(w, s["threshold"], s["clean_level"]).assign(first_alarm=first_alarm)
-    out = {"settings": settings, "tried": tried, "table": table, "states": states, "v1_vs": {k: paired(t, "v1_model", k, tau, draws) for k in ("constant", "state", "route", "safe_uncorrected")},
-           "policy_vs": {k: paired(t, "policy", k, tau, draws) for k in ("v1_model", "state", "without_guard", "state_guarded", "first_design")},
-           "without_olists_strike_buffer": {"orders": int((~buffer).sum()), **{k: score(t[~buffer], k, tau) for k in ("olist", "policy")}},
-           "march": {k: score(t[~normal], k, tau) for k in ("olist", "without_guard", "policy", "state")}, "other_months": {k: score(t[normal], k, tau) for k in ("olist", "without_guard", "policy", "state")},
-           "alarm_weeks": {k: score(g, k, tau) for k in ("olist", "without_guard", "policy") for g in [t[t.alarm]] if len(g)},
-           "august_not_used": {"orders": len(august), **{k: score(august, k, tau) for k in ("olist", "policy")}},
-           "interval_10_90": {"asked": 0.8, "got": float(((t.actual_days >= np.floor(fixed[:, 0])) & (t.actual_days <= np.ceil(fixed[:, 2]))).mean()), "orders_with_crossing": float((np.diff(cross, axis=1) < 0).any(axis=1).mean())},
-           "monitor": w[w.monday >= "2017-08-01"].assign(monday=lambda x: x.monday.dt.strftime("%Y-%m-%d")).to_dict("records"),
-           "corrections": [{"month": m.strftime("%Y-%m"), "national": calibration(f, m, tau, one["state_rule"])[0]} for m in months]}
+    w = alarms(w, two["threshold"], two["clean_level"]).assign(first_alarm=first_alarm)
+    march = last.purchased_at < "2018-04-01"
+    out = {"settings": settings, "pilot_added_days": pilot, "tried": tried, "windows": {k: {"from": a, "to": b, "orders": len(window(t, k)), "weeks": int(week_of(window(t, k).purchased_at).nunique())} for k, (a, b) in WINDOWS.items()}, "tables": tables, "pairs": pairs, "sensitivity": sensitivity,
+           "transitions": {k: [transitions(window(t, k), r) for r in (RECOMMENDED, CANDIDATE, MODEL_ALONE)] for k in ("all", "early", "final")}, "actual_day_percentiles": {str(v): float(everything.actual_days.quantile(v)) for v in q},
+           "regions": {r: regions(everything, r, tau) for r in (RECOMMENDED, CANDIDATE, MODEL_ALONE)}, "caps": caps,
+           "guard": {"march": {k: score(last[march], k, tau) for k in ("guard_2_off", "guard_2")}, "other": {k: score(last[~march], k, tau) for k in ("guard_2_off", "guard_2")}, "final": paired(last, "guard_2", "guard_2_off", tau, week_draws(last)), "all": paired(everything, "guard_2", "guard_2_off", tau, draws)},
+           "august_not_used": {"orders": len(august), **{k: score(august, k, tau) for k in (CURRENT, RECOMMENDED, CANDIDATE)}},
+           "interval_10_90": {"asked": 0.8, "got": float(((last.actual_days >= np.floor(fixed[:, 0])) & (last.actual_days <= np.ceil(fixed[:, 2]))).mean()), "orders_with_crossing": float((np.diff(cross, axis=1) < 0).any(axis=1).mean())},
+           "monitor": w[w.monday >= "2017-08-01"].assign(monday=lambda x: x.monday.dt.strftime("%Y-%m-%d")).to_dict("records")}
     write_json("policy", out)
-    keep = t[["order_id", "policy", "first_design", "v1_model", "state", "route", "constant", "alarm"]]
     with connect() as c:
-        c.execute("DROP TABLE IF EXISTS mart.policy_order; CREATE TABLE mart.policy_order (order_id text PRIMARY KEY, policy_days int, first_design_days int, v1_days int, state_days int, route_days int, constant_days int, alarm boolean)")
+        c.execute(f"DROP TABLE IF EXISTS mart.policy_order; CREATE TABLE mart.policy_order (order_id text PRIMARY KEY, {', '.join(k + ' int' for k in STORED)})")
         with c.cursor() as cur, cur.copy("COPY mart.policy_order FROM STDIN") as cp:
-            for r in keep.itertuples(index=False):
-                cp.write_row([r[0], *(int(v) for v in r[1:7]), bool(r[7])])
-    show = pd.DataFrame([{k: r[k] for k in ("key", "promised_days", "late", "pinball", "severe", "days_late_when_late", "worst_month_late")} for r in table])
-    print(show.round(4).to_string())
+            for r in t[["order_id", *STORED]].itertuples(index=False):
+                cp.write_row([r[0], *(int(v) for v in r[1:])])
+    for k in ("all", "early", "final"):
+        print(k, "\n", pd.DataFrame([{x: r[x] for x in ("key", "promised_days", "late", "pinball", "severe", "worst_month_late", "draws_meeting_target")} for r in tables[k]]).round(4).to_string())
 
 
 if __name__ == "__main__":
