@@ -9,6 +9,7 @@ import pytest
 import policy
 from db import ROOT, connect, frame
 from promise_model import GAP, days_at, features, training_set
+from registry import CANDIDATE, MODEL_ALONE, RECOMMENDED, STORED
 
 
 @pytest.fixture(scope="session")
@@ -140,15 +141,75 @@ def test_old_training_set_never_sees_the_future(d):
     assert t.purchased_at.max() < m - GAP and t.delivered_at.max() < m
 
 
-def test_table_matches_the_stored_promises(result):
+def test_tables_match_the_stored_promises(result):
     with connect() as c:
         t = frame(c, "SELECT d.actual_days, p.* FROM mart.policy_order p JOIN mart.delivery d USING (order_id)")
-    for key, col in (("policy", "policy_days"), ("v1_model", "v1_days"), ("state", "state_days")):
-        r = next(x for x in result["table"] if x["key"] == key)
-        assert r["late"] == pytest.approx((t.actual_days > t[col]).mean())
-        assert r["promised_days"] == pytest.approx(t[col].mean())
+    row = {r["key"]: r for r in result["tables"]["all"]}
+    for k in STORED:
+        assert (row[k]["orders"], row[k]["late"], row[k]["promised_days"]) == (len(t), pytest.approx((t.actual_days > t[k]).mean()), pytest.approx(t[k].mean())), k
 
 
-def test_no_large_state_gets_worse(result):
-    """A guardrail for release: it fails if the model raises the late rate in a state with enough orders."""
-    assert [s["state"] for s in result["states"] if s["v1_model"]["late"] > s["olist"]["late"]] == []
+@pytest.fixture(scope="session")
+def orders():
+    with connect() as c:
+        return frame(c, "SELECT d.*, p.* FROM mart.policy_order p JOIN mart.delivery d USING (order_id)").loc[:, lambda x: ~x.columns.duplicated()]
+
+
+def test_extend_only_never_shortens_and_respects_the_cap(orders, result):
+    e = orders[CANDIDATE] - orders.promised_days
+    assert e.min() >= 0
+    assert e.max() <= result["settings"]["extension_cap"]
+    longer = orders[MODEL_ALONE] > orders.promised_days
+    assert (e[longer] > 0).all() and (e[~longer] == 0).all()
+
+
+def test_transitions_add_up_and_explain_the_late_rates(orders, result):
+    late0 = orders.actual_days > orders.promised_days
+    for x in result["transitions"]["all"]:
+        m, late1 = x["matrix"], orders.actual_days > orders[x["rule"]]
+        assert sum(m.values()) == x["orders"] == len(orders)
+        assert m == {"on_time_to_on_time": (~late0 & ~late1).sum(), "on_time_to_late": (~late0 & late1).sum(), "late_to_on_time": (late0 & ~late1).sum(), "late_to_late": (late0 & late1).sum()}
+        change = next(r for r in result["tables"]["all"] if r["key"] == x["rule"])["vs_olist"]["late"]["difference"]
+        assert (m["on_time_to_late"] - m["late_to_on_time"]) / x["orders"] == pytest.approx(change)
+        assert x["extended"] + x["shortened"] + x["unchanged"] == pytest.approx(1)
+        assert x["actual_days"] == pytest.approx(orders.actual_days.mean())  # a rule never moves an arrival
+
+
+def test_added_days_come_from_known_outcomes_only(d):
+    m = pd.Timestamp("2017-12-01")
+    assert policy.state_shift(d, m, 0.94) == policy.state_shift(spoil(d, m), m, 0.94)
+    assert min(policy.state_shift(d, m, 0.94)[1].values()) >= 0
+
+
+def test_the_pilot_number_follows_its_rule(result):
+    late = {r["key"]: r["late"] for r in result["tables"]["all"]}
+    target = result["settings"]["target_late_rate"]
+    first = min(k for k in policy.SHIFTS if late[f"olist_plus_{k}"] <= target)
+    assert result["pilot_added_days"] == first
+    assert RECOMMENDED == f"olist_plus_{first}"
+    chosen = min(x["days"] for x in result["tried"]["added_days"] if x["days"] and x["late"] <= target)
+    assert result["settings"]["added_days"] == chosen
+
+
+def test_a_rule_that_only_extends_cannot_make_a_state_worse(result):
+    for k in (RECOMMENDED, CANDIDATE):
+        for w in result["tables"].values():
+            assert all(s["change"] <= 0 for s in next(r for r in w if r["key"] == k)["states"])
+
+
+def test_periods_split_the_orders(result):
+    w = result["windows"]
+    assert w["early"]["orders"] + w["middle"]["orders"] + w["final"]["orders"] == w["all"]["orders"]
+
+
+def test_long_runs_of_weeks_keep_the_sample_size(orders):
+    for n in (1, 2, 4, 8):
+        i = policy.block_draws(orders, n, 5)
+        assert all(0.7 * len(orders) < len(x) < 1.3 * len(orders) for x in i)
+
+
+def test_region_advice_follows_its_rule(result):
+    for rows in result["regions"].values():
+        for r in rows:
+            clear = r["late_change"]["ci"][1] < 0 and r["orders"] >= 1000
+            assert r["advice"] == ("withhold" if not clear else "test" if r["mean_extension"] <= 2 else "test and watch sales")
