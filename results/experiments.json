@@ -1,0 +1,92 @@
+{
+ "alpha": 0.05,
+ "power": 0.8,
+ "survey": {
+  "baseline_low_score": 0.7179537823424847,
+  "eligible_per_month": {
+   "whole_period": 266.4736842105263,
+   "april_to_july_2018": 199.25
+  },
+  "options": [
+   {
+    "smallest_effect": 0.05,
+    "per_arm": 1335,
+    "months_at_average_volume": 10.019751135690303,
+    "months_at_recent_volume": 13.400250941028858
+   },
+   {
+    "smallest_effect": 0.08,
+    "per_arm": 535,
+    "months_at_average_volume": 4.015405885838436,
+    "months_at_recent_volume": 5.370138017565872
+   },
+   {
+    "smallest_effect": 0.1,
+    "per_arm": 347,
+    "months_at_average_volume": 2.6043847521232473,
+    "months_at_recent_volume": 3.4830614805520703
+   },
+   {
+    "smallest_effect": 0.15,
+    "per_arm": 159,
+    "months_at_average_volume": 1.1933636184080585,
+    "months_at_recent_volume": 1.5959849435382685
+   }
+  ],
+  "simulated": {
+   "effect": 0.1,
+   "per_arm": 347,
+   "power": 0.798,
+   "false_alarms": 0.0445
+  }
+ },
+ "promise": {
+  "baseline_late": 0.07182488872629718,
+  "orders_per_week": 1510.6184210526317,
+  "options": [
+   {
+    "smallest_effect": 0.01,
+    "per_arm": 9788,
+    "weeks": 12.958931075631275
+   },
+   {
+    "smallest_effect": 0.015,
+    "per_arm": 4198,
+    "weeks": 5.557988624387014
+   },
+   {
+    "smallest_effect": 0.02,
+    "per_arm": 2276,
+    "weeks": 3.0133354237982
+   },
+   {
+    "smallest_effect": 0.03,
+    "per_arm": 934,
+    "weeks": 1.2365796510665725
+   }
+  ],
+  "replayed": {
+   "per_arm": 4198,
+   "power": 1.0,
+   "difference_in_history": -0.04813730870068898,
+   "note": "Replays history. It checks the size of the test, not whether customers accept longer dates."
+  },
+  "conversion_guardrail": [
+   {
+    "assumed_conversion": 0.01,
+    "margin": 0.0005,
+    "visitors_per_arm": 621632
+   },
+   {
+    "assumed_conversion": 0.02,
+    "margin": 0.001,
+    "visitors_per_arm": 307677
+   },
+   {
+    "assumed_conversion": 0.03,
+    "margin": 0.0015,
+    "visitors_per_arm": 203025
+   }
+  ]
+ }
+}
