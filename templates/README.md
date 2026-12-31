@@ -7,10 +7,11 @@ By Avinaya Khadka | SQL, PostgreSQL, Python, scikit-learn, statsmodels, JavaScri
 **The answer in 30 seconds**
 
 - **Do the simple thing first.** Adding [[pilot_days]] days to today's dates would have cut late orders from [[cur.all.late]] to [[rec.all.late]] on [[all.orders]] real orders.
+- **That number is a pilot setting, not a proven one.** The rule picked [[frozen_days]] days before the later months were known and picks [[pilot_days]] with all of them. New orders still have to confirm it.
 - **The machine learning model did not earn its place yet.** It needs fewer longer dates for the same result, but at example costs it does not pay for itself. Used alone it made things worse in [[alone.all.states_worse]] of [[alone.all.states_n]] states.
 - **A later date is not a faster parcel.** The gain is a kept promise. Whether longer dates cost sales needs a pilot.
 
-Read the [two-page brief](docs/executive-brief.pdf) or the [decision memo](docs/executive-memo.md). To explore, download the repository and open `site/index.html`. It works offline.
+**[Open the live page](https://avi0790.github.io/late-by-promise/)**. Or read the [two-page brief](docs/executive-brief.pdf) or the [decision memo](docs/executive-memo.md). The page also works offline: download the repository and open `site/index.html`.
 
 ![Average days promised against late orders for each rule](docs/images/rules.png)
 
@@ -29,9 +30,9 @@ Read the [two-page brief](docs/executive-brief.pdf) or the [decision memo](docs/
 ## What I would recommend
 
 1. **Pilot [[pilot_days]] more days** on half of the customers, and measure sales as well as late orders.
-2. **Run the model unseen,** only to extend dates. It has to beat the simple rule on new orders.
-3. **Send the review survey after the parcel arrives,** first for half of the late orders.
-4. **Use the weekly monitor to warn people.**
+2. **Test a temporary version next:** 5 more days only while a weekly alarm is on.
+3. **Run the model unseen,** only to extend dates. It has to beat the simple rule on new orders.
+4. **Send the review survey after the parcel arrives,** first for half of the late orders.
 5. **Contact the flagged sellers, and keep a comparison group.**
 
 ## The rules compared
@@ -45,6 +46,22 @@ Read the [two-page brief](docs/executive-brief.pdf) or the [decision memo](docs/
 - **Simple rules win early, the model wins late.** Before 15 January 2018 the model alone had [[alone.early.late]] late orders against [[cur.early.late]]. From March it had [[alone.final.late]] against [[cur.final.late]].
 - **Used only to extend dates,** the model is safe in both periods. It has the better pinball loss, one score for days and lateness.
 - **[[all.weeks]] weeks is not many.** The recommended rule meets the [[target]] target in the best estimate, and in [[rec.all.sure]] of redrawn histories.
+
+## Where the three days come from
+
+| Stage | What was known | Result |
+|---|---|---|
+| Chosen on 1 March 2018 | Orders bought before 15 January 2018 | +[[frozen_days]] days |
+| Chosen in hindsight, for the pilot | All eleven months | +[[pilot_days]] days |
+| Confirmed on new orders | Nothing yet | Pending |
+
+The rule is always the same: the fewest added days that bring late orders to [[target]]. The third day comes from the bad weeks:
+
+| Orders bought | Orders | Late today | +1 | +2 | +3 | +5 | Rule picks |
+|---|---|---|---|---|---|---|---|
+[[choice_table]]
+
+**So does Olist need it all year?** Perhaps not. Adding 5 days only while a simple weekly alarm is on gives [[temp5.all.late]] late with [[temp5.all.days]] days, against [[rec.all.late]] with [[rec.all.days]]. The alarm compares parcels with the usual time in each state and needs no model. I thought of this after seeing the results, so it is the next option to test.
 
 ## How the conclusion changed
 
@@ -106,7 +123,7 @@ Every number in this file, the page and the documents comes from `results/`. Tex
 - [Claims audit](docs/claims-audit.md): how well each statement is supported
 - [Methodology](docs/methodology.md): rules, periods, features and uncertainty
 - [Business requirements](docs/business-requirements.md), [experiment plan](docs/experiment-plan.md), [data quality](docs/data-quality.md)
-- [Progress and test record](docs/progress.md)
+- [Progress and test record](docs/progress.md), [user test](docs/user-test.md) (ready, not carried out)
 
 ## Run it yourself
 

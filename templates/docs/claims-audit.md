@@ -16,6 +16,8 @@ Every main statement in the README, the page, the memo and the other documents, 
 | [[late]] of delivered orders came late | Observed | Every order counted, checked twice | "of all orders": undelivered ones are left out |
 | [[rec.name]] gives [[rec.all.late]] late | Look back | [[all.weeks]] weeks, range [[rec.all.late_ci]] | "will reduce" |
 | The rule meets the [[target]] target | Look back | Best estimate yes, [[rec.all.sure]] of redraws | "guarantees" |
+| Three added days is the right number | Look back | Chosen with all months known. Before that the rule chose [[frozen_days]]. Without the slow weeks it chooses 2 | "proven", "optimal" |
+| Adding days only in bad weeks does as well | Look back | [[temp5.all.late]] late against [[rec.all.late]]. Thought of after seeing the data | "better" |
 | The model equals the simple rule on late orders | Look back | Range [[cand_vs_rec.all.late_ci]] points includes zero | "is as good": a small difference may exist |
 | The model is better aimed | Look back | Pinball [[cand_vs_rec.all.pin]], range [[cand_vs_rec.all.pin_ci]] | "is better for the business" |
 | The model alone made service worse | Look back | [[alone.all.late]] against [[cur.all.late]]. The range for the difference, [[alone_vs_cur.all.late_ci]] points, includes zero over all months. Before 15 January it does not | "always fails" |

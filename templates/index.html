@@ -48,7 +48,7 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 <main class="w">
 <section><h2>Three more days would have cut late orders by about a quarter. A model did no better on that count</h2>
 <p>I scored each rule on [[all.orders]] orders over [[all.weeks]] weeks, month by month, using only what was known at the time. Lower means fewer late orders. Further left means shorter dates.</p>
-<div class="bar" style="margin-bottom:12px"><label>Period<select id="rw"><option value="all">All eleven months, Sep 2017 to Jul 2018</option><option value="early">Before 15 January 2018, with Black Friday</option><option value="final">March to July 2018</option></select></label></div>
+<div class="bar" style="margin-bottom:12px"><label>Period<select id="rw"><option value="all">All eleven months, Sep 2017 to Jul 2018</option><option value="early">Before 15 January 2018, with Black Friday</option><option value="middle">15 January to 28 February 2018</option><option value="final">March to July 2018</option></select></label></div>
 <div class="key"><span><i style="background:var(--orange)"></i>Today</span><span><i style="background:var(--green)"></i>Recommended pilot</span><span><i style="background:var(--blue)"></i>Model candidate</span><span><i style="background:#6b7a94"></i>Others</span></div>
 <div id="rules"></div><p class="note" id="rulesnote" aria-live="polite" style="margin-top:8px"></p>
 <p><b>[[rec.name]]:</b> [[rec.all.late]] late against [[cur.all.late]], a drop of [[rec_vs_cur.all.late]] points (95% range [[rec_vs_cur.all.late_ci]]). It is one setting to change.</p>
@@ -66,6 +66,15 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 <div class="key"><span><i style="background:var(--orange)"></i>Olist's dates</span><span><i style="background:#6b7a94"></i>Model alone</span><span><i style="background:var(--blue)"></i>Model, only to extend</span></div>
 <div id="bymonth"></div>
 <p style="margin-top:14px">An earlier version of this project showed only the good months. Over all eleven, the model alone has [[alone.all.late]] late against [[cur.all.late]], and [[alone.all.states_worse]] of [[alone.all.states_n]] states get worse. It learned from calm months and was too optimistic when parcels slowed down. Using it only to extend dates removes that risk.</p></section>
+
+<section><h2>Why three days? Because of the bad weeks</h2>
+<p>I use one rule to pick the number: the fewest added days that bring late orders to [[target]]. On 1 March 2018, with what was known then, it picked <b>[[frozen_days]]</b>. With all eleven months known it picks <b>[[pilot_days]]</b>. New orders have not confirmed either.</p>
+<div class="scroll" id="choice"></div>
+<p style="margin-top:14px">Leave out the slow weeks from mid-January to February, or Black Friday, and two days are enough. In the slow weeks themselves no number I tried is. So the third day is a price paid all year for a few bad stretches.</p>
+<h3>Could Olist add days only when it needs them?</h3>
+<p>A weekly alarm can compare parcels with the usual delivery time in each state. It needs a small table and no model. Adding 5 days only while it is on gives [[temp5.all.late]] late orders with [[temp5.all.days]] days on average. Three days all year give [[rec.all.late]] with [[rec.all.days]]. [[alarm.off]] of orders keep today's date.</p>
+<div class="scroll" id="temporary"></div>
+<p style="margin-top:14px">The difference in late orders could be chance, and the alarm was on for [[alarm.on]] of orders, which is hardly rare. I also thought of it after seeing the results. So it is the next thing to test, not a new recommendation.</p></section>
 
 <section><h2>In March 2018 parcels slowed down just as promises got shorter</h2>
 <p>[[sl_slow]] of orders bought from 12 February to 31 March were late, against [[sl_before]] in January. Sellers were not slower: they took [[ha_slow]] days to hand over, against [[ha_before]]. Time on the road rose from [[tr_before]] to [[tr_slow]] days, while the average promise fell from [[pr_before]] to [[pr_slow]] days.</p>
@@ -106,16 +115,16 @@ dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 24px;max-w
 
 <section><h2>What I would do</h2><ol>
 <li><b>Pilot [[pilot_days]] more days</b> on half of the customers, and measure sales as well as late orders. With the example costs it stops paying if it loses more than [[rec.money.sales]] of sales.</li>
+<li><b>Test a temporary version next:</b> 5 more days only while the weekly alarm is on.</li>
 <li><b>Run the model unseen,</b> only to extend dates. It has to beat the simple rule on new orders before anyone pays for it.</li>
 <li>Send the review survey after the parcel arrives, first for half of the late orders.</li>
-<li>Use the weekly monitor as an early warning to the delivery team.</li>
 <li>Start with the [[flagged]] flagged sellers, and judge success against sellers who were not contacted.</li></ol>
 <p><button class="btn" data-go="decide">Set your own limits</button></p></section></main></div>
 
 <main class="w" data-view="decide" hidden><section><h2>Which rule fits your limits?</h2>
 <p>Set what you can accept. Every rule is checked against every limit, and the reasons are listed. There is no hidden score.</p>
 <form id="limits" class="tool" onsubmit="return false"><div class="grid">
-<label>Period<select id="l_window"><option value="all">All eleven months</option><option value="early">Before 15 January 2018</option><option value="final">March to July 2018</option></select></label>
+<label>Period<select id="l_window"><option value="all">All eleven months</option><option value="early">Before 15 January 2018</option><option value="middle">15 January to 28 February 2018</option><option value="final">March to July 2018</option></select></label>
 <label>Most orders late (%)<input type="number" id="l_max_late" min="0" max="100" step="0.5"></label>
 <label>Most days added on average<input type="number" id="l_max_extra" min="0" max="30" step="0.5"></label>
 <label>Most orders over 7 days late (%)<input type="number" id="l_max_severe" min="0" max="100" step="0.5"></label>

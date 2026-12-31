@@ -16,6 +16,8 @@ Every main statement in the README, the page, the memo and the other documents, 
 | 6.8% of delivered orders came late | Observed | Every order counted, checked twice | "of all orders": undelivered ones are left out |
 | Olist's dates plus 3 days gives 5.8% late | Look back | 49 weeks, range 4.3% to 7.5% | "will reduce" |
 | The rule meets the 6% target | Look back | Best estimate yes, 63% of redraws | "guarantees" |
+| Three added days is the right number | Look back | Chosen with all months known. Before that the rule chose 2. Without the slow weeks it chooses 2 | "proven", "optimal" |
+| Adding days only in bad weeks does as well | Look back | 6.0% late against 5.8%. Thought of after seeing the data | "better" |
 | The model equals the simple rule on late orders | Look back | Range -0.7 to +0.3 points includes zero | "is as good": a small difference may exist |
 | The model is better aimed | Look back | Pinball -0.06, range -0.10 to -0.03 | "is better for the business" |
 | The model alone made service worse | Look back | 9.2% against 7.9%. The range for the difference, -0.3 to +2.8 points, includes zero over all months. Before 15 January it does not | "always fails" |

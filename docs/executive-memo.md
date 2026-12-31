@@ -12,18 +12,28 @@ Adding 3 days to today's dates would have cut late orders from 7.9% to 5.8% over
 
 ## What the data shows
 
-| Rule | Days promised | Late, all months | Before 15 Jan 2018 | Mar to Jul 2018 | Effort |
-|---|---|---|---|---|---|
-| Olist's dates | 24.5 | 7.9% | 7.3% | 7.2% | none |
-| Olist's dates plus 2 days | 26.5 | 6.4% | 5.8% | 5.8% | one setting |
-| **Olist's dates plus 3 days** | 27.5 | 5.8% | 5.3% | 5.2% | one setting |
-| **Model, only to extend a date** | 26.9 | 5.6% | 6.4% | 3.9% | model |
-| Checkout-safe model alone | 23.4 | 9.2% | 13.1% | 4.7% | model |
+| Rule | Days promised | Late, all months | Before 15 Jan 2018 | 15 Jan to 28 Feb 2018 | Mar to Jul 2018 | Effort |
+|---|---|---|---|---|---|---|
+| Olist's dates | 24.5 | 7.9% | 7.3% | 11.5% | 7.2% | none |
+| Olist's dates plus 2 days | 26.5 | 6.4% | 5.8% | 9.6% | 5.8% | one setting |
+| **Olist's dates plus 3 days** | 27.5 | 5.8% | 5.3% | 8.8% | 5.2% | one setting |
+| **Model, only to extend a date** | 26.9 | 5.6% | 6.4% | 8.9% | 3.9% | model |
+| Checkout-safe model alone | 23.4 | 9.2% | 13.1% | 14.4% | 4.7% | model |
 
-- **The simple rule works in every period.** Late orders fall by 27% (range 25% to 29%).
+- **The simple rule helps in every period.** Late orders fall by 27% (range 25% to 29%). In the slow weeks from 15 January to 28 February it still leaves 8.8% late.
 - **The model is better aimed.** Used only to extend dates, it leaves 61% of them unchanged and adds 2.4 days on average. Its late rate cannot be told apart from the simple rule.
 - **The model alone is a risk.** It also shortens dates. Before March it had 13.1% late orders, against 7.3% with today's dates.
 - **Most delays start after the seller ships.** In 74% of late orders the handover was on time.
+
+## How sure is the number of days?
+
+| Stage | Result |
+|---|---|
+| Chosen on 1 March 2018 from what was known then | +2 days |
+| Chosen in hindsight from all eleven months | +3 days |
+| Confirmed on new orders | Pending |
+
+The third day is there because of the bad weeks. Without mid-January to February the same rule picks 2. An alternative is to add 5 days only while a weekly alarm is on: 6.0% late with 26.8 days, and 55% of orders keep today's date. It needs a small table and no model. I found it after seeing the results, so test it after this pilot.
 
 ## What it could be worth
 
