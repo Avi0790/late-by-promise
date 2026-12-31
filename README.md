@@ -109,6 +109,7 @@ Every number in this file, the page and the documents is filled in from `results
 - [Business requirements](docs/business-requirements.md): process, requirements, KPIs, risks, acceptance tests
 - [Experiment plan](docs/experiment-plan.md): two proposed experiments with sample sizes
 - [Data quality](docs/data-quality.md): every known problem and its effect
+- [Progress and test record](docs/progress.md): what was run, and what was not
 
 ## Run it yourself
 
