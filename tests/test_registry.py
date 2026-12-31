@@ -18,6 +18,13 @@ def test_each_single_role_has_one_rule():
     assert len({CURRENT, RECOMMENDED, CANDIDATE, MODEL_ALONE, BENCHMARK}) == 5
 
 
+def test_the_three_stages_of_the_choice_are_told_apart():
+    p = load("policy")
+    for file in ("README.md", "docs/executive-memo.md"):
+        text = (ROOT / file).read_text()
+        assert f"+{p['settings']['added_days']} days" in text and f"+{p['pilot_added_days']} days" in text and "Pending" in text
+
+
 def test_what_we_recommend_can_be_computed_at_checkout():
     assert RULES[RECOMMENDED]["checkout_safe"] and RULES[CANDIDATE]["checkout_safe"]
 

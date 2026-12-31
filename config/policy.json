@@ -17,5 +17,6 @@
   "extra_days": 10
  },
  "added_days": 2,
+ "added_days_reason": "2 is the fewest added days with at most 6% late",
  "extension_cap": 14
 }

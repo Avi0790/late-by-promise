@@ -236,6 +236,55 @@ def state_shift(d: pd.DataFrame, m: pd.Timestamp, tau: float) -> tuple[float, di
     return fit(k), {st: fit(g) for st, g in k.groupby("customer_state", observed=True) if len(g) >= 200}
 
 
+def fewest_days(late_by_days: dict[int, float], target: float) -> tuple[int | None, str]:
+    """The fewest added days that reach the target. None, with the reason, if no tried number does: a rule that quietly
+    took the largest number would look like a choice when it is a failure."""
+    ok = [k for k, late in sorted(late_by_days.items()) if late <= target + 1e-12]
+    if ok:
+        return ok[0], f"{ok[0]} is the fewest added days with at most {target:.0%} late"
+    best = min(late_by_days, key=late_by_days.get)
+    return None, f"no eligible number: even {best} added days leave {late_by_days[best]:.1%} late, above {target:.0%}"
+
+
+def state_median(d: pd.DataFrame, months: pd.DatetimeIndex) -> pd.DataFrame:
+    """The middle delivery time of each state in the last half year of known outcomes. A monitor can use it without any model."""
+    out = []
+    for m in months:
+        k = known(d, m)
+        k = k[k.purchased_at >= m - GAP - pd.Timedelta(days=180)]
+        g = d[(d.purchased_at >= m) & (d.purchased_at < m + pd.offsets.MonthBegin())].copy()
+        s = k.groupby("customer_state", observed=True).actual_days
+        g["mid"] = g.customer_state.map(s.median()[s.size() >= 50]).astype(float).fillna(k.actual_days.median())
+        out.append(g)
+    return pd.concat(out)
+
+
+def pilot_evidence(t: pd.DataFrame, d: pd.DataFrame, tau: float, setting: dict) -> dict:
+    """Where does the number of added days come from, and is it needed all year?
+
+    `periods`: the same choice with one period left out. `temporary`: days added only while a weekly alarm is on.
+    The alarm uses state medians, no model, and the threshold fixed on the freeze date. The idea of adding days only in
+    bad weeks came after the results were known, so it is an option to test, not a finding.
+    """
+    target = 1 - tau
+    late = lambda g: {k: float((g.actual_days > g.olist + k).mean()) for k in (0, *SHIFTS)}  # noqa: E731
+    between = lambda a, b: t.purchased_at.between(a, b, inclusive="left")  # noqa: E731
+    cuts = {"All eleven months": t, "Before 15 January 2018": window(t, "early"), "15 January to 28 February 2018": window(t, "middle"), "March to July 2018": window(t, "final"), "Without 15 January to 28 February": t[~between(*WINDOWS["middle"])],
+            "Without Black Friday (20 November to 3 December 2017)": t[~between("2017-11-20", "2017-12-04")], "Without 12 February to 31 March 2018": t[~between("2018-02-12", "2018-04-01")]}
+    periods = []
+    for name, g in cuts.items():
+        x = late(g)
+        n, why = fewest_days({k: x[k] for k in SHIFTS}, target)
+        periods.append({"period": name, "orders": len(g), "late": {str(k): v for k, v in x.items()}, "chosen": n, "reason": why})
+    w = alarms(monitor(state_median(d, pd.date_range(FIRST_FIT, "2018-07-01", freq="MS")), pd.date_range("2017-05-01", "2018-07-30", freq="W-MON")), setting["threshold"], setting["clean_level"])
+    t = t.assign(on=week_of(t.purchased_at).map(w.set_index("monday").alarm).fillna(False).astype(bool))
+    rules = []
+    for k in (3, 5):
+        t["temp"] = t.olist + np.where(t.on, k, 0)
+        rules.append({"days_in_alarm": k, **{n: {x: score(window(t, n), "temp", tau)[x] for x in ("promised_days", "late", "severe", "pinball")} for n in WINDOWS}, "against_recommended": paired(t, "temp", RECOMMENDED, tau, week_draws(t))})
+    return {"periods": periods, "temporary": {"rules": rules, "share_in_alarm": {n: float(window(t, n).on.mean()) for n in WINDOWS}, "alarm_weeks": [str(v.date()) for v in w[w.alarm].monday]}}
+
+
 def simple_rules(t: pd.DataFrame, d: pd.DataFrame, tau: float, cap: int) -> pd.DataFrame:
     """Every rule except the guarded designs, for orders that already have forecasts."""
     t = t.copy()
@@ -277,8 +326,7 @@ def develop(d: pd.DataFrame) -> tuple[dict, dict]:
     tried["reference"] = [{"rule": k, **{m: score(g, k, tau)[m] for m in ("pinball", "late", "promised_days")}} for k in ("olist", "constant", "state", "route", "v1_model")] + [{"rule": "safe", **{m: score(g.assign(x=np.ceil(g.safe)), "x", tau)[m] for m in ("pinball", "late", "promised_days")}}]
     # The smallest added number of days that met the target, and the cap with the lowest pinball loss.
     shift = [{"days": k, "late": score(g.assign(x=g.promised_days + k), "x", tau)["late"], "pinball": score(g.assign(x=g.promised_days + k), "x", tau)["pinball"]} for k in [0, *SHIFTS]]
-    meets = [x["days"] for x in shift if x["days"] and x["late"] <= late]
-    chosen["added_days"] = min(meets) if meets else max(SHIFTS)
+    chosen["added_days"], chosen["added_days_reason"] = fewest_days({x["days"]: x["late"] for x in shift if x["days"]}, late)
     up = np.maximum(np.ceil(g.safe), g.promised_days)
     caps = [{"cap": c, **{m: score(g.assign(x=np.minimum(up, g.promised_days + c)), "x", tau)[m] for m in ("pinball", "late", "promised_days")}} for c in CAPS]
     chosen["extension_cap"] = min(caps, key=lambda x: x["pinball"])["cap"]
@@ -356,7 +404,9 @@ def main() -> None:
     # The rule for the pilot: the fewest added days that met the target. On the freeze date it chose settings["added_days"].
     # Applied to all eleven months, which is what is known today, it chooses the number the registry has to name.
     late_of = {r["key"]: r["late"] for r in tables["all"]}
-    pilot = min((k for k in SHIFTS if late_of[f"olist_plus_{k}"] <= 1 - tau + 1e-12), default=max(SHIFTS))
+    pilot, reason = fewest_days({k: late_of[f"olist_plus_{k}"] for k in SHIFTS}, 1 - tau)
+    if pilot is None:
+        raise SystemExit(f"No eligible policy. {reason}. Change the target or the tried days, and the registry.")
     assert RECOMMENDED == f"olist_plus_{pilot}", f"the rule chooses {pilot} added days, the registry recommends {RECOMMENDED}"
     draws, last = week_draws(everything), window(t, "final")
     pairs = {}
@@ -377,7 +427,7 @@ def main() -> None:
     first_alarm = alarms(w, one["threshold"], one["clean_level"]).alarm
     w = alarms(w, two["threshold"], two["clean_level"]).assign(first_alarm=first_alarm)
     march = last.purchased_at < "2018-04-01"
-    out = {"settings": settings, "pilot_added_days": pilot, "tried": tried, "windows": {k: {"from": a, "to": b, "orders": len(window(t, k)), "weeks": int(week_of(window(t, k).purchased_at).nunique())} for k, (a, b) in WINDOWS.items()}, "tables": tables, "pairs": pairs, "sensitivity": sensitivity,
+    out = {"settings": settings, "pilot_added_days": pilot, "pilot_evidence": pilot_evidence(everything, d, tau, two), "tried": tried, "windows": {k: {"from": a, "to": b, "orders": len(window(t, k)), "weeks": int(week_of(window(t, k).purchased_at).nunique())} for k, (a, b) in WINDOWS.items()}, "tables": tables, "pairs": pairs, "sensitivity": sensitivity,
            "transitions": {k: [transitions(window(t, k), r) for r in (RECOMMENDED, CANDIDATE, MODEL_ALONE)] for k in ("all", "early", "final")}, "actual_day_percentiles": {str(v): float(everything.actual_days.quantile(v)) for v in q},
            "regions": {r: regions(everything, r, tau) for r in (RECOMMENDED, CANDIDATE, MODEL_ALONE)}, "caps": caps,
            "guard": {"march": {k: score(last[march], k, tau) for k in ("guard_2_off", "guard_2")}, "other": {k: score(last[~march], k, tau) for k in ("guard_2_off", "guard_2")}, "final": paired(last, "guard_2", "guard_2_off", tau, week_draws(last)), "all": paired(everything, "guard_2", "guard_2_off", tau, draws)},

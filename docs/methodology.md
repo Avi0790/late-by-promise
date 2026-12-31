@@ -8,9 +8,8 @@ For each month from September 2017 to July 2018, dates are set using only what w
 |---|---|---|---|
 | All | 67,855 | 49 | The main view |
 | Early: before 15 January 2018 | 24,508 | 20 | Settings were chosen here |
+| Middle: 15 January to 28 February 2018 | 10,545 | 7 | Used for no setting. The slowest weeks |
 | Final: March to July 2018 | 32,802 | 23 | After the freeze on 1 March 2018 |
-
-The weeks between are part of "all". They were used for no setting.
 
 **This is retrospective.** I had seen these months in earlier versions, and the extend-only rule came after that. The word "test" in this project means "scored on orders the rule had not learned from". It does not mean an untouched validation set.
 
@@ -35,7 +34,7 @@ The weeks between are part of "all". They were used for no setting.
 
 **Target:** at most 6% late. It is Olist's own late rate on outcomes known at the freeze, rounded.
 
-**Added days:** 1, 2, 3 and 5 were fixed before scoring. The pilot number is the fewest that reach the target. At the freeze the rule chose 2, which then had 5.8% late from March to July and 6.4% over all months. With all months known it chooses 3.
+**Added days:** 1, 2, 3 and 5 were fixed before scoring. The pilot number is the fewest that reach the target. At the freeze the rule chose 2, which then had 5.8% late from March to July and 6.4% over all months. With all months known it chooses 3. If no tried number reaches the target, the rule returns "no eligible number" and the build stops. It does not fall back to the largest.
 
 **Days by state:** each month, the days each state would have needed in the last half year. Never negative.
 
@@ -73,6 +72,27 @@ The weeks between are part of "all". They were used for no setting.
 | First guarded design | 23.3 | -1.7 | 9.1% | 6.9 to 10.8% | 3.4% | 1.42 | 13.3% | model and monitor |
 | Second guarded design | 26.8 | +1.9 | 5.7% | 4.4 to 6.8% | 2.3% | 1.36 | 8.4% | model and monitor |
 
+### 15 January to 28 February 2018
+
+| Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
+|---|---|---|---|---|---|---|---|---|
+| Olist's dates | 25.6 | +0.0 | 11.5% | 7.8 to 16.0% | 5.8% | 1.99 | 14.1% | none |
+| Olist's dates plus 1 day | 26.6 | +1.0 | 10.5% | 6.9 to 14.7% | 5.2% | 1.93 | 13.0% | one setting |
+| Olist's dates plus 2 days | 27.6 | +2.0 | 9.6% | 6.3 to 13.5% | 4.8% | 1.89 | 11.9% | one setting |
+| **Olist's dates plus 3 days** | 28.6 | +3.0 | 8.8% | 5.6 to 12.5% | 4.4% | 1.85 | 11.0% | one setting |
+| Olist's dates plus 5 days | 30.6 | +5.0 | 7.4% | 4.5 to 10.6% | 3.9% | 1.80 | 9.3% | one setting |
+| Olist's dates plus days by state | 27.1 | +1.4 | 9.5% | 6.7 to 12.7% | 4.6% | 1.76 | 11.0% | small table |
+| **Model, only to extend a date** | 27.1 | +1.5 | 8.9% | 6.5 to 11.9% | 4.4% | 1.73 | 10.4% | model |
+| Checkout-safe model alone | 22.7 | -2.9 | 14.4% | 12.7 to 16.6% | 6.5% | 1.89 | 14.8% | model |
+| Version 1 model | 22.6 | -3.0 | 14.8% | 13.1 to 16.9% | 6.6% | 1.90 | 14.9% | model |
+| One number for everyone | 26.1 | +0.5 | 12.7% | 11.1 to 14.6% | 6.8% | 2.14 | 13.2% | one setting |
+| Quantile by customer state | 23.6 | -2.0 | 14.8% | 13.3 to 16.7% | 6.7% | 2.00 | 15.7% | small table |
+| Quantile by route | 23.5 | -2.1 | 14.4% | 13.1 to 16.1% | 6.6% | 1.94 | 15.6% | small table |
+| First guarded design | 28.2 | +2.6 | 8.6% | 6.4 to 10.8% | 3.8% | 1.63 | 13.0% | model and monitor |
+| Second guarded design | 32.7 | +7.1 | 4.7% | 3.6 to 6.1% | 2.3% | 1.59 | 5.2% | model and monitor |
+
+This period has only 7 weeks, so its ranges are rough. It holds the start of the slowdown described in the README.
+
 ### March to July 2018
 
 | Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
@@ -91,6 +111,36 @@ The weeks between are part of "all". They were used for no setting.
 | Quantile by route | 27.7 | +3.9 | 4.4% | 2.6 to 6.6% | 1.7% | 1.36 | 13.4% | small table |
 | First guarded design | 33.7 | +9.8 | 1.6% | 1.0 to 2.3% | 0.7% | 1.49 | 4.4% | model and monitor |
 | Second guarded design | 28.6 | +4.8 | 2.4% | 1.8 to 3.0% | 0.9% | 1.25 | 4.5% | model and monitor |
+
+## Which weeks decide the number of added days?
+
+| Orders bought | Orders | Late today | +1 | +2 | +3 | +5 | Rule picks |
+|---|---|---|---|---|---|---|---|
+| All eleven months | 67,855 | 7.9% | 7.0% | 6.4% | 5.8% | 4.7% | +3 |
+| Before 15 January 2018 | 24,508 | 7.3% | 6.4% | 5.8% | 5.3% | 4.3% | +2 |
+| 15 January to 28 February 2018 | 10,545 | 11.5% | 10.5% | 9.6% | 8.8% | 7.4% | none eligible |
+| March to July 2018 | 32,802 | 7.2% | 6.3% | 5.8% | 5.2% | 4.2% | +2 |
+| Without 15 January to 28 February | 57,310 | 7.2% | 6.3% | 5.8% | 5.2% | 4.2% | +2 |
+| Without Black Friday (20 November to 3 December 2017) | 62,894 | 7.3% | 6.4% | 5.9% | 5.3% | 4.3% | +2 |
+| Without 12 February to 31 March 2018 | 56,658 | 5.8% | 5.0% | 4.6% | 4.1% | 3.3% | +1 |
+
+The answer moves between 1 and 3 with a few bad weeks in or out. In the slowest weeks even 5 days are not enough.
+
+## Days added only in bad weeks
+
+The alarm is the weekly monitor with one change: "usual" is the median delivery time of each state in the last half year. No model is involved. Its threshold was fixed on the freeze date.
+
+| Rule | Period | Days promised | Late |
+|---|---|---|---|
+| Plus 5 days while the alarm is on | All | 26.8 | 6.0% |
+| | Before 15 January | 27.0 | 6.2% |
+| | 15 January to 28 February | 30.6 | 7.4% |
+| | March to July | 25.4 | 5.4% |
+| Plus 3 days while the alarm is on | All | 25.9 | 6.6% |
+
+Against Olist's dates plus 3 days, the 5-day version promises 0.7 fewer days (range for the change -1.5 to +0.0). The change in late orders is anywhere from -0.4 to +0.8 points. Pinball loss changes by -0.04 (range -0.08 to -0.00).
+
+**Read it with care.** The alarm covers 45% of orders, its threshold was chosen on some of these months, and the idea came after the results were known.
 
 ## Direct comparisons, all months
 

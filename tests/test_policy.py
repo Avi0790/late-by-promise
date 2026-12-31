@@ -191,6 +191,37 @@ def test_the_pilot_number_follows_its_rule(result):
     assert result["settings"]["added_days"] == chosen
 
 
+def test_no_number_is_chosen_when_none_is_good_enough():
+    assert policy.fewest_days({1: 0.09, 2: 0.07, 3: 0.06, 5: 0.05}, 0.06)[0] == 3
+    days, why = policy.fewest_days({1: 0.09, 2: 0.08, 5: 0.07}, 0.06)
+    assert days is None
+    assert "no eligible number" in why and "7.0%" in why
+
+
+def test_choice_by_period_from_the_orders(orders, result):
+    row = {p["period"]: p for p in result["pilot_evidence"]["periods"]}
+    cut = orders.purchased_at.between("2018-01-15", "2018-03-01", inclusive="left")
+    for name, g in (("All eleven months", orders), ("15 January to 28 February 2018", orders[cut]), ("Without 15 January to 28 February", orders[~cut])):
+        late = {k: (g.actual_days > g.promised_days + k).mean() for k in policy.SHIFTS}
+        assert row[name]["orders"] == len(g)
+        assert row[name]["chosen"] == next((k for k in policy.SHIFTS if late[k] <= 0.06), None)
+
+
+def test_temporary_rule_by_hand(orders, result):
+    v = result["pilot_evidence"]["temporary"]
+    week = policy.week_of(orders.purchased_at).dt.strftime("%Y-%m-%d")
+    on = week.isin(v["alarm_weeks"])
+    assert v["share_in_alarm"]["all"] == pytest.approx(on.mean())
+    for r in v["rules"]:
+        assert r["all"]["late"] == pytest.approx((orders.actual_days > orders.promised_days + on * r["days_in_alarm"]).mean())
+
+
+def test_alarm_without_a_model_ignores_the_future(d):
+    m = pd.DatetimeIndex([pd.Timestamp("2017-12-01")])
+    a, b = policy.state_median(d, m), policy.state_median(spoil(d, m[0]), m)
+    assert (a.mid.to_numpy() == b.mid.to_numpy()).all()
+
+
 def test_a_rule_that_only_extends_cannot_make_a_state_worse(result):
     for k in (RECOMMENDED, CANDIDATE):
         for w in result["tables"].values():

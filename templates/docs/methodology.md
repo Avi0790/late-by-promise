@@ -8,9 +8,8 @@ For each month from September 2017 to July 2018, dates are set using only what w
 |---|---|---|---|
 | All | [[all.orders]] | [[all.weeks]] | The main view |
 | Early: before 15 January 2018 | [[early.orders]] | [[early.weeks]] | Settings were chosen here |
+| Middle: 15 January to 28 February 2018 | [[middle.orders]] | [[middle.weeks]] | Used for no setting. The slowest weeks |
 | Final: March to July 2018 | [[final.orders]] | [[final.weeks]] | After the freeze on 1 March 2018 |
-
-The weeks between are part of "all". They were used for no setting.
 
 **This is retrospective.** I had seen these months in earlier versions, and the extend-only rule came after that. The word "test" in this project means "scored on orders the rule had not learned from". It does not mean an untouched validation set.
 
@@ -22,7 +21,7 @@ The weeks between are part of "all". They were used for no setting.
 
 **Target:** at most [[target]] late. It is Olist's own late rate on outcomes known at the freeze, rounded.
 
-**Added days:** 1, 2, 3 and 5 were fixed before scoring. The pilot number is the fewest that reach the target. At the freeze the rule chose [[frozen_days]], which then had [[p2.final.late]] late from March to July and [[p2.all.late]] over all months. With all months known it chooses [[pilot_days]].
+**Added days:** 1, 2, 3 and 5 were fixed before scoring. The pilot number is the fewest that reach the target. At the freeze the rule chose [[frozen_days]], which then had [[p2.final.late]] late from March to July and [[p2.all.late]] over all months. With all months known it chooses [[pilot_days]]. If no tried number reaches the target, the rule returns "no eligible number" and the build stops. It does not fall back to the largest.
 
 **Days by state:** each month, the days each state would have needed in the last half year. Never negative.
 
@@ -42,11 +41,43 @@ The weeks between are part of "all". They were used for no setting.
 |---|---|---|---|---|---|---|---|---|
 [[rule_table_early]]
 
+### 15 January to 28 February 2018
+
+| Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
+|---|---|---|---|---|---|---|---|---|
+[[rule_table_middle]]
+
+This period has only [[middle.weeks]] weeks, so its ranges are rough. It holds the start of the slowdown described in the README.
+
 ### March to July 2018
 
 | Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
 |---|---|---|---|---|---|---|---|---|
 [[rule_table_final]]
+
+## Which weeks decide the number of added days?
+
+| Orders bought | Orders | Late today | +1 | +2 | +3 | +5 | Rule picks |
+|---|---|---|---|---|---|---|---|
+[[choice_table]]
+
+The answer moves between 1 and 3 with a few bad weeks in or out. In the slowest weeks even 5 days are not enough.
+
+## Days added only in bad weeks
+
+The alarm is the weekly monitor with one change: "usual" is the median delivery time of each state in the last half year. No model is involved. Its threshold was fixed on the freeze date.
+
+| Rule | Period | Days promised | Late |
+|---|---|---|---|
+| Plus 5 days while the alarm is on | All | [[temp5.all.days]] | [[temp5.all.late]] |
+| | Before 15 January | [[temp5.early.days]] | [[temp5.early.late]] |
+| | 15 January to 28 February | [[temp5.middle.days]] | [[temp5.middle.late]] |
+| | March to July | [[temp5.final.days]] | [[temp5.final.late]] |
+| Plus 3 days while the alarm is on | All | [[temp3.all.days]] | [[temp3.all.late]] |
+
+Against [[rec.name]], the 5-day version promises [[temp_vs_rec.days]] fewer days (range for the change [[temp_vs_rec.days_ci]]). The change in late orders is anywhere from [[temp_vs_rec.late_ci]] points. Pinball loss changes by [[temp_vs_rec.pin]] (range [[temp_vs_rec.pin_ci]]).
+
+**Read it with care.** The alarm covers [[alarm.on]] of orders, its threshold was chosen on some of these months, and the idea came after the results were known.
 
 ## Direct comparisons, all months
 

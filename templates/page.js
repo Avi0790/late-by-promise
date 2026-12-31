@@ -83,6 +83,12 @@ function changes() {
   $('matrix').innerHTML = `<table><thead><tr><th scope="col">Today</th><th scope="col">On time after</th><th scope="col">Late after</th></tr></thead><tbody><tr><th scope="row">On time</th><td>${nf(m.on_time_to_on_time)}</td><td>${nf(m.on_time_to_late)}</td></tr><tr><th scope="row">Late</th><td>${nf(m.late_to_on_time)}</td><td>${nf(m.late_to_late)}</td></tr></tbody></table>`;
   $('matrixnote').textContent = `${pc(t.extended, 0)} of dates get longer, ${pc(t.shortened, 0)} shorter, ${pc(t.unchanged, 0)} stay. ${nf(m.late_to_on_time)} promises are rescued and ${nf(m.on_time_to_late)} new ones are missed. Orders over 7 days late go from ${nf(t.severe_before)} to ${nf(t.severe_after)}. ${pc(t.on_time_parcels_given_longer_dates, 0)} of all orders were on time anyway and still get a longer date.`;
 }
+function evidence() {
+  const E = D.evidence, R = D.tables;
+  table('choice', [['Orders bought', x => x.period, null, 1], ['Orders', x => x.orders, nf], ...['0', '1', '2', '3', '5'].map(k => [k == '0' ? 'Late today' : '+' + k, x => x.late[k], pc]), ['Rule picks', x => x.chosen, v => v == null ? 'No eligible number' : '+' + v]], E.periods, {fixed: 1});
+  const W = ['all', 'early', 'middle', 'final'], cell = (d, l) => `${pc(l)}<br><span class="note">${f1(d)} days</span>`, row = k => W.map(w => { const r = R[w].find(v => v.key == k); return [r.promised_days, r.late] });
+  table('temporary', [['Rule', x => x[0], null, 1], ...['All months', 'Before 15 Jan', '15 Jan to 28 Feb', 'Mar to Jul'].map((n, i) => [n, x => x[1][i][1], (v, x) => cell(...x[1][i])])], [[ruleName(D.roles.current), row(D.roles.current)], [ruleName(D.roles.recommended) + ', all year', row(D.roles.recommended)], ...E.temporary.rules.map(r => [`Plus ${r.days_in_alarm} days, only while the alarm is on`, W.map(w => [r[w].promised_days, r[w].late])])], {fixed: 1});
+}
 function byMonth() {
   const g = k => D.tables.all.find(r => r.key == k).months, a = g(D.roles.current), b = g(D.roles.alone), c = g(D.roles.candidate);
   lines('bymonth', a.length, [{v: a.map(x => x[1]), c: '#f47230'}, {v: b.map(x => x[1]), c: GREY}, {v: c.map(x => x[1]), c: '#2a6fdb'}], {max: .24, ticks: [0, .08, .16, .24], fy: v => pc(v, 0), fx: i => MONTH(a[i][0]), tip: i => `${MONTH(a[i][0])}: Olist ${pc(a[i][1])} late with ${f1(a[i][2])} days, model alone ${pc(b[i][1])} with ${f1(b[i][2])}, extend only ${pc(c[i][1])} with ${f1(c[i][2])}`, label: 'Late rate by month for three rules'});
@@ -249,7 +255,7 @@ function method() {
 
 /* ---------- views ---------- */
 const tip = $('tip');
-const VIEW = {story: () => { hist(); rules(); changes(); byMonth(); slow(); geo(); reviews() }, decide, explore, sellers, simulator: sim, method};
+const VIEW = {story: () => { hist(); rules(); changes(); byMonth(); evidence(); slow(); geo(); reviews() }, decide, explore, sellers, simulator: sim, method};
 // Wide tables scroll sideways. The keyboard can reach them, and a screen reader gets the heading above as their name.
 function labelScroll() { document.querySelectorAll('.scroll').forEach(e => { let h = e.previousElementSibling; while (h && !/^H[23]$/.test(h.tagName)) h = h.previousElementSibling; h ??= e.closest('section')?.querySelector('h2'); e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Table: ' + (h?.textContent ?? 'data')) }) }
 function go(v, keep) {

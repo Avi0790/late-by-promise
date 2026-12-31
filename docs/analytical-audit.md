@@ -12,6 +12,13 @@ Every finding was checked again in two rounds. Nothing was kept only because it 
 - **Correction:** every rule is now scored on all eleven months. The periods are shown side by side.
 - **Evidence:** over 49 weeks the model alone has 9.2% late and Olist 7.9%.
 
+### A2. The number of added days leans on a few weeks. Severity: medium
+
+- **Raised by:** an outside review of version 3.
+- **Problem:** the memo compared the early and late months and left out 15 January to 28 February 2018. The choice of 3 days depends on those weeks. The code also took the largest number of days if none reached the target.
+- **Correction:** the period is in every table, the choice is repeated with periods left out, and a failed choice stops the build with a reason.
+- **Evidence:** without those weeks the rule chooses 2. An alarm that adds days only in bad weeks does about as well and is the next option to test.
+
 ### B. The obvious alternative was missing. Severity: high
 
 - **Affected:** "The model beats every simple rule."

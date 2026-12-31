@@ -43,6 +43,7 @@ def signed(v: dict, by: float = 1, d: int = 1) -> str:
     return f"{by * v['difference']:+.{d}f} ({by * v['ci'][0]:+.{d}f} to {by * v['ci'][1]:+.{d}f})"
 
 
+WINDOW_KEYS = ("all", "early", "middle", "final")
 ALIAS = {"cur": CURRENT, "rec": RECOMMENDED, "cand": CANDIDATE, "alone": MODEL_ALONE, "v1": BENCHMARK, "g1": "guard_1", "g2": "guard_2", "p2": "olist_plus_2", "p5": "olist_plus_5", "state": "state"}
 
 
@@ -77,6 +78,19 @@ def by_role(y: dict) -> dict:
     return t
 
 
+def evidence_tokens(v: dict) -> dict:
+    temp = {x["days_in_alarm"]: x for x in v["temporary"]["rules"]}
+    chosen = {p["period"]: p["chosen"] for p in v["periods"]}
+    # The text says the number falls without the bad weeks and that no tried number is enough in the middle period.
+    assert chosen["Without 15 January to 28 February"] == 2 and chosen["15 January to 28 February 2018"] is None and chosen["Without 12 February to 31 March 2018"] == 1, "the text on where the added days come from is out of date"
+    t, a = {}, temp[5]["against_recommended"]
+    for k, x in temp.items():
+        t |= {f"temp{k}.{w}.{m}": pct(x[w]["late"]) if m == "late" else f"{x[w]['promised_days']:.1f}" for w in WINDOW_KEYS for m in ("late", "days")}
+    share = v["temporary"]["share_in_alarm"]
+    return t | {"alarm.on": pct(share["all"], 0), "alarm.off": pct(1 - share["all"], 0), "temp_vs_rec.late_ci": span(a["late"]["ci"], 100), "temp_vs_rec.days": f"{abs(a['days']['difference']):.1f}", "temp_vs_rec.days_ci": span(a["days"]["ci"]), "temp_vs_rec.pin": f"{a['pinball']['difference']:+.2f}", "temp_vs_rec.pin_ci": "{:+.2f} to {:+.2f}".format(*a["pinball"]["ci"]),
+                "choice_table": rows([p["period"], f"{p['orders']:,}", *(pct(p["late"][k]) for k in ("0", "1", "2", "3", "5")), f"+{p['chosen']}" if p["chosen"] else "none eligible"] for p in v["periods"])}
+
+
 def facts() -> dict:
     f, p, o, c, y, q, e = (load(n) for n in ("findings", "promise", "operations", "customers", "policy", "quality", "experiments"))
     who = {x["situation"]: x for x in f["sql"]["02_who_was_late"]["rows"]}
@@ -105,10 +119,11 @@ def facts() -> dict:
         "calm_rec": pp(sens[f"{RECOMMENDED}/{CURRENT}"]["without_disruptions"]["late"]), "calm_cand": pp(sens[f"{CANDIDATE}/{CURRENT}"]["without_disruptions"]["late"]), "block8": "{:+.2f} to {:+.2f}".format(*sens[f"{CANDIDATE}/{RECOMMENDED}"]["by_block_length"]["8"]["pinball"]["ci"]), "month_lo": pp(max(without)), "month_hi": pp(min(without)),
         "guard_all": f"{guard['all']['pinball']['difference']:+.2f}", "guard_all_ci": "{:+.2f} to {:+.2f}".format(*guard["all"]["pinball"]["ci"]), "guard_fin": f"{guard['final']['pinball']['difference']:+.2f}", "guard_fin_ci": "{:+.2f} to {:+.2f}".format(*guard["final"]["pinball"]["ci"]), "mar_w": pct(guard["march"]["guard_2_off"]["late"]), "mar_p": pct(guard["march"]["guard_2"]["late"]), "oth_w": pct(guard["other"]["guard_2_off"]["late"]), "oth_p": pct(guard["other"]["guard_2"]["late"]),
         "alarm_from": day(min(m["monday"] for m in y["monitor"] if m["alarm"] and m["monday"] >= "2017-11-01")), "alarm_to": day(max(m["monday"] for m in y["monitor"] if m["alarm"])), "band_got": pct(y["interval_10_90"]["got"]), "limit_link": f"{o['limit_and_promise']['days_per_day']:.1f}", "limit_n": f"{o['limit_and_promise']['orders']:,}", "limit_r2": f"{o['limit_and_promise']['r2_without']:.2f} to {o['limit_and_promise']['r2_with']:.2f}", "cross": pct(p["checks"]["orders_with_quantile_crossing_before_repair"]), "cross_max": f"{p['checks']['largest_crossing_days']:.0f}",
-        **{f"rule_table_{w}": rows([name(x["key"]), f"{x['promised_days']:.1f}", f"{x['extra']:+.1f}", pct(x["late"]), f"{100 * x['late_ci'][0]:.1f} to {pct(x['late_ci'][1])}", pct(x["severe"]), f"{x['pinball']:.2f}", pct(x["worst_month_late"]), RULES[x["key"]]["effort"]] for x in y["tables"][w]) for w in ("all", "early", "final")},
-        "short_table": rows([name(k), f"{table[k]['promised_days']:.1f}", *(pct(next(x for x in y["tables"][w] if x["key"] == k)["late"]) for w in ("all", "early", "final")), RULES[k]["effort"]] for k in (CURRENT, "olist_plus_2", RECOMMENDED, CANDIDATE, MODEL_ALONE)),
+        **{f"rule_table_{w}": rows([name(x["key"]), f"{x['promised_days']:.1f}", f"{x['extra']:+.1f}", pct(x["late"]), f"{100 * x['late_ci'][0]:.1f} to {pct(x['late_ci'][1])}", pct(x["severe"]), f"{x['pinball']:.2f}", pct(x["worst_month_late"]), RULES[x["key"]]["effort"]] for x in y["tables"][w]) for w in WINDOW_KEYS},
+        "short_table": rows([name(k), f"{table[k]['promised_days']:.1f}", *(pct(next(x for x in y["tables"][w] if x["key"] == k)["late"]) for w in WINDOW_KEYS), RULES[k]["effort"]] for k in (CURRENT, "olist_plus_2", RECOMMENDED, CANDIDATE, MODEL_ALONE)),
         "pair_table": rows([RULES[a]["name"], RULES[b]["name"], signed(v["late"], 100), signed(v["relative_late"], 100, 0), signed(v["days"]), signed(v["severe"], 100), signed(v["pinball"], 1, 2)] for a in (RECOMMENDED, CANDIDATE, MODEL_ALONE) for b, v in pr[a]["all"].items() if b in (CURRENT, "olist_plus_1", "olist_plus_2", RECOMMENDED, "olist_plus_5", CANDIDATE, "olist_by_state", "state", "route")),
         "cap_table": rows(["no cap" if x["cap"] is None else f"{x['cap']} days", f"{x['promised_days']:.1f}", pct(x["late"]), pct(x["severe"]), f"{x['pinball']:.2f}"] for x in y["caps"]), "register_table": rows([v["name"], ROLES[v["role"]], v["effort"], f"{v['build_cost']:,} / {v['running_cost']:,}", "yes" if v["checkout_safe"] else "doubtful"] for v in RULES.values()),
+        **evidence_tokens(y["pilot_evidence"]),
         # hindsight
         "saved": f"{p['days_saved']:.1f}", "h_lo": f"{p['days_saved_ci'][0]:.1f}", "h_hi": f"{p['days_saved_ci'][1]:.1f}", "h_days": f"{p['days_at_olist_late_rate']['model']:.1f}", "h_olist": f"{p['olist']['days']:.1f}", "h_late": pct(p["olist"]["late"]), "one_lo": f"{min(one):.1f}", "one_hi": f"{max(one):.1f}", "nobuffer": f"{p['checks']['without_olists_strike_buffer']:.1f}",
         # money: everything except the late rates is an assumption
@@ -148,13 +163,13 @@ def fill(text: str, t: dict) -> str:
 def page_data() -> dict:
     f, p, o, c, y, q = (load(n) for n in ("findings", "promise", "operations", "customers", "policy", "quality"))
     keep = ("key", "orders", "promised_days", "extra", "extra_ci", "days_late_when_late", "late", "late_ci", "severe", "severe_ci", "pinball", "worst_month", "worst_month_late", "draws_meeting_target", "states")
-    tables = {w: [{**{k: r[k] for k in keep}, "months": [[m["month"], m["late"], m["promised_days"]] for m in r["months"]]} for r in y["tables"][w]] for w in ("all", "early", "final")}
+    tables = {w: [{**{k: r[k] for k in keep}, "months": [[m["month"], m["late"], m["promised_days"]] for m in r["months"]]} for r in y["tables"][w]] for w in WINDOW_KEYS}
     now = {r["key"]: r for r in y["tables"]["all"]}
     start = {**DEFAULTS, "baseline_late": now[CURRENT]["late"], "policy_late": now[RECOMMENDED]["late"], "implementation_cost": RULES[RECOMMENDED]["build_cost"], "running_cost_per_month": RULES[RECOMMENDED]["running_cost"]}
     return {
         "roles": {"current": CURRENT, "recommended": RECOMMENDED, "candidate": CANDIDATE, "alone": MODEL_ALONE, "stored": STORED}, "register": {k: {**v, "purpose": ROLES[v["role"]]} for k, v in RULES.items()}, "tables": tables, "windows": y["windows"], "limits": LIMITS,
         "transitions": y["transitions"], "percentiles": y["actual_day_percentiles"], "stateRules": y["regions"], "hist": f["sql"]["10_arrival_vs_promise"]["rows"], "curves": p["curves"], "olist": p["olist"], "monitor": y["monitor"],
-        "slow": {k: o["slowdown"][k] for k in ("before", "slow", "groups", "weekly_by_promised_date")} | {"ifMoved": o["slowdown"]["late_if_parcels_moved_as_before"], "ifPromised": o["slowdown"]["late_if_promises_as_long_as_before"]}, "regions": {k: o["regions"][k] for k in ("states", "distance")}, "sellers": {"months": o["sellers"]["months"], "list": o["sellers"]["listing"]}, "delay": c["reviews"]["delay_steps"], "survey": c["survey_timing"]["by_day"],
+        "evidence": y["pilot_evidence"], "slow": {k: o["slowdown"][k] for k in ("before", "slow", "groups", "weekly_by_promised_date")} | {"ifMoved": o["slowdown"]["late_if_parcels_moved_as_before"], "ifPromised": o["slowdown"]["late_if_promises_as_long_as_before"]}, "regions": {k: o["regions"][k] for k in ("states", "distance")}, "sellers": {"months": o["sellers"]["months"], "list": o["sellers"]["listing"]}, "delay": c["reviews"]["delay_steps"], "survey": c["survey_timing"]["by_day"],
         "quality": q["checks"], "cube": load("cube"), "map": json.loads((ROOT / "templates/brazil.json").read_text()), "sim": {"defaults": start, "scenarios": SCENARIOS},
     }
 

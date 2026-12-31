@@ -12,14 +12,24 @@ Adding [[pilot_days]] days to today's dates would have cut late orders from [[cu
 
 ## What the data shows
 
-| Rule | Days promised | Late, all months | Before 15 Jan 2018 | Mar to Jul 2018 | Effort |
-|---|---|---|---|---|---|
+| Rule | Days promised | Late, all months | Before 15 Jan 2018 | 15 Jan to 28 Feb 2018 | Mar to Jul 2018 | Effort |
+|---|---|---|---|---|---|---|
 [[short_table]]
 
-- **The simple rule works in every period.** Late orders fall by [[rec_vs_cur.all.rel]] (range [[rec_vs_cur.all.rel_ci]]).
+- **The simple rule helps in every period.** Late orders fall by [[rec_vs_cur.all.rel]] (range [[rec_vs_cur.all.rel_ci]]). In the slow weeks from 15 January to 28 February it still leaves [[rec.middle.late]] late.
 - **The model is better aimed.** Used only to extend dates, it leaves [[cand.all.same]] of them unchanged and adds [[cand.all.extra]] days on average. Its late rate cannot be told apart from the simple rule.
 - **The model alone is a risk.** It also shortens dates. Before March it had [[alone.early.late]] late orders, against [[cur.early.late]] with today's dates.
 - **Most delays start after the seller ships.** In [[after_share]] of late orders the handover was on time.
+
+## How sure is the number of days?
+
+| Stage | Result |
+|---|---|
+| Chosen on 1 March 2018 from what was known then | +[[frozen_days]] days |
+| Chosen in hindsight from all eleven months | +[[pilot_days]] days |
+| Confirmed on new orders | Pending |
+
+The third day is there because of the bad weeks. Without mid-January to February the same rule picks 2. An alternative is to add 5 days only while a weekly alarm is on: [[temp5.all.late]] late with [[temp5.all.days]] days, and [[alarm.off]] of orders keep today's date. It needs a small table and no model. I found it after seeing the results, so test it after this pilot.
 
 ## What it could be worth
 
