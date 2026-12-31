@@ -30,18 +30,18 @@ Customers get dates that are too long on average and still too short for [[late]
 
 **Proposed**
 
-1. The model sets the date from data known at checkout.
-2. If the model fails, the table by state sets it.
+1. The system adds [[pilot_days]] days to today's date. This is the pilot.
+2. The model runs unseen beside it and stores the date it would have set.
 3. Every Monday the monitor reports. A person decides whether to add days.
 4. The survey goes out after delivery. If the parcel is late, a message about the delay goes out in its place.
-5. Every month the model learns again and must pass the release checks.
+5. Every month the number of added days is checked, and the model learns again. It replaces the simple rule only if it wins on new orders.
 
 ## Business requirements
 
 | ID | Requirement | Why | Measured by |
 |---|---|---|---|
 | B1 | At most [[target]] of orders arrive late over a quarter | Olist's own level before the test | Late rate |
-| B2 | The average promise grows by no more than an agreed number of days | Protects sales | Days promised |
+| B2 | The average promise grows by no more than [[pilot_days]] days, and conversion stays above the agreed limit | Protects sales | Days promised, conversion |
 | B3 | No large state gets worse | A national average can hide harm | Late rate by state |
 | B4 | A bad period is noticed within two weeks | March 2018 lasted for weeks | Monitor |
 | B5 | Reviews measure the product, not the wait | [[sent_share]] of late customers were asked by the day of arrival | Share of surveys sent before arrival |
@@ -52,9 +52,11 @@ Customers get dates that are too long on average and still too short for [[late]
 |---|---|---|---|
 | F1 | Return a whole number of days for every order | B1 | No empty answers in a week of orders |
 | F2 | Use only data known at checkout | B1 | The feature list matches the methodology |
-| F3 | Fall back to the table by state if an input or the model is missing | B1 | A forced failure still gives a date |
-| F4 | Store the date, the model version and the inputs | B1, B3 | Any past date can be explained |
-| F5 | Refuse a new model that makes a state with 300 or more orders worse | B3 | The release test fails on such a model |
+| F3 | Keep selling if the model is missing: the simple rule sets the date | B1 | A forced failure still gives a date |
+| F9 | Never let the model show a date earlier than today's rule | B1, B3 | No shortened date in a week of orders |
+| F10 | Keep the number of added days as one setting, changed by an authorized person | B2 | A change is logged and can be undone in a minute |
+| F4 | Store the date shown, the rule, and the date the model would have set | B1, B3 | Any past date can be explained |
+| F5 | Refuse a new rule that makes a state with 300 or more orders worse | B3 | The release test fails on such a model |
 | F6 | Send the weekly monitor report | B4 | It arrives every Monday |
 | F7 | Let an authorized person add days, with a reason and an end date | B4 | The change is logged and ends by itself |
 | F8 | Hold the survey until delivery is confirmed | B5 | No survey before arrival in the treated group |
@@ -94,14 +96,14 @@ Customers get dates that are too long on average and still too short for [[late]
 |---|---|---|
 | Date at checkout | Order for a customer in Bahia from a seller in São Paulo | A whole number of days, saved with its version |
 | Missing weight | Same, without product weight | Still a date |
-| Model switched off | Turn the model off and order | Date from the table by state |
+| Model switched off | Turn the model off and order | Date from the simple rule |
 | Manual extension | Add 5 days for one week | New orders get it, old ones do not, it ends by itself |
 | Survey | Mark an order late, then delivered | Survey only after delivery |
 
 ## Going live
 
-1. **Unseen, 8 weeks.** Compare with real dates on new orders. Go on if the late rate is at or below Olist's own.
-2. **Experiment.** See the [experiment plan](experiment-plan.md).
+1. **Pilot of the simple rule.** See the [experiment plan](experiment-plan.md). The model runs unseen at the same time.
+2. **Decide after 45 days of waiting.** Keep the rule only if sales hold.
 3. **Step by step:** 10%, 50%, all, with two weeks between steps.
 4. **Watch weekly:** late rate, days promised, sales, monitor. **Monthly:** states, sellers, model checks.
 5. **Go back** to the old dates if the late rate is above the old level for two weeks. Keep the old rule running for that.

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Delivery promises at Olist: executive brief</title><style>/*FONT*/
+:root{--ink:#10264f;--soft:#4c5d7e;--line:#d5dce8}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:11pt/1.42 "Archivo Variable",Arial,sans-serif}
+h1{font-size:24pt;line-height:1.05;font-weight:800;font-stretch:80%;margin:0 0 6pt}h2{font-size:13.5pt;line-height:1.15;font-weight:750;font-stretch:88%;margin:13pt 0 4pt}p{margin:0 0 6pt}ul,ol{margin:0 0 6pt;padding-left:16pt}li{margin-bottom:3pt}
+.top{background:#ffd028;margin:-2pt 0 10pt;padding:14pt 16pt}.top p{margin:0}.soft{color:var(--soft);font-size:9.5pt}
+td{white-space:nowrap}table{border-collapse:collapse;width:100%;font-size:9.5pt;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:3.5pt 6pt;border-bottom:.75pt solid var(--line)}th:first-child,td:first-child{text-align:left}
+svg{width:100%;height:auto;display:block}svg text{font:14px "Archivo Variable",Arial,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18pt}.break{break-before:page}
+</style></head><body>
+<div class="top"><h1>Add [[pilot_days]] days first. Keep the model waiting</h1><p>Delivery promises at Olist. Executive brief by Avinaya Khadka. Decision needed: a pilot on half of the customers.</p></div>
+<p>Olist promised [[promised]] days on average, delivered in [[actual]], and was still late for [[late]] of orders. I scored different ways of setting the date on [[all.orders]] real orders from September 2017 to July 2018.</p>
+<h2>A simple change would have cut late orders by [[rec_vs_cur.all.rel]]</h2>
+<div style="width:74%;margin:auto"><!--rules--></div>
+<table><tr><th>Rule</th><th>Days promised</th><th>Orders late</th><th>95% range</th><th>Dates changed</th></tr>
+<tr><td>Today's dates</td><td>[[cur.all.days]]</td><td>[[cur.all.late]]</td><td>[[cur.all.late_ci]]</td><td></td></tr>
+<tr><td><b>[[pilot_days]] more days for everyone (pilot)</b></td><td>[[rec.all.days]]</td><td>[[rec.all.late]]</td><td>[[rec.all.late_ci]]</td><td>[[rec.all.longer]] longer</td></tr>
+<tr><td>Model, only to extend (runs unseen)</td><td>[[cand.all.days]]</td><td>[[cand.all.late]]</td><td>[[cand.all.late_ci]]</td><td>[[cand.all.longer]] longer</td></tr>
+<tr><td>Model alone (not recommended)</td><td>[[alone.all.days]]</td><td>[[alone.all.late]]</td><td>[[alone.all.late_ci]]</td><td>[[alone.all.shorter]] shorter</td></tr></table>
+<p style="margin-top:6pt">The two leading rules cannot be told apart on late orders. The model needs fewer longer dates, but it costs more to build and run.</p>
+<h2>What this does and does not do</h2>
+<p>A later date keeps more promises. <b>It does not make a parcel arrive sooner.</b> Half still arrive within [[median_actual]] days and nine in ten within [[p90_actual]]. Some customers may not buy when they see a longer date, and this data cannot show how many.</p>
+<div class="break"></div>
+<h2 style="margin-top:0">Why not use the model now?</h2>
+<p>On its own it failed when it mattered. Before 15 January 2018, with Black Friday, it had [[alone.early.late]] late orders against [[cur.early.late]] with today's dates (gray and orange). Used only to extend dates (blue), it is safe, but it still has to prove its extra cost on new orders.</p>
+<div style="width:82%;margin:auto"><!--bymonth--></div>
+<div class="cols"><div><h2>What it could be worth</h2><p>An example, not a measured result: [[bz_orders]] orders a month, BRL [[bz_cost]] per missed promise, savings on half of the rescued ones.</p><ul><li>[[pilot_days]] more days: about BRL +[[rec.money.first]] in year one</li><li>Model: about BRL -[[cand.money.first]]</li><li>The simple rule stops paying if it loses more than [[rec.money.sales]] of sales</li></ul></div>
+<div><p class="soft" style="margin:14pt 0 4pt">Year-one result of the simple rule. Green pays, orange loses. BRL</p><!--heat--></div></div>
+<h2>What I ask you to decide</h2>
+<ol><li><b>Pilot [[pilot_days]] more days</b> on half of the customers. Agree first on the largest fall in sales you can accept.</li><li><b>Run the model unseen</b> beside it and compare after 8 weeks.</li><li><b>Send the review survey after arrival</b> for half of the late orders. Today [[sent_share]] of late customers are asked by the day of arrival.</li></ol>
+<h2>What could prove this wrong</h2>
+<ul><li>It is a look back at months I had already seen, with one Black Friday. New orders may differ.</li><li>The best estimate meets the [[target]] target, but it did so in only [[rec.all.sure]] of redrawn histories. The worst month still had [[rec.all.worst]] late.</li><li>The data is from 2017 and 2018, covers delivered orders, and holds no costs or visitors.</li></ul>
+<p class="soft">Data: Olist, MIT License. Methods and code: github.com/Avi0790/late-by-promise. Not affiliated with Olist.</p>
+</body></html>

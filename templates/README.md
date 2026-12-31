@@ -1,70 +1,73 @@
 # Late by promise
 
-**Why do online orders arrive late, and what would a better delivery promise really achieve?**
+**An online marketplace promised delivery in [[promised0]] days, delivered in [[actual0]], and was still late for 1 order in [[one_in]]. What should it promise?**
 
 By Avinaya Khadka | SQL, PostgreSQL, Python, scikit-learn, statsmodels, JavaScript
 
-![Orders by days before or after the promised date](docs/images/arrival.png)
+**The answer in 30 seconds**
 
-Olist, a marketplace in Brazil, promised its customers [[promised]] days on average and delivered in [[actual]]. Even so, [[late]] of [[orders]] real orders came late. This project looks for the reasons, tests better promises, and says plainly where the data stops.
+- **Do the simple thing first.** Adding [[pilot_days]] days to today's dates would have cut late orders from [[cur.all.late]] to [[rec.all.late]] on [[all.orders]] real orders.
+- **The machine learning model did not earn its place yet.** It needs fewer longer dates for the same result, but at example costs it does not pay for itself. Used alone it made things worse in [[alone.all.states_worse]] of [[alone.all.states_n]] states.
+- **A later date is not a faster parcel.** The gain is a kept promise. Whether longer dates cost sales needs a pilot.
 
-**See it:** download the repository and open `site/index.html`. It is one interactive page that works offline.
+Read the [two-page brief](docs/executive-brief.pdf) or the [decision memo](docs/executive-memo.md). To explore, download the repository and open `site/index.html`. It works offline.
 
-## What I found
+![Average days promised against late orders for each rule](docs/images/rules.png)
+
+## Main findings
 
 | Question | Answer |
 |---|---|
-| Can a model set better dates? | Yes, but not shorter ones. With rules fixed in advance, late orders fall from [[o_late]] to [[v_late]], and the average promise grows by [[v_more]] days |
-| What happened in March 2018? | Parcels spent [[tr_slow]] days on the road in place of [[tr_before]], just as promises became shorter. Late orders rose from [[sl_before]] to [[sl_slow]] |
+| Which rule should be tried? | [[rec.name]]: [[rec.all.late]] late, [[rec_vs_cur.all.late]] points fewer (95% range [[rec_vs_cur.all.late_ci]]) |
+| Is the model better? | On days for the same reliability, yes. On late orders, no clear difference |
+| What happened in March 2018? | Parcels spent [[tr_slow]] days on the road in place of [[tr_before]], while promises got shorter. Late orders rose from [[sl_before]] to [[sl_slow]] |
 | Where is the time lost? | In [[after_share]] of late orders the seller had handed over in time |
 | Which sellers need attention? | [[flagged]] of [[sellers]] have [[fl_missed]] of the missed deadlines |
-| What do delays do to reviews? | [[low_late]] of late orders get 1 or 2 stars, against [[low_ok]]. Part of that comes from asking before the parcel arrives |
+| What do late orders do to reviews? | [[low_late]] get 1 or 2 stars, against [[low_ok]] of the others. The survey often goes out before the parcel arrives |
 | Do late customers stay away? | It looks that way, but the evidence is thin |
 
 ## What I would recommend
 
-1. **Do not promise shorter dates yet.** The evidence supports fewer late orders, not faster promises.
-2. **Run the model beside the current dates, then test it.** Longer dates may cost sales, and this data cannot show that.
-3. **Send the review survey after the parcel arrives.** Try it on half of the late orders first.
-4. **Use the weekly monitor to warn the delivery team,** not to change dates by itself.
-5. **Contact the flagged sellers, and keep a comparison group.** Many would improve anyway.
+1. **Pilot [[pilot_days]] more days** on half of the customers, and measure sales as well as late orders.
+2. **Run the model unseen,** only to extend dates. It has to beat the simple rule on new orders.
+3. **Send the review survey after the parcel arrives,** first for half of the late orders.
+4. **Use the weekly monitor to warn people.**
+5. **Contact the flagged sellers, and keep a comparison group.**
 
-The [executive memo](docs/executive-memo.md) has this on one page.
+## The rules compared
 
-## The main result, and why it changed
+[[all.orders]] orders, September 2017 to July 2018. Each month is scored using only what was known on its first day.
 
-![Average days promised against late orders for each rule](docs/images/rules.png)
+| Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
+|---|---|---|---|---|---|---|---|---|
+[[rule_table_all]]
 
-Version 1 of this project said a model could promise about 1.9 fewer days. That number was read from a curve, using a late rate that nobody knew in advance. I kept it as a view in hindsight ([[saved]] days after corrections, range [[h_lo]] to [[h_hi]]) and asked a harder question: **what would a rule have done if it had been fixed before the test?**
+- **Simple rules win early, the model wins late.** Before 15 January 2018 the model alone had [[alone.early.late]] late orders against [[cur.early.late]]. From March it had [[alone.final.late]] against [[cur.final.late]].
+- **Used only to extend dates,** the model is safe in both periods. It has the better pinball loss, one score for days and lateness.
+- **[[all.weeks]] weeks is not many.** The recommended rule meets the [[target]] target in the best estimate, and in [[rec.all.sure]] of redrawn histories.
 
-Settings were chosen from outcomes known on 1 March 2018 and scored on [[test_n]] orders from March to July 2018. The target was at most [[target]] late, the rate Olist had managed until then.
+## How the conclusion changed
 
-| Rule | Days promised | Late | 95% range | Pinball loss | Over 7 days late | Days late when late | Worst month |
-|---|---|---|---|---|---|---|---|
-[[rule_table]]
+| Version | Claim | Why it was replaced |
+|---|---|---|
+| 1 | A model saves 1.9 days | It used a late rate nobody could know in advance |
+| 2 | A model cuts late orders by a third | True for March to July 2018 only. The months before point the other way |
+| 3 | Add [[pilot_days]] days, keep the model unseen | Scored on all eleven months, against simple rules |
 
-- **The model beats every simple rule on pinball loss,** one score for days promised and days late. The 95% range of the difference stays below zero for each. A table by state reaches [[s_late]] late but needs [[s_days]] days.
-- **Leaving out the seller's shipping limit costs almost nothing.** That limit may be set together with Olist's own promise, so I recommend the checkout-safe version.
-- **My first guarded design failed.** It promised [[first_days]] days. I kept it in the table.
-- **The safeguard is not proven.** It cut March from [[mar_w]] to [[mar_p]] late. Over all five months the gain could be chance (pinball change [[guard_pin]], range [[guard_pin_ci]]).
-
-The second design and version 1 were both made with some knowledge of these months. Read the scores as strong hints, and confirm them on new orders.
-
-## March 2018
-
-Sellers were not slower. If parcels had moved as in January, [[if_moved]] would have been late. If promises had stayed as long, [[if_promised]]. The real figure was [[sl_slow]].
-
-A national postal strike began on 12 March 2018 ([Agência Brasil](https://agenciabrasil.ebc.com.br/geral/noticia/2018-03/saiba-o-que-fazer-para-ficar-com-contas-em-dia-durante-greve-dos-correios)). Orders due in the four weeks from that day were late [[due_after]] of the time, against [[due_before]] before. The timing fits, but the rise began a week earlier and the data does not name the carrier. It is context, not a proven cause.
+I kept the history because it shows the work. The [audit](docs/analytical-audit.md) has the details.
 
 ## The interactive page
 
 | View | What you can do |
 |---|---|
-| The story | Read the findings, move the trade-off slider, open states on the map |
-| Explore orders | Filter by month, customer state and seller state. Every number follows. Download the table |
+| The story | Read the findings and switch between periods |
+| Decide | Set your limits and see which rules pass, and why the others do not |
+| Explore orders | Filter by month, customer state and seller state. Download the table |
 | Sellers | Sort, search and open a seller's history |
-| Business simulator | Enter your own costs. The data has none, so every amount is an assumption |
+| Business simulator | Enter your own costs and see where the case turns |
 | Method and checks | See the test design, the data problems and the definitions |
+
+![Decision view](docs/images/decide.png)
 
 ![Explore view](docs/images/explore.png)
 
@@ -75,33 +78,35 @@ flowchart LR
   A[Olist CSV files] --> B[(PostgreSQL: raw, clean)]
   B --> C[(mart: one row per order, one per seller and order)]
   C --> D[SQL analyses]
-  C --> E[Promise rules and backtest]
+  C --> E[Promise rules, scored month by month]
   C --> F[Slowdown, regions, sellers, reviews]
+  R[registry.py: rules and roles] --> E
+  R --> H
   D & E & F --> G[results/*.json]
-  G --> H[Page, README and documents]
+  G --> H[Page, README, documents, PDF]
 ```
 
-Every number in this file, the page and the documents is filled in from `results/`. A test fails if they differ.
+Every number in this file, the page and the documents comes from `results/`. Texts refer to a rule by its role, so the recommendation is set in one place.
 
 | Path | What it is |
 |---|---|
-| `sql/` | Cleaning, the two main tables, and ten analyses that each state their question and limit |
-| `src/policy.py` | Rules fixed in advance: features, calibration, monitor, final test |
-| `src/promise_model.py` | The trade-off in hindsight |
-| `src/operations.py`, `src/customers.py` | March 2018, regions, sellers, reviews, repeat purchase |
-| `src/experiments.py`, `src/business.py` | Sample sizes and the scenario formulas |
-| `src/quality.py`, `src/cube.py`, `src/build.py` | Data report, data for the filters, page and documents |
-| `config/policy.json` | The frozen settings |
+| `sql/` | Cleaning, the main tables, and ten analyses that each state their question and limit |
+| `src/registry.py` | All rules, their roles and cost assumptions |
+| `src/policy.py` | Scores every rule, with paired tests, transitions and regions |
+| `src/decision.py`, `src/business.py` | The logic of the decision view and the simulator |
+| `src/operations.py`, `src/customers.py` | March 2018, sellers, reviews, repeat purchase |
+| `src/experiments.py`, `src/quality.py` | Sample sizes and the data report |
+| `src/promise_model.py` | The view in hindsight |
+| `src/build.py`, `src/brief.py` | Page, documents and PDF |
 
 ## Documents
 
-- [Executive memo](docs/executive-memo.md): the decision on one page
-- [Analytical audit](docs/analytical-audit.md): what was wrong in version 1 and how it was fixed
-- [Methodology](docs/methodology.md): periods, features, measures and assumptions
-- [Business requirements](docs/business-requirements.md): process, requirements, KPIs, risks, acceptance tests
-- [Experiment plan](docs/experiment-plan.md): two proposed experiments with sample sizes
-- [Data quality](docs/data-quality.md): every known problem and its effect
-- [Progress and test record](docs/progress.md): what was run, and what was not
+- [Executive brief, 2 pages](docs/executive-brief.pdf) and [decision memo](docs/executive-memo.md)
+- [Analytical audit](docs/analytical-audit.md): what was wrong and how it was fixed
+- [Claims audit](docs/claims-audit.md): how well each statement is supported
+- [Methodology](docs/methodology.md): rules, periods, features and uncertainty
+- [Business requirements](docs/business-requirements.md), [experiment plan](docs/experiment-plan.md), [data quality](docs/data-quality.md)
+- [Progress and test record](docs/progress.md)
 
 ## Run it yourself
 
@@ -111,29 +116,28 @@ You need Python 3.12 or newer, Git, Make and PostgreSQL (built and tested on ver
 git clone https://github.com/Avi0790/late-by-promise.git
 cd late-by-promise
 pip install -r requirements.txt
-playwright install chromium      # only for the page tests
+playwright install chromium      # for the PDF and the page tests
 
 createdb olist
 export OLIST_DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/olist
 
-make all     # download, analyze, build: about 5 minutes
+make all     # download, analyze, build: about 10 minutes
 make test
 ```
 
-Without Make, run the commands listed in the `Makefile` in order.
-
 ## How it is checked
 
-- The main results are calculated again with pandas from the CSV files, without the project's SQL.
-- Tests replace every future outcome with nonsense and check that settings, target and forecasts stay the same.
-- Join tests check that no order is lost, doubled or given to the wrong seller.
-- Browser tests run at three screen sizes and compare filter results with the database, and the simulator with the Python formulas.
-- GitHub rebuilds everything from the downloaded data, tests it, and checks that the committed page still matches.
+- The main results, the added-day rules and the late-to-on-time counts are calculated again with pandas from the CSV files.
+- Tests replace future outcomes with nonsense and check that settings and forecasts stay the same.
+- Tests stop a document from recommending another rule than the registry does.
+- Browser tests run at three screen sizes, compare filters with the database, and compare the decision view and simulator with the Python code. An accessibility scan covers every view.
+- GitHub rebuilds everything from the downloaded data and checks that the committed files still match.
 
 ## Limits
 
-- Delivered orders only, January 2017 to July 2018. August is left out: recorded deliveries almost stop on 31 August, so slow orders are missing.
-- [[never]] orders were shipped and never got a delivery date. Counted as late, they raise the late rate to [[late_upper]].
+- **A look back, not an untouched test.** I had seen these months before. Only new orders can confirm the results.
+- Delivered orders only. [[never]] more were shipped without a delivery date. Counted as late, they raise the overall late rate from [[late]] to [[late_upper]].
+- August 2018 is left out, because recorded deliveries almost stop after it.
 - No costs, margins, carrier names or visitors who did not buy.
 - Links are adjusted for what is recorded. They are not proof of cause.
 - Nothing here has run in production, and no experiment has been carried out.

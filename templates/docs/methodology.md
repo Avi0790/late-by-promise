@@ -1,54 +1,105 @@
 # Methodology
 
-## Periods
+## How every rule is scored
 
-| Period | Orders bought | Used for |
-|---|---|---|
-| Learning | from January 2017 | Fitting. Each month uses orders at least 45 days old |
-| Development | 1 September 2017 to 14 January 2018 | Choosing every setting |
-| Freeze | 1 March 2018 | Target and settings are written to `config/policy.json` |
-| Final test | 1 March to 31 July 2018 | Scoring |
+For each month from September 2017 to July 2018, dates are set using only what was known on its first day, and then compared with the real arrival. The model learns again each month from orders at least 45 days old. Orders still under way enter at their present age.
 
-The development period ends 45 days before the freeze, so its outcomes were known by then.
-
-## Target
-
-At most [[target]] late. The rule for the target was: no worse than Olist itself, measured on outcomes known at the freeze, rounded to a whole percent.
-
-## Rules compared
-
-1. **Olist's dates:** the promise each customer saw.
-2. **One number for everyone:** the target quantile of recent delivery times.
-3. **By customer state,** and 4. **by route:** the same within groups that have at least 50 and 100 orders. Smaller groups use the wider one.
-5. **Version 1 model:** gradient boosting for the target quantile.
-6. **Guarded designs:** the checkout-safe model with safety rules. The first adds a monthly correction. The second adds [[extra]] days while a weekly monitor is in alarm.
-
-On development data:
-
-| Rule | Days promised | Late | Pinball loss |
+| Period | Orders | Weeks | Note |
 |---|---|---|---|
-[[dev_table]]
+| All | [[all.orders]] | [[all.weeks]] | The main view |
+| Early: before 15 January 2018 | [[early.orders]] | [[early.weeks]] | Settings were chosen here |
+| Final: March to July 2018 | [[final.orders]] | [[final.weeks]] | After the freeze on 1 March 2018 |
 
-Pinball loss chooses between settings because it is lowest, on average, for the true quantile. A rule cannot win by promising very long dates.
+The weeks between are part of "all". They were used for no setting.
 
-## Results by state
+**This is retrospective.** I had seen these months in earlier versions, and the extend-only rule came after that. The word "test" in this project means "scored on orders the rule had not learned from". It does not mean an untouched validation set.
 
-| State | Orders | Late: Olist | Late: model | Late: guarded | Days: Olist | Days: model |
+## The rules
+
+| Rule | Role | Effort | Assumed cost, build / month (BRL) | Known at checkout |
+|---|---|---|---|---|
+[[register_table]]
+
+**Target:** at most [[target]] late. It is Olist's own late rate on outcomes known at the freeze, rounded.
+
+**Added days:** 1, 2, 3 and 5 were fixed before scoring. The pilot number is the fewest that reach the target. At the freeze the rule chose [[frozen_days]], which then had [[p2.final.late]] late from March to July and [[p2.all.late]] over all months. With all months known it chooses [[pilot_days]].
+
+**Days by state:** each month, the days each state would have needed in the last half year. Never negative.
+
+**Model, only to extend:** the date is the later of Olist's and the model's, at most [[cap]] days later. The cap had the lowest pinball loss before the freeze.
+
+| Cap | Days promised | Late | Over 7 days late | Pinball loss |
+|---|---|---|---|---|
+[[cap_table]]
+
+**Guarded designs:** see "The monitor".
+
+## Results by period
+
+### Before 15 January 2018
+
+| Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
+|---|---|---|---|---|---|---|---|---|
+[[rule_table_early]]
+
+### March to July 2018
+
+| Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
+|---|---|---|---|---|---|---|---|---|
+[[rule_table_final]]
+
+## Direct comparisons, all months
+
+Both rules are applied to the same orders. Values are the first rule minus the second.
+
+| Rule | Against | Late, points | Late, relative | Days | Severe, points | Pinball loss |
 |---|---|---|---|---|---|---|
-[[state_table]]
+[[pair_table]]
 
-States with fewer than 300 orders in the final test are not shown. I tested separate corrections by state on development data. They did not improve the second design, so it has none.
+## Uncertainty
+
+- **Ranges** come from drawing whole weeks again 1,000 times, because orders in one week share the same traffic.
+- **Bad weeks come in runs.** Drawing runs of up to 8 weeks gives wider ranges. The pinball gain of the model over the simple rule then runs from [[block8]].
+- **Single months:** leaving out any one month, the recommended rule cuts late orders by [[month_lo]] to [[month_hi]] points. Without Black Friday and February to March 2018 it is [[calm_rec]].
+- **Meeting the target:** the best estimate for the recommended rule is [[rec.all.late]], range [[rec.all.late_ci]]. It meets [[target]] in [[rec.all.sure]] of redrawn histories. That is likely, not certain.
+- **Few weeks.** No method can make [[all.weeks]] weeks tell more than they do. One more Black Friday could change the picture.
+
+## What a clean confirmation needs
+
+1. Rules, target and measures written down before the first order.
+2. New orders only, at least 13 weeks and one busy season.
+3. At least 45 days of waiting before the last orders are counted.
+4. One analysis on the planned date.
+
+## Reliability is not speed
+
+A new date changes a label. For the recommended rule, [[rec.all.cleared]] late orders become on time, [[rec.all.new_late]] become late, and [[rec.all.still_late]] stay late. The parcels still take [[rec.all.actual]] days on average. A test checks that these counts equal the difference in late rates.
+
+| | [[rec.name]] | [[cand.name]] | [[alone.name]] |
+|---|---|---|---|
+| Longer dates | [[rec.all.longer]] | [[cand.all.longer]] | [[alone.all.longer]] |
+| Shorter dates | [[rec.all.shorter]] | [[cand.all.shorter]] | [[alone.all.shorter]] |
+| On time anyway, but a longer date | [[rec.all.needless]] | [[cand.all.needless]] | [[alone.all.needless]] |
+| Late, now on time | [[rec.all.cleared]] | [[cand.all.cleared]] | [[alone.all.cleared]] |
+| On time, now late | [[rec.all.new_late]] | [[cand.all.new_late]] | [[alone.all.new_late]] |
+
+## Regions
+
+The model, only to extend. States with fewer than 300 scored orders are not shown.
+
+| State | Orders | Late now | Late after | Change (95% range) | Severe | Days added: middle / 90% / 95% | Over 7 days | Over 14 days | Advice |
+|---|---|---|---|---|---|---|---|---|---|
+[[cand.region_table]]
+
+**Rule for the advice:** "Test" needs at least 1,000 orders, a range that excludes no effect, and at most 2 days added on average. "Test and watch sales" is the same with more days. Everything else is "withhold". The limits are my assumptions.
+
+A rule that only extends dates cannot raise the late rate in any state. The model alone can, and does in [[alone.all.states_worse]] of [[alone.all.states_n]].
 
 ## The monitor
 
-Each Monday it takes the parcels whose predicted middle date fell in the past week and counts those that had not arrived. The answer is known on that date, so nothing has to be waited for. It compares the share with eight earlier weeks, leaving out the latest two and any week in alarm.
+Each Monday it takes the parcels whose predicted middle date fell in the past week and counts those that had not arrived. It compares the share with eight earlier weeks, leaving out the latest two and any week in alarm. The second guarded design adds [[extra]] days while it is on.
 
-| Period | Without monitor: late | With monitor: late | Without: pinball | With: pinball |
-|---|---|---|---|---|
-| March 2018 | [[mar_w]] | [[mar_p]] | [[mar_w_pin]] | [[mar_p_pin]] |
-| April to July 2018 | [[oth_w]] | [[oth_p]] | [[oth_w_pin]] | [[oth_p_pin]] |
-
-It helps in a disruption and costs a little afterwards. Overall the difference is [[guard_pin]] (range [[guard_pin_ci]]), which includes zero.
+In March 2018 this cut late orders from [[mar_w]] to [[mar_p]]. From April to July they went from [[oth_w]] to [[oth_p]]. Over all months the pinball gain is [[guard_all]] (range [[guard_all_ci]]), but its settings come from the early months. From March to July alone it is [[guard_fin]] (range [[guard_fin_ci]]).
 
 ## Features
 
@@ -63,21 +114,15 @@ It helps in a disruption and costs a little afterwards. Overall the difference i
 | Weekday | Clock | Yes | Never missing | Weekends delay the handover |
 | Seller's recent handling time | Deliveries in the 60 days before the month | Yes | Model handles it | Slow sellers stay slow |
 | Route's recent median and 90% time | Same, at least 20 orders | Yes | Model handles it | Captures present conditions |
-| **Shipping limit allowed to the seller** | Order item | **Doubtful** | Never missing | Left out of the checkout-safe model |
+| **Shipping limit allowed to the seller** | Order item | **Doubtful** | Never missing | Used by version 1 only |
 
-The shipping limit is doubtful because it moves with Olist's own promise. Within the same states and month, one more day of limit goes with [[limit_link]] more days of promise (explained variance rises from [[limit_r2]]). Approval, handover and delivery times are never used.
+The shipping limit moves with Olist's own promise. Within the same states and month, one more day of limit goes with [[limit_link]] more days of promise (explained variance rises from [[limit_r2]]). Approval, handover and delivery times are never used.
 
-## Uncertainty
-
-- **Rules:** whole weeks are drawn again 1,000 times, and both rules are compared on the same orders.
-- **States and distance:** the same method, for groups with at least 300 orders.
-- **Routes and sellers:** a beta-binomial model pulls small groups toward the average.
-- **Page filters:** Wilson ranges, which treat orders as independent. In bad weeks the true range is wider.
-- **10% to 90% range of the model:** asked for 80%, got [[band_got]].
+The extend-only rule also needs Olist's own date at checkout. That is available, because the customer sees it.
 
 ## Sellers
 
-A flag means at least 95% certainty that the true rate is more than twice the average. Flags set with data up to March 2018 were checked on later orders: [[fw_later]] missed deadlines against [[fw_other]] for the others. The same sellers had [[fw_past]] before, so expect part of any gain to come by itself. Between two four-month periods the ranking agrees well ([[rank_cor]]) for [[st_n]] sellers with enough orders in both, but only [[st_both]] of [[st_first]] flags repeat. Refresh the list often.
+A flag means at least 95% certainty that the true rate of missed deadlines is more than twice the average. Flags set with data up to March 2018 were checked on later orders: [[fw_later]] missed deadlines against [[fw_other]] for the others. The same sellers had [[fw_past]] before, so expect part of any gain to come by itself. Only [[st_both]] of [[st_first]] flags repeat between two four-month periods. Refresh the list often.
 
 ## Repeat purchase
 

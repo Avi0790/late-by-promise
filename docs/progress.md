@@ -1,35 +1,31 @@
 # Progress and test record
 
-Branch `analytics-upgrade`, 30 December 2026.
+## Round three: final review, 31 December 2026
 
-## Done
-
-| Phase | Result |
+| Topic | Result |
 |---|---|
-| Audit and baseline | Version 1 rebuilt with no differences and 20 of 20 tests passing, before any change |
-| Data and SQL | One table per order, one per seller and order. August 2018 left out. Strict JSON |
-| Promise rules | Settings frozen on 1 March 2018, final test on March to July 2018 |
-| Disruption and regions | March 2018, weekly monitor, routes, distance, states |
-| Sellers and customers | Later check of flagged sellers, survey timing, five repeat-purchase definitions, survival model |
-| Business | Two experiment plans, scenario simulator |
-| Page | Five views, checked at 1280, 820 and 390 pixels |
-| Documents | Memo, audit, methodology, requirements, experiment plan, data report |
+| Baseline | Version 2 checked before any change: 133 tests passed, and GitHub Actions had passed on `main` |
+| Recommendation | One register of rules (`src/registry.py`). The recommendation changed from the model to 3 added days |
+| Stronger comparison | 1, 2, 3 and 5 added days and days by state, on the same orders |
+| Period | All eleven months in place of five |
+| Reliability and speed | Table of labels before and after, checked against the late rates |
+| Decision view, simulator | Limits with reasons, break-even points, a map of when it pays |
+| Regions | Length of extensions, caps, and where to try the model |
+| Experiments | Everyone who saw a date is counted, orders of one customer are linked, planned looks |
+| Claims | Every main statement classified in `claims-audit.md` |
+| Brief | Two pages, made from the results |
 
 ## Test record
 
-| Check | Result |
-|---|---|
-| Fresh clone, empty database, new download, `make all` | Passed in 5 minutes 17 seconds |
-| Rebuilt results and documents against the committed ones | Match |
-| `make lint` | Passed |
-| `make test` | 133 passed, 0 failed, 0 skipped |
+TEST_RECORD
 
-An earlier attempt at the fresh rebuild hung: a new database had no table statistics. Fixed in `sql/01_clean.sql`.
+## GitHub Actions
+
+Version 2 passed on GitHub on 31 December 2026, for the pull request and on `main`. Its first run failed: library versions were not fixed, and two tied sellers changed places. Both were corrected. This round has not run on GitHub yet.
 
 ## Not done
 
-- GitHub Actions has not run on this branch. The workflow file was changed, so watch its first run.
-- No user has tested the page. The acceptance tests in the requirements are a plan.
-- No screen reader test. Keyboard use of the tabs, map and slider is tested.
-- The final test months were seen before. New orders are needed for a clean test.
-- No experiment has been carried out.
+- GitHub Pages is not switched on, so there is no public link. `index.html` in the root sends visitors to the page once it is.
+- No person other than the author has tested the page. The acceptance tests in the requirements are a plan.
+- The accessibility scan is automatic. Nobody has used the page with a screen reader.
+- No experiment has been carried out, and no rule has run on live orders.

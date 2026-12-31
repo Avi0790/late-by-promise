@@ -1,39 +1,79 @@
-# Analytical audit of version 1
+# Analytical audit
 
-Every finding of version 1 was checked again. Nothing was kept only because it had been written down. Severity says how far a problem could mislead a decision.
+Every finding was checked again in two rounds. Nothing was kept only because it had been written down.
 
-## Problems that changed a conclusion
+## Round two: the model against simple rules
 
-### 1. The headline used knowledge of the future. Severity: high
+### A. The model was better in five months and worse before. Severity: high
+
+- **Affected:** "Late orders fall from 7.2% to 4.8%", the memo, the simulator.
+- **Problem:** the result covered March to July 2018 only. The methodology had a table for the months before, and in it the model did worse than Olist. The text did not say so.
+- **Business impact:** a rollout before a busy season could have raised late orders. Before 15 January 2018 the model alone had 13.1% late against 7.3%.
+- **Correction:** every rule is now scored on all eleven months. The periods are shown side by side.
+- **Evidence:** over 49 weeks the model alone has 9.2% late and Olist 7.9%.
+
+### B. The obvious alternative was missing. Severity: high
+
+- **Affected:** "The model beats every simple rule."
+- **Problem:** nobody had asked what happens if Olist just adds a few days.
+- **Correction:** 1, 2, 3 and 5 added days, and days by state, are scored on the same orders.
+- **Evidence:** Olist's dates plus 3 days has 5.8% late. The model used only to extend dates has 5.6%. The difference could be chance.
+
+### C. The project recommended two different models. Severity: medium
+
+- **Problem:** the text recommended the checkout-safe model. The memo, the simulator and the page used version 1.
+- **Correction:** `src/registry.py` names one rule per role, and texts refer to roles. A test reads the documents.
+
+### D. A kept promise was treated like a saving. Severity: medium
+
+- **Problem:** the simulator counted money for every order that moved from late to on time, although the parcel arrives on the same day.
+- **Correction:** only a share saves money. The default is half, and it is an assumption.
+
+### E. The model could shorten dates in a risky way. Severity: medium
+
+- **Problem:** it learns from calm weeks and becomes too optimistic.
+- **Correction:** the candidate may only extend a date, by at most 14 days. It then cannot make any state worse.
+- **Caution:** I thought of this rule after seeing the results. It needs new orders.
+
+### F. The experiment plan compared buyers only. Severity: medium
+
+- **Problem:** if longer dates put buyers off, the buyers in the two groups differ. Reviews had the same problem with answers.
+- **Correction:** everyone who saw a date, or every order assigned, is counted.
+
+## Round one: version 1
+
+### Problems that changed a conclusion
+
+#### 1. The headline used knowledge of the future. Severity: high
 
 - **Affected:** "A model could promise 1.9 fewer days at the same late rate."
 - **Problem:** the saving was read from a curve at Olist's late rate in the test period. Nobody knows that rate in advance. The setting shown by month was also picked with test data.
 - **Business impact:** a manager could have shortened dates and got more late orders.
 - **Correction:** `src/policy.py` fixes the target, the rules and every setting on 1 March 2018 and then scores later orders. The old view stays, labelled as hindsight.
-- **Evidence:** with fixed rules the model promises 1.6 **more** days and has 2.4 points fewer late orders. Tests replace all later outcomes and get the same settings.
+- **Evidence:** tests replace all later outcomes and get the same settings. Round two then changed the answer again.
 
-### 2. The last month was incomplete. Severity: high
+#### 2. The last month was incomplete. Severity: high
 
 - **Affected:** late rate, model test, all averages.
 - **Problem:** recorded deliveries almost stop after 31 August 2018. Slow orders bought in August are missing, so that month looks fast (6,351 orders, 6.2% late).
 - **Correction:** the analysis ends with orders bought in July.
 - **Evidence:** `test_deliveries_really_stop_after_august`. Daily deliveries fall from hundreds to a handful.
 
-### 3. Minas Gerais was not made worse. Severity: medium
+#### 3. The regional table was built on the wrong test. Severity: medium
 
 - **Affected:** regional results.
 - **Problem:** the earlier table used the setting picked on test data and included August.
 - **Correction:** states are scored with fixed rules.
-- **Evidence:** Minas Gerais has 6.4% late with the model and 7.3% with Olist's dates. 0 of 12 large states do worse. A test now fails if one does.
+- **Evidence:** from March to July the model alone did better there. Over all eleven months it did worse: 10.1% late against 5.8%. Used only to extend, it has 4.5%. So version 1 was right to worry, for the wrong reason.
 
-### 4. "The data cannot say" was too strict on repeat purchase. Severity: medium
+#### 4. "The data cannot say" was too strict on repeat purchase. Severity: medium
 
 - **Affected:** customer retention.
 - **Problem:** canceled later orders counted as a return, and orders from 2016 were ignored when finding a first purchase. Only one definition was tried.
 - **Correction:** clear definitions, four variations and a survival model that uses every customer.
 - **Evidence:** all six results point the same way (0.65 to 0.88 for the variations, hazard ratio 0.78, range 0.62 to 0.98). Only the last one excludes no effect, so the text says "seems", not "does".
 
-## Problems that did not change a conclusion
+### Problems that did not change a conclusion
 
 | Problem | Severity | Correction | Effect |
 |---|---|---|---|
@@ -41,13 +81,13 @@ Every finding of version 1 was checked again. Nothing was kept only because it h
 | Quantiles could cross: a 95% date before a 90% date | Medium | Dates are sorted. The fixed rules use one quantile only | 19.5% of orders affected before the repair, by up to 12 days |
 | Orders still under way were dropped from training | Medium | They enter at their present age | Removes a tilt toward fast orders |
 | Reading a curve outside its range repeated the end point | Low | It now returns nothing, and the page says "not measured" | None in the published numbers |
-| The shipping limit may contain part of Olist's promise | Medium | A checkout-safe model without it | 4.7% late against 4.8% |
+| The shipping limit may contain part of Olist's promise | Medium | A checkout-safe model without it | 9.2% late against 9.5% |
 | `NaN` in `findings.json` | Low | Strict JSON. A test reads every file with a strict parser | Files now open in any tool |
 | Orders shipped and never delivered were not mentioned | Medium | Counted and shown as an upper late rate | 6.8% to 7.9% |
 | "The seller missed the limit" sounded like blame | Medium | Three patterns: late handover, late after timely handover, cannot be attributed | In only 42% of late handovers was the overrun long enough to explain the delay |
 | Same-day surveys were counted as "before arrival" | Low | All three treatments are reported | Gap of 0.9, 1.1 or 1.5 stars |
 
-## Checked and found sound
+### Checked and found sound
 
 - Items are summed before joining, so no order is counted twice.
 - Recent speed of sellers and routes uses past deliveries only.
@@ -56,7 +96,7 @@ Every finding of version 1 was checked again. Nothing was kept only because it h
 
 ## What remains open
 
-- **The final test is not untouched.** I saw these months in version 1, and I drew up the second guarded design after the first one failed. Its settings use earlier data only, but new orders are needed for a clean test.
-- **Five months contain about 22 weeks.** Ranges built from whole weeks are honest about that, but they rest on few weeks.
+- **No untouched test exists.** I have seen every month in this data. New orders are needed.
+- **49 weeks, one Black Friday.** Ranges built from whole weeks are honest about that, but they cannot add information.
 - **Lost parcels.** The test covers delivered orders. A parcel that never arrives is late under every rule, so it would raise all late rates by the same amount.
 - **Unseen causes.** Weather, carrier choice and stock are not in the data.

@@ -1,69 +1,191 @@
 # Methodology
 
-## Periods
+## How every rule is scored
 
-| Period | Orders bought | Used for |
-|---|---|---|
-| Learning | from January 2017 | Fitting. Each month uses orders at least 45 days old |
-| Development | 1 September 2017 to 14 January 2018 | Choosing every setting |
-| Freeze | 1 March 2018 | Target and settings are written to `config/policy.json` |
-| Final test | 1 March to 31 July 2018 | Scoring |
+For each month from September 2017 to July 2018, dates are set using only what was known on its first day, and then compared with the real arrival. The model learns again each month from orders at least 45 days old. Orders still under way enter at their present age.
 
-The development period ends 45 days before the freeze, so its outcomes were known by then.
-
-## Target
-
-At most 6% late. The rule for the target was: no worse than Olist itself, measured on outcomes known at the freeze, rounded to a whole percent.
-
-## Rules compared
-
-1. **Olist's dates:** the promise each customer saw.
-2. **One number for everyone:** the target quantile of recent delivery times.
-3. **By customer state,** and 4. **by route:** the same within groups that have at least 50 and 100 orders. Smaller groups use the wider one.
-5. **Version 1 model:** gradient boosting for the target quantile.
-6. **Guarded designs:** the checkout-safe model with safety rules. The first adds a monthly correction. The second adds 10 days while a weekly monitor is in alarm.
-
-On development data:
-
-| Rule | Days promised | Late | Pinball loss |
+| Period | Orders | Weeks | Note |
 |---|---|---|---|
-| Olist's dates | 25.0 | 7.3% | 1.42 |
-| One number for everyone | 23.8 | 11.0% | 1.72 |
-| Quantile by customer state | 21.8 | 12.2% | 1.63 |
-| Quantile by route | 21.5 | 12.5% | 1.63 |
-| Version 1 model | 20.5 | 13.5% | 1.59 |
+| All | 67,855 | 49 | The main view |
+| Early: before 15 January 2018 | 24,508 | 20 | Settings were chosen here |
+| Final: March to July 2018 | 32,802 | 23 | After the freeze on 1 March 2018 |
 
-Pinball loss chooses between settings because it is lowest, on average, for the true quantile. A rule cannot win by promising very long dates.
+The weeks between are part of "all". They were used for no setting.
 
-## Results by state
+**This is retrospective.** I had seen these months in earlier versions, and the extend-only rule came after that. The word "test" in this project means "scored on orders the rule had not learned from". It does not mean an untouched validation set.
 
-| State | Orders | Late: Olist | Late: model | Late: guarded | Days: Olist | Days: model |
+## The rules
+
+| Rule | Role | Effort | Assumed cost, build / month (BRL) | Known at checkout |
+|---|---|---|---|---|
+| Olist's dates | What customers saw | none | 0 / 0 | yes |
+| Olist's dates plus 1 day | Simple comparison | one setting | 3,000 / 0 | yes |
+| Olist's dates plus 2 days | Simple comparison | one setting | 3,000 / 0 | yes |
+| Olist's dates plus 3 days | Recommended for a pilot | one setting | 3,000 / 0 | yes |
+| Olist's dates plus 5 days | Simple comparison | one setting | 3,000 / 0 | yes |
+| Olist's dates plus days by state | Simple comparison | small table | 10,000 / 300 | yes |
+| Model, only to extend a date | Runs unseen, next to the pilot | model | 60,000 / 2,500 | yes |
+| Checkout-safe model alone | Checkout-safe model on its own | model | 60,000 / 2,500 | yes |
+| Version 1 model | Version 1, kept for comparison | model | 60,000 / 2,500 | doubtful |
+| One number for everyone | Simple comparison | one setting | 3,000 / 0 | yes |
+| Quantile by customer state | Simple comparison | small table | 10,000 / 300 | yes |
+| Quantile by route | Simple comparison | small table | 10,000 / 300 | yes |
+| First guarded design | Tried, not recommended | model and monitor | 80,000 / 3,500 | yes |
+| Second guarded design | Tried, not recommended | model and monitor | 80,000 / 3,500 | yes |
+
+**Target:** at most 6% late. It is Olist's own late rate on outcomes known at the freeze, rounded.
+
+**Added days:** 1, 2, 3 and 5 were fixed before scoring. The pilot number is the fewest that reach the target. At the freeze the rule chose 2, which then had 5.8% late from March to July and 6.4% over all months. With all months known it chooses 3.
+
+**Days by state:** each month, the days each state would have needed in the last half year. Never negative.
+
+**Model, only to extend:** the date is the later of Olist's and the model's, at most 14 days later. The cap had the lowest pinball loss before the freeze.
+
+| Cap | Days promised | Late | Over 7 days late | Pinball loss |
+|---|---|---|---|---|
+| 3 days | 25.5 | 6.8% | 3.1% | 1.46 |
+| 5 days | 26.0 | 6.3% | 2.9% | 1.44 |
+| 7 days | 26.3 | 6.0% | 2.7% | 1.43 |
+| 10 days | 26.6 | 5.7% | 2.6% | 1.43 |
+| 14 days | 26.9 | 5.6% | 2.6% | 1.43 |
+| no cap | 27.0 | 5.6% | 2.6% | 1.43 |
+
+**Guarded designs:** see "The monitor".
+
+## Results by period
+
+### Before 15 January 2018
+
+| Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
+|---|---|---|---|---|---|---|---|---|
+| Olist's dates | 25.0 | +0.0 | 7.3% | 4.6 to 10.1% | 3.3% | 1.46 | 12.4% | none |
+| Olist's dates plus 1 day | 26.0 | +1.0 | 6.4% | 3.9 to 8.9% | 3.0% | 1.44 | 10.9% | one setting |
+| Olist's dates plus 2 days | 27.0 | +2.0 | 5.8% | 3.6 to 8.0% | 2.7% | 1.44 | 9.9% | one setting |
+| **Olist's dates plus 3 days** | 28.0 | +3.0 | 5.3% | 3.2 to 7.3% | 2.5% | 1.44 | 9.0% | one setting |
+| Olist's dates plus 5 days | 30.0 | +5.0 | 4.3% | 2.6 to 6.1% | 2.2% | 1.46 | 7.5% | one setting |
+| Olist's dates plus days by state | 25.3 | +0.3 | 7.1% | 4.4 to 9.8% | 3.2% | 1.45 | 12.1% | small table |
+| **Model, only to extend a date** | 25.9 | +1.0 | 6.4% | 3.7 to 9.0% | 2.9% | 1.42 | 11.0% | model |
+| Checkout-safe model alone | 20.8 | -4.2 | 13.1% | 8.6 to 16.7% | 5.3% | 1.64 | 19.9% | model |
+| Version 1 model | 20.5 | -4.5 | 13.5% | 8.7 to 17.5% | 5.4% | 1.63 | 20.4% | model |
+| One number for everyone | 23.8 | -1.2 | 11.0% | 7.7 to 13.7% | 5.2% | 1.76 | 17.1% | one setting |
+| Quantile by customer state | 21.8 | -3.2 | 12.2% | 8.2 to 15.5% | 5.1% | 1.67 | 19.0% | small table |
+| Quantile by route | 21.5 | -3.5 | 12.5% | 8.5 to 15.8% | 5.2% | 1.67 | 19.3% | small table |
+| First guarded design | 23.3 | -1.7 | 9.1% | 6.9 to 10.8% | 3.4% | 1.42 | 13.3% | model and monitor |
+| Second guarded design | 26.8 | +1.9 | 5.7% | 4.4 to 6.8% | 2.3% | 1.36 | 8.4% | model and monitor |
+
+### March to July 2018
+
+| Rule | Days promised | Added | Late | 95% range | Over 7 days late | Pinball loss | Worst month | Effort |
+|---|---|---|---|---|---|---|---|---|
+| Olist's dates | 23.8 | +0.0 | 7.2% | 4.6 to 10.3% | 3.2% | 1.42 | 19.0% | none |
+| Olist's dates plus 1 day | 24.8 | +1.0 | 6.3% | 4.0 to 9.1% | 2.8% | 1.41 | 16.9% | one setting |
+| Olist's dates plus 2 days | 25.8 | +2.0 | 5.8% | 3.6 to 8.3% | 2.5% | 1.40 | 15.6% | one setting |
+| **Olist's dates plus 3 days** | 26.8 | +3.0 | 5.2% | 3.2 to 7.6% | 2.2% | 1.40 | 14.4% | one setting |
+| Olist's dates plus 5 days | 28.8 | +5.0 | 4.2% | 2.6 to 6.2% | 1.8% | 1.43 | 11.8% | one setting |
+| Olist's dates plus days by state | 27.6 | +3.8 | 5.2% | 3.2 to 7.8% | 2.0% | 1.41 | 15.1% | small table |
+| **Model, only to extend a date** | 27.5 | +3.7 | 3.9% | 2.2 to 6.2% | 1.7% | 1.34 | 12.8% | model |
+| Checkout-safe model alone | 25.5 | +1.7 | 4.7% | 2.8 to 7.2% | 2.0% | 1.28 | 14.7% | model |
+| Version 1 model | 25.4 | +1.6 | 4.8% | 2.7 to 7.4% | 2.0% | 1.26 | 15.5% | model |
+| One number for everyone | 31.3 | +7.5 | 4.3% | 2.3 to 6.7% | 2.1% | 1.65 | 13.7% | one setting |
+| Quantile by customer state | 28.2 | +4.4 | 4.3% | 2.5 to 6.7% | 1.7% | 1.39 | 13.8% | small table |
+| Quantile by route | 27.7 | +3.9 | 4.4% | 2.6 to 6.6% | 1.7% | 1.36 | 13.4% | small table |
+| First guarded design | 33.7 | +9.8 | 1.6% | 1.0 to 2.3% | 0.7% | 1.49 | 4.4% | model and monitor |
+| Second guarded design | 28.6 | +4.8 | 2.4% | 1.8 to 3.0% | 0.9% | 1.25 | 4.5% | model and monitor |
+
+## Direct comparisons, all months
+
+Both rules are applied to the same orders. Values are the first rule minus the second.
+
+| Rule | Against | Late, points | Late, relative | Days | Severe, points | Pinball loss |
 |---|---|---|---|---|---|---|
-| SP | 14,558 | 4.0% | 3.5% | 1.9% | 18.9 | 17.8 |
-| RJ | 3,890 | 10.8% | 6.7% | 3.3% | 30.9 | 38.3 |
-| MG | 3,743 | 7.3% | 6.4% | 2.1% | 24.5 | 23.5 |
-| RS | 1,714 | 6.4% | 4.7% | 2.0% | 29.1 | 31.8 |
-| PR | 1,678 | 4.9% | 4.1% | 2.0% | 24.5 | 22.4 |
-| BA | 1,131 | 16.5% | 5.5% | 3.3% | 28.4 | 36.8 |
-| SC | 1,118 | 6.2% | 1.6% | 0.6% | 26.0 | 31.6 |
-| DF | 745 | 6.8% | 3.8% | 1.6% | 23.8 | 24.3 |
-| ES | 650 | 17.2% | 7.4% | 4.2% | 24.7 | 31.7 |
-| GO | 626 | 7.5% | 3.7% | 2.1% | 26.1 | 29.8 |
-| PE | 546 | 10.8% | 4.9% | 3.3% | 29.1 | 37.6 |
-| CE | 417 | 18.9% | 11.3% | 5.0% | 29.9 | 39.0 |
+| Olist's dates plus 3 days | Olist's dates | -2.1 (-2.6 to -1.6) | -27 (-29 to -25) | +3.0 (+3.0 to +3.0) | -1.0 (-1.3 to -0.7) | -0.03 (-0.09 to +0.02) |
+| Olist's dates plus 3 days | Olist's dates plus 1 day | -1.2 (-1.5 to -0.9) | -17 (-19 to -16) | +2.0 (+2.0 to +2.0) | -0.6 (-0.7 to -0.4) | -0.01 (-0.05 to +0.02) |
+| Olist's dates plus 3 days | Olist's dates plus 2 days | -0.6 (-0.7 to -0.4) | -9 (-11 to -8) | +1.0 (+1.0 to +1.0) | -0.3 (-0.4 to -0.2) | -0.00 (-0.02 to +0.01) |
+| Olist's dates plus 3 days | Olist's dates plus 5 days | +1.1 (+0.8 to +1.4) | +22 (+20 to +27) | -2.0 (-2.0 to -2.0) | +0.4 (+0.3 to +0.6) | -0.01 (-0.04 to +0.02) |
+| Olist's dates plus 3 days | Olist's dates plus days by state | -0.8 (-1.2 to -0.4) | -12 (-17 to -7) | +0.9 (+0.3 to +1.4) | -0.2 (-0.4 to +0.0) | +0.01 (-0.03 to +0.04) |
+| Olist's dates plus 3 days | Model, only to extend a date | +0.2 (-0.3 to +0.7) | +4 (-5 to +16) | +0.6 (+0.0 to +1.2) | +0.1 (-0.1 to +0.3) | +0.06 (+0.03 to +0.10) |
+| Olist's dates plus 3 days | Quantile by customer state | -3.0 (-4.6 to -1.3) | -34 (-46 to -19) | +2.3 (+0.8 to +3.9) | -1.1 (-1.7 to -0.4) | -0.10 (-0.18 to -0.00) |
+| Olist's dates plus 3 days | Quantile by route | -3.1 (-4.7 to -1.4) | -35 (-47 to -20) | +2.7 (+1.2 to +4.2) | -1.1 (-1.7 to -0.4) | -0.08 (-0.17 to +0.02) |
+| Model, only to extend a date | Olist's dates | -2.3 (-3.1 to -1.6) | -29 (-38 to -23) | +2.4 (+1.8 to +3.0) | -1.1 (-1.5 to -0.7) | -0.09 (-0.17 to -0.02) |
+| Model, only to extend a date | Olist's dates plus 1 day | -1.4 (-2.0 to -0.8) | -20 (-29 to -13) | +1.4 (+0.8 to +2.0) | -0.6 (-1.0 to -0.3) | -0.07 (-0.14 to -0.02) |
+| Model, only to extend a date | Olist's dates plus 2 days | -0.8 (-1.4 to -0.2) | -12 (-22 to -4) | +0.4 (-0.2 to +1.0) | -0.4 (-0.6 to -0.1) | -0.06 (-0.11 to -0.02) |
+| Model, only to extend a date | Olist's dates plus 3 days | -0.2 (-0.7 to +0.3) | -3 (-14 to +6) | -0.6 (-1.2 to -0.0) | -0.1 (-0.3 to +0.1) | -0.06 (-0.10 to -0.03) |
+| Model, only to extend a date | Olist's dates plus 5 days | +0.9 (+0.3 to +1.4) | +18 (+7 to +30) | -2.6 (-3.2 to -2.0) | +0.3 (+0.1 to +0.6) | -0.07 (-0.10 to -0.03) |
+| Model, only to extend a date | Olist's dates plus days by state | -1.0 (-1.3 to -0.7) | -15 (-22 to -11) | +0.2 (-0.2 to +0.6) | -0.3 (-0.4 to -0.2) | -0.05 (-0.07 to -0.03) |
+| Model, only to extend a date | Quantile by customer state | -3.2 (-4.4 to -2.0) | -37 (-46 to -27) | +1.7 (+0.6 to +2.7) | -1.2 (-1.7 to -0.6) | -0.16 (-0.22 to -0.09) |
+| Model, only to extend a date | Quantile by route | -3.3 (-4.4 to -2.1) | -37 (-46 to -27) | +2.1 (+1.0 to +3.0) | -1.2 (-1.7 to -0.7) | -0.13 (-0.20 to -0.07) |
+| Checkout-safe model alone | Olist's dates | +1.3 (-0.3 to +2.8) | +17 (-5 to +40) | -1.2 (-2.4 to +0.2) | +0.3 (-0.4 to +0.9) | -0.02 (-0.11 to +0.08) |
+| Checkout-safe model alone | Olist's dates plus 1 day | +2.2 (+0.6 to +3.7) | +32 (+9 to +59) | -2.2 (-3.4 to -0.8) | +0.7 (+0.0 to +1.4) | +0.00 (-0.09 to +0.09) |
+| Checkout-safe model alone | Olist's dates plus 2 days | +2.9 (+1.2 to +4.4) | +45 (+19 to +74) | -3.2 (-4.4 to -1.8) | +1.0 (+0.3 to +1.7) | +0.01 (-0.07 to +0.10) |
+| Checkout-safe model alone | Olist's dates plus 3 days | +3.4 (+1.8 to +4.9) | +59 (+32 to +93) | -4.2 (-5.4 to -2.8) | +1.3 (+0.5 to +1.9) | +0.02 (-0.07 to +0.11) |
+| Checkout-safe model alone | Olist's dates plus 5 days | +4.5 (+2.8 to +6.1) | +95 (+63 to +140) | -6.2 (-7.4 to -4.8) | +1.7 (+1.0 to +2.4) | +0.01 (-0.10 to +0.10) |
+| Checkout-safe model alone | Olist's dates plus days by state | +2.7 (+1.3 to +3.9) | +41 (+21 to +63) | -3.3 (-4.3 to -2.3) | +1.0 (+0.5 to +1.6) | +0.02 (-0.06 to +0.09) |
+| Checkout-safe model alone | Model, only to extend a date | +3.6 (+2.5 to +4.7) | +65 (+47 to +89) | -3.5 (-4.3 to -2.7) | +1.3 (+0.8 to +1.9) | +0.08 (-0.00 to +0.15) |
+| Checkout-safe model alone | Quantile by customer state | +0.4 (+0.0 to +0.8) | +5 (+0 to +9) | -1.8 (-2.3 to -1.4) | +0.2 (-0.0 to +0.4) | -0.08 (-0.12 to -0.04) |
+| Checkout-safe model alone | Quantile by route | +0.4 (+0.0 to +0.7) | +4 (+0 to +7) | -1.5 (-1.9 to -1.1) | +0.2 (-0.0 to +0.4) | -0.06 (-0.10 to -0.02) |
 
-States with fewer than 300 orders in the final test are not shown. I tested separate corrections by state on development data. They did not improve the second design, so it has none.
+## Uncertainty
+
+- **Ranges** come from drawing whole weeks again 1,000 times, because orders in one week share the same traffic.
+- **Bad weeks come in runs.** Drawing runs of up to 8 weeks gives wider ranges. The pinball gain of the model over the simple rule then runs from -0.12 to -0.00.
+- **Single months:** leaving out any one month, the recommended rule cuts late orders by 1.8 to 2.3 points. Without Black Friday and February to March 2018 it is 1.5.
+- **Meeting the target:** the best estimate for the recommended rule is 5.8%, range 4.3% to 7.5%. It meets 6% in 63% of redrawn histories. That is likely, not certain.
+- **Few weeks.** No method can make 49 weeks tell more than they do. One more Black Friday could change the picture.
+
+## What a clean confirmation needs
+
+1. Rules, target and measures written down before the first order.
+2. New orders only, at least 13 weeks and one busy season.
+3. At least 45 days of waiting before the last orders are counted.
+4. One analysis on the planned date.
+
+## Reliability is not speed
+
+A new date changes a label. For the recommended rule, 1,439 late orders become on time, 0 become late, and 3,930 stay late. The parcels still take 13.0 days on average. A test checks that these counts equal the difference in late rates.
+
+| | Olist's dates plus 3 days | Model, only to extend a date | Checkout-safe model alone |
+|---|---|---|---|
+| Longer dates | 100% | 39% | 39% |
+| Shorter dates | 0% | 0% | 56% |
+| On time anyway, but a longer date | 92% | 34% | 34% |
+| Late, now on time | 1,439 | 1,574 | 1,600 |
+| On time, now late | 0 | 0 | 2,498 |
+
+## Regions
+
+The model, only to extend. States with fewer than 300 scored orders are not shown.
+
+| State | Orders | Late now | Late after | Change (95% range) | Severe | Days added: middle / 90% / 95% | Over 7 days | Over 14 days | Advice |
+|---|---|---|---|---|---|---|---|---|---|
+| SP | 28,657 | 4.4% | 3.4% | -1.0 (-1.5 to -0.7) | -0.3 | 0 / 5 / 7 | 4% | 0% | Test: clear drop, short extension |
+| RJ | 8,622 | 15.6% | 11.9% | -3.7 (-5.3 to -2.2) | -2.6 | 1 / 14 / 14 | 28% | 0% | Test and watch sales: clear drop, but dates grow by more than 2 days on average |
+| MG | 8,005 | 5.8% | 4.5% | -1.3 (-2.2 to -0.5) | -0.5 | 0 / 5 / 8 | 5% | 0% | Test: clear drop, short extension |
+| RS | 3,648 | 7.6% | 5.9% | -1.7 (-2.6 to -0.9) | -1.1 | 0 / 9 / 12 | 14% | 0% | Test and watch sales: clear drop, but dates grow by more than 2 days on average |
+| PR | 3,383 | 5.1% | 3.9% | -1.2 (-2.0 to -0.5) | -0.4 | 0 / 4 / 7 | 4% | 0% | Test: clear drop, short extension |
+| SC | 2,490 | 9.3% | 5.9% | -3.4 (-5.1 to -1.8) | -1.1 | 1 / 11 / 14 | 20% | 0% | Test and watch sales: clear drop, but dates grow by more than 2 days on average |
+| BA | 2,323 | 14.9% | 7.1% | -7.8 (-10.5 to -5.6) | -3.6 | 5 / 14 / 14 | 38% | 0% | Test and watch sales: clear drop, but dates grow by more than 2 days on average |
+| DF | 1,522 | 7.2% | 4.8% | -2.4 (-3.7 to -1.2) | -0.7 | 0 / 6 / 9 | 7% | 0% | Test: clear drop, short extension |
+| ES | 1,413 | 13.7% | 8.4% | -5.3 (-8.2 to -3.1) | -2.1 | 1 / 14 / 14 | 23% | 0% | Test and watch sales: clear drop, but dates grow by more than 2 days on average |
+| GO | 1,384 | 7.9% | 5.0% | -3.0 (-4.6 to -1.6) | -0.7 | 1 / 9 / 12 | 14% | 0% | Test and watch sales: clear drop, but dates grow by more than 2 days on average |
+| PE | 1,146 | 10.0% | 5.8% | -4.3 (-6.1 to -2.7) | -2.8 | 6 / 14 / 14 | 42% | 0% | Test and watch sales: clear drop, but dates grow by more than 2 days on average |
+| CE | 897 | 17.7% | 12.3% | -5.5 (-7.5 to -3.2) | -3.8 | 4 / 14 / 14 | 37% | 0% | Withhold: fewer than 1,000 orders |
+| MT | 643 | 7.0% | 5.4% | -1.6 (-2.9 to -0.6) | -0.5 | 0 / 7 / 10 | 10% | 0% | Withhold: fewer than 1,000 orders |
+| PA | 630 | 15.4% | 12.9% | -2.5 (-4.3 to -1.2) | -1.7 | 0 / 13 / 14 | 18% | 0% | Withhold: fewer than 1,000 orders |
+| MS | 519 | 11.0% | 8.3% | -2.7 (-4.8 to -1.1) | -0.6 | 0 / 9 / 13 | 14% | 0% | Withhold: fewer than 1,000 orders |
+| MA | 499 | 23.0% | 10.6% | -12.4 (-16.8 to -8.5) | -5.6 | 6 / 14 / 14 | 46% | 0% | Withhold: fewer than 1,000 orders |
+| PB | 358 | 10.6% | 5.6% | -5.0 (-7.5 to -2.8) | -2.2 | 5 / 13 / 14 | 34% | 0% | Withhold: fewer than 1,000 orders |
+| RN | 338 | 10.4% | 5.9% | -4.4 (-6.9 to -2.1) | -2.7 | 7 / 14 / 14 | 45% | 0% | Withhold: fewer than 1,000 orders |
+| PI | 337 | 18.4% | 9.8% | -8.6 (-12.7 to -4.5) | -3.0 | 1 / 14 / 14 | 29% | 0% | Withhold: fewer than 1,000 orders |
+
+**Rule for the advice:** "Test" needs at least 1,000 orders, a range that excludes no effect, and at most 2 days added on average. "Test and watch sales" is the same with more days. Everything else is "withhold". The limits are my assumptions.
+
+A rule that only extends dates cannot raise the late rate in any state. The model alone can, and does in 9 of 19.
 
 ## The monitor
 
-Each Monday it takes the parcels whose predicted middle date fell in the past week and counts those that had not arrived. The answer is known on that date, so nothing has to be waited for. It compares the share with eight earlier weeks, leaving out the latest two and any week in alarm.
+Each Monday it takes the parcels whose predicted middle date fell in the past week and counts those that had not arrived. It compares the share with eight earlier weeks, leaving out the latest two and any week in alarm. The second guarded design adds 10 days while it is on.
 
-| Period | Without monitor: late | With monitor: late | Without: pinball | With: pinball |
-|---|---|---|---|---|
-| March 2018 | 14.7% | 4.5% | 1.80 | 1.48 |
-| April to July 2018 | 2.0% | 1.8% | 1.13 | 1.19 |
-
-It helps in a disruption and costs a little afterwards. Overall the difference is -0.03 (range -0.14 to +0.07), which includes zero.
+In March 2018 this cut late orders from 14.7% to 4.5%. From April to July they went from 2.0% to 1.8%. Over all months the pinball gain is -0.16 (range -0.28 to -0.04), but its settings come from the early months. From March to July alone it is -0.03 (range -0.14 to +0.07).
 
 ## Features
 
@@ -78,21 +200,15 @@ It helps in a disruption and costs a little afterwards. Overall the difference i
 | Weekday | Clock | Yes | Never missing | Weekends delay the handover |
 | Seller's recent handling time | Deliveries in the 60 days before the month | Yes | Model handles it | Slow sellers stay slow |
 | Route's recent median and 90% time | Same, at least 20 orders | Yes | Model handles it | Captures present conditions |
-| **Shipping limit allowed to the seller** | Order item | **Doubtful** | Never missing | Left out of the checkout-safe model |
+| **Shipping limit allowed to the seller** | Order item | **Doubtful** | Never missing | Used by version 1 only |
 
-The shipping limit is doubtful because it moves with Olist's own promise. Within the same states and month, one more day of limit goes with 0.5 more days of promise (explained variance rises from 0.43 to 0.51). Approval, handover and delivery times are never used.
+The shipping limit moves with Olist's own promise. Within the same states and month, one more day of limit goes with 0.5 more days of promise (explained variance rises from 0.43 to 0.51). Approval, handover and delivery times are never used.
 
-## Uncertainty
-
-- **Rules:** whole weeks are drawn again 1,000 times, and both rules are compared on the same orders.
-- **States and distance:** the same method, for groups with at least 300 orders.
-- **Routes and sellers:** a beta-binomial model pulls small groups toward the average.
-- **Page filters:** Wilson ranges, which treat orders as independent. In bad weeks the true range is wider.
-- **10% to 90% range of the model:** asked for 80%, got 81.3%.
+The extend-only rule also needs Olist's own date at checkout. That is available, because the customer sees it.
 
 ## Sellers
 
-A flag means at least 95% certainty that the true rate is more than twice the average. Flags set with data up to March 2018 were checked on later orders: 20% missed deadlines against 6% for the others. The same sellers had 38% before, so expect part of any gain to come by itself. Between two four-month periods the ranking agrees well (0.69) for 173 sellers with enough orders in both, but only 6 of 13 flags repeat. Refresh the list often.
+A flag means at least 95% certainty that the true rate of missed deadlines is more than twice the average. Flags set with data up to March 2018 were checked on later orders: 20% missed deadlines against 6% for the others. The same sellers had 38% before, so expect part of any gain to come by itself. Only 6 of 13 flags repeat between two four-month periods. Refresh the list often.
 
 ## Repeat purchase
 
