@@ -2,35 +2,52 @@
 
 **To:** Director of Operations (a role assumed for this exercise)
 **From:** Avinaya Khadka
-**Decision needed:** approve a test of model-based delivery dates and a change to the review survey
+**Decision needed:** approve a pilot of 3 more days on the promised date, for half of the customers
+
+A two-page version with charts is in [executive-brief.pdf](executive-brief.pdf).
 
 ## The short version
 
-Do not shorten delivery promises now. A model can cut late orders by about 34%, but it does so by promising 1.6 more days on average. Test that trade with real customers before a rollout. Separately, stop asking for a review before the parcel arrives.
+Adding 3 days to today's dates would have cut late orders from 7.9% to 5.8% over eleven months. It is one setting. A model reaches about the same with fewer longer dates, but at our example costs it does not pay for itself. Neither makes a parcel arrive sooner. The open question is whether longer dates cost sales, and only a pilot can answer it.
 
-## What we know
+## What the data shows
 
-- 6.8% of 89,852 delivered orders came late, although the average promise was 12 days longer than the average delivery.
-- On 32,802 later orders, rules fixed in advance gave 4.8% late with 25.4 days promised. Olist's own dates gave 7.2% with 23.8.
-- In March 2018 parcels slowed down while promises became shorter. Late orders rose to 18.6%.
-- In 74% of late orders the seller had handed over in time, so work with sellers alone will not fix most delays.
-- 84% of customers with a late order had the survey by the day of arrival. Those reviews are 0.9 stars lower at the same delay.
+| Rule | Days promised | Late, all months | Before 15 Jan 2018 | Mar to Jul 2018 | Effort |
+|---|---|---|---|---|---|
+| Olist's dates | 24.5 | 7.9% | 7.3% | 7.2% | none |
+| Olist's dates plus 2 days | 26.5 | 6.4% | 5.8% | 5.8% | one setting |
+| **Olist's dates plus 3 days** | 27.5 | 5.8% | 5.3% | 5.2% | one setting |
+| **Model, only to extend a date** | 26.9 | 5.6% | 6.4% | 3.9% | model |
+| Checkout-safe model alone | 23.4 | 9.2% | 13.1% | 4.7% | model |
 
-## What we do not know
+- **The simple rule works in every period.** Late orders fall by 27% (range 25% to 29%).
+- **The model is better aimed.** Used only to extend dates, it leaves 61% of them unchanged and adds 2.4 days on average. Its late rate cannot be told apart from the simple rule.
+- **The model alone is a risk.** It also shortens dates. Before March it had 13.1% late orders, against 7.3% with today's dates.
+- **Most delays start after the seller ships.** In 74% of late orders the handover was on time.
 
-- Whether longer dates put buyers off. The data has no visits that ended without an order.
-- What a late order costs. The simulator needs your figures. With its example costs, the change would not pay for itself in the first year.
-- Whether late customers leave. The signs point that way, but the range includes no effect in most versions.
+## What it could be worth
+
+These are examples, not measured results. They assume 6,500 orders a month, BRL 25 for a missed promise, and savings on half of the rescued ones.
+
+| | Olist's dates plus 3 days | Model, only to extend a date |
+|---|---|---|
+| Promises rescued in a year | 1,654 | 1,809 |
+| Result in year one | about BRL +17,677 | about BRL -67,383 |
+| Pays only if a missed promise costs at least | BRL 4 | BRL 99 |
+
+The simple rule stops paying if it loses more than 1.1% of sales, at a margin of BRL 20 per order. That is a small loss, so sales must be measured.
 
 ## What I ask you to approve
 
 | Step | Why | Stop if |
 |---|---|---|
-| Run the model unseen for 8 weeks | Confirms the result on new orders | Its late rate is above Olist's own |
-| Test the dates on half of the customers | Measures sales as well as late orders | Sales fall below the agreed limit |
-| Move the survey to after arrival, for half of late orders | Cheap, and it can be undone in a day | Fewer customers answer |
+| Pilot 3 more days on half of the customers | Measures late orders and sales together | Conversion falls below the agreed limit |
+| Run the model unseen, only to extend dates | It must beat the simple rule on new orders | It does not after 8 weeks |
+| Send the survey after arrival, for half of the late orders | 84% of late customers are asked by the day of arrival | Clearly fewer customers answer |
 | Contact the 102 flagged sellers, with a comparison group | They have 33% of missed deadlines | No gain over the group not contacted |
 
-## Risks
+## What could go wrong
 
-The model did not foresee March 2018 (14.7% late). A monitor would have been in alarm then, but it had been since Black Friday, so it needs a person to judge it. Rates come from 2017 and 2018 and must be checked on current orders.
+- **It is a look back.** The rules were scored on months I had already seen. New orders may behave differently.
+- **Bad weeks.** The worst month still had 14.4% late orders. The rule meets the 6% target in the best estimate, not with certainty.
+- **Old data.** It covers 2017 and 2018. Check today's figures before setting the number of days.

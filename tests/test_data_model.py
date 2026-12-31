@@ -43,7 +43,7 @@ def test_missing_numbers_become_null():
 
 SHAPE = {
     "findings": {"orders": int, "late_rate": float, "late_rate_upper": float, "sql": dict},
-    "policy": {"settings": dict, "table": list, "states": list, "monitor": list, "policy_vs": dict},
+    "policy": {"settings": dict, "pilot_added_days": int, "tables": dict, "pairs": dict, "transitions": dict, "regions": dict, "sensitivity": dict, "caps": list, "monitor": list},
     "promise": {"curves": dict, "days_saved": float, "days_saved_ci": list, "checks": dict},
     "operations": {"slowdown": dict, "regions": dict, "sellers": dict, "limit_and_promise": dict},
     "customers": {"reviews": dict, "survey_timing": dict, "repeat": dict},
@@ -62,7 +62,7 @@ def test_json_has_the_expected_shape(name):
 
 def test_rates_are_between_0_and_1():
     p = json.loads((ROOT / "results/policy.json").read_text())
-    for r in p["table"]:
+    for r in [r for t in p["tables"].values() for r in t]:
         assert 0 <= r["late_ci"][0] <= r["late"] <= r["late_ci"][1] <= 1
         assert r["late"] + r["on_time"] == pytest.approx(1)
 

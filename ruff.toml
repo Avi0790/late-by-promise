@@ -1,4 +1,4 @@
-line-length = 700
+line-length = 1000
 extend-exclude = ["data"]
 [lint]
 select = ["E", "F", "I", "B", "UP"]

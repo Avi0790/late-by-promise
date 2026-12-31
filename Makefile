@@ -18,6 +18,7 @@ analysis:
 
 site:
 	$(PY) src/build.py
+	$(PY) src/brief.py
 
 lint:
 	ruff check .

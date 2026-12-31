@@ -7,4 +7,5 @@ statsmodels==0.15.0
 psycopg[binary]==3.3.11
 pytest==9.1.1
 playwright==1.63.0
+axe-playwright-python==0.1.10
 ruff==0.17.8

@@ -6,9 +6,12 @@ import pytest
 
 from business import DEFAULTS, scenario
 from db import ROOT, connect
+from decision import DEFAULTS as LIMITS
+from decision import choose, evaluate, frontier
+from registry import MODEL_ALONE, RECOMMENDED, RULES
 
 sync = pytest.importorskip("playwright.sync_api")
-VIEWS = ["story", "explore", "sellers", "simulator", "method"]
+VIEWS = ["story", "decide", "explore", "sellers", "simulator", "method"]
 
 
 @pytest.fixture(scope="module", params=[1280, 820, 390])
@@ -54,7 +57,7 @@ def test_chart_labels_stay_inside(page):
 
 
 def test_slider_matches_the_measured_curve(page):
-    show(page, "story")
+    show(page, "method")
     c = sorted(json.loads((ROOT / "results/promise.json").read_text())["curves"]["model"], key=lambda x: x["late"])
     a, b = next((a, b) for a, b in zip(c, c[1:]) if a["late"] <= 0.1 <= b["late"])
     page.locator("#r").fill("10")
@@ -72,11 +75,11 @@ def test_filters_match_the_database(page):
     page.locator("#fc").select_option(label="Rio de Janeiro")
     page.locator("#fs").select_option(label="São Paulo")
     with connect() as c:
-        n, late, days, v1 = c.execute("SELECT count(*), avg(is_late::int), avg(promised_days), avg((actual_days > v1_days)::int) FROM mart.delivery LEFT JOIN mart.policy_order USING (order_id) WHERE customer_state = 'RJ' AND seller_state = 'SP' AND purchased_at >= '2018-02-01' AND purchased_at < '2018-05-01'").fetchone()
+        n, late, days, alone = c.execute(f"SELECT count(*), avg(is_late::int), avg(promised_days), avg((actual_days > {MODEL_ALONE})::int) FROM mart.delivery LEFT JOIN mart.policy_order USING (order_id) WHERE customer_state = 'RJ' AND seller_state = 'SP' AND purchased_at >= '2018-02-01' AND purchased_at < '2018-05-01'").fetchone()
     assert number(page, "Orders") == f"{n:,}"
     assert number(page, "Late") == f"{100 * float(late):.1f}%"
     assert number(page, "Days promised") == f"{float(days):.1f}"
-    assert f"{100 * float(v1):.1f}%" in page.locator("#extable tr:nth-child(2)").inner_text()
+    assert f"{100 * float(alone):.1f}%" in page.locator(f"#extable tr:has-text('{RULES[MODEL_ALONE]['name']}')").inner_text()
     page.locator("#reset").click()
     assert number(page, "Orders") == f"{json.loads((ROOT / 'results/findings.json').read_text())['orders']:,}"
 
@@ -145,13 +148,15 @@ def test_seller_search_flag_and_detail(page):
     page.locator("#sf").uncheck()
 
 
-@pytest.mark.parametrize("change", [{}, {"orders_per_month": 20000, "implementation_cost": 5000}, {"policy_late": 0.12}, {"adoption": 0}, {"conversion_gain_per_month": -4000}, {"total_cost_override": 90.0}, {"implementation_cost": 0, "running_cost_per_month": 0}])
+CASES = [{}, {"orders_per_month": 20000, "implementation_cost": 50000, "running_cost_per_month": 900}, {"policy_late": 0.12}, {"adoption": 0}, {"sales_change": -0.02}, {"sales_change": 0.01, "margin_per_order": 0}, {"total_cost_override": 90.0}, {"realization": 0}, {"implementation_cost": 0}]
+
+
+@pytest.mark.parametrize("change", CASES)
 def test_simulator_uses_the_python_formulas(page, change):
-    x = {**DEFAULTS, "baseline_late": 0.0718, "policy_late": 0.0476, **change}
+    x = {**DEFAULTS, "baseline_late": 0.0791, "policy_late": 0.0579, **change}
     for effect, cost in ((1, 1), (0.5, 0.7), (1.2, 1.3)):
         got = page.evaluate("([x, e, c]) => scenario(x, e, c)", [x, effect, cost])
-        want = scenario(x, effect, cost)
-        for k, v in want.items():
+        for k, v in scenario(x, effect, cost).items():
             assert got[k] == (None if v is None else pytest.approx(v)), k
 
 
@@ -159,13 +164,69 @@ def test_simulator_form(page):
     show(page, "simulator")
     page.locator("#i_policy_late").fill("12")
     assert "Never" in page.locator("#simout").inner_text()
+    assert "Not possible" in page.locator("#simeven").inner_text()
     page.locator("#i_total").check()
     assert page.locator("#i_support_cost").is_disabled()
+    page.locator("#i_orders_per_month").fill("")
+    assert "NaN" not in page.locator('[data-view="simulator"]').inner_text()
     page.locator("#simreset").click()
-    assert page.locator("#i_support_cost").is_enabled()
+    page.locator("#simrule").select_option("extend_only")
+    assert page.locator("#i_implementation_cost").input_value() == str(RULES["extend_only"]["build_cost"])
+    page.locator("#simreset").click()
+    assert page.locator("#simrule").input_value() == RECOMMENDED
+    assert page.locator("#heat svg rect[data-t]").count() == 49
+
+
+LIMIT_CASES = [{}, {"max_late": 0.05}, {"confidence": "range"}, {"window": "early"}, {"window": "final", "priority": "late"}, {"max_cost": 5000, "priority": "late"}, {"priority": "days"}, {"max_state_increase": 0.05, "max_late": 0.2, "priority": "days"}, {"max_late": 0.0}, {"min_orders": 5000}]
+
+
+@pytest.mark.parametrize("change", LIMIT_CASES)
+def test_decision_view_uses_the_python_logic(page, change):
+    x = {**LIMITS, **change}
+    table = json.loads((ROOT / "results/policy.json").read_text())["tables"][x["window"]]
+    got = page.evaluate("x => { const t = D.tables[x.window], r = evaluate(t, x); return [r.map(v => [v.key, v.why, v.worse_states]), choose(r, x.priority), frontier(t)] }", x)
+    want = evaluate(table, x)
+    assert got[0] == [[r["key"], r["why"], r["worse_states"]] for r in want]
+    assert got[1] == choose(want, x["priority"])
+    assert got[2] == frontier(table)
+
+
+def test_decision_form(page):
+    show(page, "decide")
+    assert RULES[RECOMMENDED]["name"] in page.locator("#verdict h3").inner_text()
+    page.locator("#l_max_late").fill("0")
+    assert "No rule fits" in page.locator("#verdict h3").inner_text()
+    page.locator("#l_reset").click()
+    assert page.locator("#l_max_late").input_value() == "6"
+    assert page.locator("#checks tbody tr").count() == len(RULES)
+
+
+def test_order_labels_follow_the_chosen_rule(page):
+    show(page, "story")
+    for x in json.loads((ROOT / "results/policy.json").read_text())["transitions"]["all"]:
+        page.locator("#tr").select_option(x["rule"])
+        assert [c.replace(",", "") for c in page.locator("#matrix td").all_inner_texts()] == [str(x["matrix"][k]) for k in ("on_time_to_on_time", "on_time_to_late", "late_to_on_time", "late_to_late")]
+    page.locator("#tr").select_option(RECOMMENDED)
+
+
+def test_period_changes_the_first_chart(page):
+    show(page, "story")
+    before = page.locator("#rulesnote").inner_text()
+    page.locator("#rw").select_option("early")
+    assert page.locator("#rulesnote").inner_text() != before
+    page.locator("#rw").select_option("all")
+
+
+@pytest.mark.parametrize("view", VIEWS)
+def test_accessibility_scan(page, view):
+    """axe-core, WCAG A and AA rules. An automatic scan finds part of the problems, not all."""
+    axe = pytest.importorskip("axe_playwright_python.sync_playwright")
+    show(page, view)
+    found = axe.Axe().run(page, options={"runOnly": {"type": "tag", "values": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]}}).response["violations"]
+    assert [(v["id"], v["nodes"][0]["html"][:160]) for v in found] == []
 
 
 def test_tabs_work_with_the_keyboard(page):
     show(page, "story")
     page.locator('nav [data-go="story"]').press("ArrowRight")
-    assert page.locator('[data-view="explore"]').is_visible()
+    assert page.locator('[data-view="decide"]').is_visible()

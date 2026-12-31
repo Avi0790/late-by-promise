@@ -15,5 +15,7 @@
   "clean_level": true,
   "threshold": 3.0,
   "extra_days": 10
- }
+ },
+ "added_days": 2,
+ "extension_cap": 14
 }

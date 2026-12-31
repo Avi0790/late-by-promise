@@ -111,8 +111,17 @@ def test_seller_totals(own):
 
 def test_olist_side_of_the_final_test(own):
     d = own[1][own[1].bought >= "2018-03-01"]
-    o = next(r for r in load("policy")["table"] if r["key"] == "olist")
+    o = next(r for r in load("policy")["tables"]["final"] if r["key"] == "olist")
     assert (o["orders"], o["late"], o["promised_days"]) == (len(d), pytest.approx(d.late.mean()), pytest.approx(d.promised_days.mean()))
+
+
+def test_added_day_rules_from_the_raw_files(own):
+    """These rules need no model, so they can be checked completely without the project's code."""
+    d = own[1][own[1].bought >= "2017-09-01"]
+    row = {r["key"]: r for r in load("policy")["tables"]["all"]}
+    for k in (0, 1, 2, 3, 5):
+        r = row[f"olist_plus_{k}" if k else "olist"]
+        assert (r["orders"], r["late"], r["severe"], r["promised_days"]) == (len(d), pytest.approx((d.days_late > k).mean()), pytest.approx((d.days_late > k + 7).mean()), pytest.approx(d.promised_days.mean() + k))
 
 
 def test_generated_documents_match_the_results():

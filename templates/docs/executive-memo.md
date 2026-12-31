@@ -2,35 +2,48 @@
 
 **To:** Director of Operations (a role assumed for this exercise)
 **From:** Avinaya Khadka
-**Decision needed:** approve a test of model-based delivery dates and a change to the review survey
+**Decision needed:** approve a pilot of [[pilot_days]] more days on the promised date, for half of the customers
+
+A two-page version with charts is in [executive-brief.pdf](executive-brief.pdf).
 
 ## The short version
 
-Do not shorten delivery promises now. A model can cut late orders by about [[v_cut]], but it does so by promising [[v_more]] more days on average. Test that trade with real customers before a rollout. Separately, stop asking for a review before the parcel arrives.
+Adding [[pilot_days]] days to today's dates would have cut late orders from [[cur.all.late]] to [[rec.all.late]] over eleven months. It is one setting. A model reaches about the same with fewer longer dates, but at our example costs it does not pay for itself. Neither makes a parcel arrive sooner. The open question is whether longer dates cost sales, and only a pilot can answer it.
 
-## What we know
+## What the data shows
 
-- [[late]] of [[orders]] delivered orders came late, although the average promise was [[slack]] days longer than the average delivery.
-- On [[test_n]] later orders, rules fixed in advance gave [[v_late]] late with [[v_days]] days promised. Olist's own dates gave [[o_late]] with [[o_days]].
-- In March 2018 parcels slowed down while promises became shorter. Late orders rose to [[sl_slow]].
-- In [[after_share]] of late orders the seller had handed over in time, so work with sellers alone will not fix most delays.
-- [[sent_share]] of customers with a late order had the survey by the day of arrival. Those reviews are [[gap]] stars lower at the same delay.
+| Rule | Days promised | Late, all months | Before 15 Jan 2018 | Mar to Jul 2018 | Effort |
+|---|---|---|---|---|---|
+[[short_table]]
 
-## What we do not know
+- **The simple rule works in every period.** Late orders fall by [[rec_vs_cur.all.rel]] (range [[rec_vs_cur.all.rel_ci]]).
+- **The model is better aimed.** Used only to extend dates, it leaves [[cand.all.same]] of them unchanged and adds [[cand.all.extra]] days on average. Its late rate cannot be told apart from the simple rule.
+- **The model alone is a risk.** It also shortens dates. Before March it had [[alone.early.late]] late orders, against [[cur.early.late]] with today's dates.
+- **Most delays start after the seller ships.** In [[after_share]] of late orders the handover was on time.
 
-- Whether longer dates put buyers off. The data has no visits that ended without an order.
-- What a late order costs. The simulator needs your figures. With its example costs, the change would not pay for itself in the first year.
-- Whether late customers leave. The signs point that way, but the range includes no effect in most versions.
+## What it could be worth
+
+These are examples, not measured results. They assume [[bz_orders]] orders a month, BRL [[bz_cost]] for a missed promise, and savings on half of the rescued ones.
+
+| | [[rec.name]] | [[cand.name]] |
+|---|---|---|
+| Promises rescued in a year | [[rec.money.relabeled]] | [[cand.money.relabeled]] |
+| Result in year one | about BRL +[[rec.money.first]] | about BRL -[[cand.money.first]] |
+| Pays only if a missed promise costs at least | BRL [[rec.money.even]] | BRL [[cand.money.even]] |
+
+The simple rule stops paying if it loses more than [[rec.money.sales]] of sales, at a margin of BRL [[bz_margin]] per order. That is a small loss, so sales must be measured.
 
 ## What I ask you to approve
 
 | Step | Why | Stop if |
 |---|---|---|
-| Run the model unseen for 8 weeks | Confirms the result on new orders | Its late rate is above Olist's own |
-| Test the dates on half of the customers | Measures sales as well as late orders | Sales fall below the agreed limit |
-| Move the survey to after arrival, for half of late orders | Cheap, and it can be undone in a day | Fewer customers answer |
+| Pilot [[pilot_days]] more days on half of the customers | Measures late orders and sales together | Conversion falls below the agreed limit |
+| Run the model unseen, only to extend dates | It must beat the simple rule on new orders | It does not after 8 weeks |
+| Send the survey after arrival, for half of the late orders | [[sent_share]] of late customers are asked by the day of arrival | Clearly fewer customers answer |
 | Contact the [[flagged]] flagged sellers, with a comparison group | They have [[fl_missed]] of missed deadlines | No gain over the group not contacted |
 
-## Risks
+## What could go wrong
 
-The model did not foresee March 2018 ([[mar_w]] late). A monitor would have been in alarm then, but it had been since Black Friday, so it needs a person to judge it. Rates come from 2017 and 2018 and must be checked on current orders.
+- **It is a look back.** The rules were scored on months I had already seen. New orders may behave differently.
+- **Bad weeks.** The worst month still had [[rec.all.worst]] late orders. The rule meets the [[target]] target in the best estimate, not with certainty.
+- **Old data.** It covers 2017 and 2018. Check today's figures before setting the number of days.
