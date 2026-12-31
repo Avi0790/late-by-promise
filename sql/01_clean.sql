@@ -39,3 +39,6 @@ CREATE TABLE clean.postcodes AS
 SELECT geolocation_zip_code_prefix::int AS zip, percentile_cont(0.5) WITHIN GROUP (ORDER BY geolocation_lat::float8) AS lat, percentile_cont(0.5) WITHIN GROUP (ORDER BY geolocation_lng::float8) AS lng
 FROM raw.geolocation WHERE geolocation_lat::float8 BETWEEN -34 AND 6 AND geolocation_lng::float8 BETWEEN -74 AND -34 GROUP BY 1;
 ALTER TABLE clean.postcodes ADD PRIMARY KEY (zip);
+
+-- Fresh tables have no statistics yet. Without them the next file can pick a plan that runs for many minutes.
+ANALYZE clean.orders; ANALYZE clean.items; ANALYZE clean.payments; ANALYZE clean.reviews; ANALYZE clean.customers; ANALYZE clean.sellers; ANALYZE clean.products; ANALYZE clean.postcodes;

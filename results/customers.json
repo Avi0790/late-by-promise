@@ -1,0 +1,554 @@
+{
+ "reviews": {
+  "n": 89230,
+  "low_late": 0.636242282663107,
+  "low_on_time": 0.09372034071386523,
+  "odds_ratio": 16.468360144209313,
+  "or_ci": [
+   15.484748005502814,
+   17.514452656446398
+  ],
+  "adjusted_low_late": 0.6105023220266523,
+  "adjusted_low_on_time": 0.09437763815468488,
+  "share_of_low_from_late": 0.3283106595488204,
+  "delay_steps": [
+   {
+    "delay": "a_on_time",
+    "orders": 83237,
+    "raw": 0.09372034071386523,
+    "adjusted": 0.09425806106687765
+   },
+   {
+    "delay": "b_1",
+    "orders": 720,
+    "raw": 0.2125,
+    "adjusted": 0.19988929946262626
+   },
+   {
+    "delay": "c_2_3",
+    "orders": 924,
+    "raw": 0.43398268398268397,
+    "adjusted": 0.42083908035977624
+   },
+   {
+    "delay": "d_4_7",
+    "orders": 1626,
+    "raw": 0.6752767527675276,
+    "adjusted": 0.6593488821917326
+   },
+   {
+    "delay": "e_8_14",
+    "orders": 1405,
+    "raw": 0.8042704626334519,
+    "adjusted": 0.7878675343751141
+   },
+   {
+    "delay": "f_15",
+    "orders": 1318,
+    "raw": 0.7822458270106222,
+    "adjusted": 0.75497032469628
+   }
+  ],
+  "parts": [
+   {
+    "kind": "Customer state",
+    "name": "BA",
+    "orders": 3067,
+    "late_orders": 383,
+    "low_on_time": 0.11400894187779434,
+    "low_late": 0.6005221932114883
+   },
+   {
+    "kind": "Customer state",
+    "name": "CE",
+    "orders": 1212,
+    "late_orders": 174,
+    "low_on_time": 0.09441233140655106,
+    "low_late": 0.6839080459770115
+   },
+   {
+    "kind": "Customer state",
+    "name": "DF",
+    "orders": 1921,
+    "late_orders": 113,
+    "low_on_time": 0.09623893805309734,
+    "low_late": 0.7168141592920354
+   },
+   {
+    "kind": "Customer state",
+    "name": "ES",
+    "orders": 1863,
+    "late_orders": 205,
+    "low_on_time": 0.08866103739445115,
+    "low_late": 0.5609756097560976
+   },
+   {
+    "kind": "Customer state",
+    "name": "GO",
+    "orders": 1822,
+    "late_orders": 121,
+    "low_on_time": 0.10052910052910052,
+    "low_late": 0.628099173553719
+   },
+   {
+    "kind": "Customer state",
+    "name": "MA",
+    "orders": 680,
+    "late_orders": 120,
+    "low_on_time": 0.10892857142857143,
+    "low_late": 0.65
+   },
+   {
+    "kind": "Customer state",
+    "name": "MG",
+    "orders": 10553,
+    "late_orders": 493,
+    "low_on_time": 0.09612326043737575,
+    "low_late": 0.5963488843813387
+   },
+   {
+    "kind": "Customer state",
+    "name": "PA",
+    "orders": 886,
+    "late_orders": 100,
+    "low_on_time": 0.11704834605597965,
+    "low_late": 0.73
+   },
+   {
+    "kind": "Customer state",
+    "name": "PE",
+    "orders": 1490,
+    "late_orders": 145,
+    "low_on_time": 0.09293680297397769,
+    "low_late": 0.7034482758620689
+   },
+   {
+    "kind": "Customer state",
+    "name": "PR",
+    "orders": 4554,
+    "late_orders": 184,
+    "low_on_time": 0.09359267734553776,
+    "low_late": 0.5380434782608695
+   },
+   {
+    "kind": "Customer state",
+    "name": "RJ",
+    "orders": 11453,
+    "late_orders": 1415,
+    "low_on_time": 0.11097828252639969,
+    "low_late": 0.7307420494699647
+   },
+   {
+    "kind": "Customer state",
+    "name": "RS",
+    "orders": 5017,
+    "late_orders": 312,
+    "low_on_time": 0.0867162592986185,
+    "low_late": 0.6538461538461539
+   },
+   {
+    "kind": "Customer state",
+    "name": "SC",
+    "orders": 3310,
+    "late_orders": 278,
+    "low_on_time": 0.08937994722955145,
+    "low_late": 0.6007194244604317
+   },
+   {
+    "kind": "Customer state",
+    "name": "SP",
+    "orders": 37019,
+    "late_orders": 1505,
+    "low_on_time": 0.0871205721687222,
+    "low_late": 0.5714285714285714
+   },
+   {
+    "kind": "Category",
+    "name": "auto",
+    "orders": 3425,
+    "late_orders": 253,
+    "low_on_time": 0.09237074401008827,
+    "low_late": 0.6245059288537549
+   },
+   {
+    "kind": "Category",
+    "name": "baby",
+    "orders": 2532,
+    "late_orders": 201,
+    "low_on_time": 0.09137709137709138,
+    "low_late": 0.681592039800995
+   },
+   {
+    "kind": "Category",
+    "name": "bed_bath_table",
+    "orders": 8539,
+    "late_orders": 638,
+    "low_on_time": 0.12036451082141501,
+    "low_late": 0.6489028213166145
+   },
+   {
+    "kind": "Category",
+    "name": "computers_accessories",
+    "orders": 6090,
+    "late_orders": 387,
+    "low_on_time": 0.1167806417674908,
+    "low_late": 0.6175710594315246
+   },
+   {
+    "kind": "Category",
+    "name": "cool_stuff",
+    "orders": 3380,
+    "late_orders": 193,
+    "low_on_time": 0.07593347976153123,
+    "low_late": 0.6424870466321243
+   },
+   {
+    "kind": "Category",
+    "name": "electronics",
+    "orders": 2369,
+    "late_orders": 184,
+    "low_on_time": 0.09061784897025171,
+    "low_late": 0.6086956521739131
+   },
+   {
+    "kind": "Category",
+    "name": "furniture_decor",
+    "orders": 5768,
+    "late_orders": 418,
+    "low_on_time": 0.11476635514018692,
+    "low_late": 0.6220095693779905
+   },
+   {
+    "kind": "Category",
+    "name": "garden_tools",
+    "orders": 3262,
+    "late_orders": 218,
+    "low_on_time": 0.08278580814717477,
+    "low_late": 0.6330275229357798
+   },
+   {
+    "kind": "Category",
+    "name": "health_beauty",
+    "orders": 7771,
+    "late_orders": 577,
+    "low_on_time": 0.07534056157909369,
+    "low_late": 0.6308492201039861
+   },
+   {
+    "kind": "Category",
+    "name": "housewares",
+    "orders": 5098,
+    "late_orders": 270,
+    "low_on_time": 0.08864954432477216,
+    "low_late": 0.6370370370370371
+   },
+   {
+    "kind": "Category",
+    "name": "perfumery",
+    "orders": 2831,
+    "late_orders": 185,
+    "low_on_time": 0.07974300831443688,
+    "low_late": 0.6432432432432432
+   },
+   {
+    "kind": "Category",
+    "name": "sports_leisure",
+    "orders": 7001,
+    "late_orders": 466,
+    "low_on_time": 0.07498087222647284,
+    "low_late": 0.6545064377682404
+   },
+   {
+    "kind": "Category",
+    "name": "stationery",
+    "orders": 2074,
+    "late_orders": 135,
+    "low_on_time": 0.06343476018566271,
+    "low_late": 0.6518518518518519
+   },
+   {
+    "kind": "Category",
+    "name": "telephony",
+    "orders": 3804,
+    "late_orders": 277,
+    "low_on_time": 0.10660618089027502,
+    "low_late": 0.5631768953068592
+   },
+   {
+    "kind": "Category",
+    "name": "toys",
+    "orders": 3590,
+    "late_orders": 222,
+    "low_on_time": 0.07422802850356294,
+    "low_late": 0.6891891891891891
+   },
+   {
+    "kind": "Category",
+    "name": "watches_gifts",
+    "orders": 5047,
+    "late_orders": 367,
+    "low_on_time": 0.09807692307692308,
+    "low_late": 0.6512261580381471
+   },
+   {
+    "kind": "Order value",
+    "name": "highest quarter",
+    "orders": 22162,
+    "late_orders": 1679,
+    "low_on_time": 0.11707269442952692,
+    "low_late": 0.6575342465753424
+   },
+   {
+    "kind": "Order value",
+    "name": "lowest quarter",
+    "orders": 22417,
+    "late_orders": 1291,
+    "low_on_time": 0.07980687304742971,
+    "low_late": 0.6134779240898528
+   },
+   {
+    "kind": "Order value",
+    "name": "second quarter",
+    "orders": 22212,
+    "late_orders": 1502,
+    "low_on_time": 0.08619024625784645,
+    "low_late": 0.6344873501997337
+   },
+   {
+    "kind": "Order value",
+    "name": "third quarter",
+    "orders": 22439,
+    "late_orders": 1521,
+    "low_on_time": 0.09236064633330146,
+    "low_late": 0.63379355687048
+   }
+  ],
+  "distribution": [
+   {
+    "score": 1,
+    "late": 0.5499749707992658,
+    "on_time": 0.06680923147158115
+   },
+   {
+    "score": 2,
+    "late": 0.08626731186384115,
+    "on_time": 0.02691110924228408
+   },
+   {
+    "score": 3,
+    "late": 0.10795928583347239,
+    "on_time": 0.08162235544289198
+   },
+   {
+    "score": 4,
+    "late": 0.09844818955448023,
+    "on_time": 0.20463255523385032
+   },
+   {
+    "score": 5,
+    "late": 0.15735024194894043,
+    "on_time": 0.6200247486093925
+   }
+  ],
+  "coverage": {
+   "with_review_late": 0.976376669925057,
+   "with_review_on_time": 0.9943020283345677,
+   "median_days_to_answer_late": 1.4556018518518519,
+   "median_days_to_answer_on_time": 1.7026736111111112
+  }
+ },
+ "survey_timing": {
+  "median_days_after_promise": 2.0,
+  "sent_by_arrival_share": 0.8448189554480227,
+  "same_day": 519,
+  "missing_send_dates": 0,
+  "late_reviews": 5993,
+  "gap": -0.9349155764744631,
+  "ci": [
+   -1.1166538564625834,
+   -0.7531772964863428
+  ],
+  "n": 2039,
+  "low_score_gap": {
+   "gap": 0.26577482792171,
+   "ci": [
+    0.2143276552354413,
+    0.3172220006079786
+   ],
+   "n": 2039
+  },
+  "if_same_day_counts_as_after": {
+   "gap": -1.1071623691925152,
+   "ci": [
+    -1.3423721260106336,
+    -0.8719526123743967
+   ],
+   "n": 2039
+  },
+  "without_same_day": {
+   "gap": -1.517287564412169,
+   "ci": [
+    -1.772729116818745,
+    -1.2618460120055932
+   ],
+   "n": 1564
+  },
+  "only_2_to_4_days_late": {
+   "gap": -1.214991118649871,
+   "ci": [
+    -1.4199698411585964,
+    -1.0100123961411456
+   ],
+   "n": 1319
+  },
+  "by_day": [
+   {
+    "days_late": 1,
+    "sent_first": false,
+    "score": 3.687797147385103,
+    "reviews": 631
+   },
+   {
+    "days_late": 1,
+    "sent_first": true,
+    "score": 3.49438202247191,
+    "reviews": 89
+   },
+   {
+    "days_late": 2,
+    "sent_first": false,
+    "score": 3.8372093023255816,
+    "reviews": 129
+   },
+   {
+    "days_late": 2,
+    "sent_first": true,
+    "score": 2.9140401146131807,
+    "reviews": 349
+   },
+   {
+    "days_late": 3,
+    "sent_first": false,
+    "score": 3.8048780487804876,
+    "reviews": 82
+   },
+   {
+    "days_late": 3,
+    "sent_first": true,
+    "score": 2.3653846153846154,
+    "reviews": 364
+   },
+   {
+    "days_late": 4,
+    "sent_first": false,
+    "score": 4.085106382978723,
+    "reviews": 47
+   },
+   {
+    "days_late": 4,
+    "sent_first": true,
+    "score": 2.2413793103448274,
+    "reviews": 348
+   }
+  ]
+ },
+ "repeat": {
+  "days": 180,
+  "late": 0.01362088535754824,
+  "on_time": 0.01859068030524436,
+  "n_late": 2643,
+  "n_on_time": 49272,
+  "difference_ci": [
+   -0.008931761850656129,
+   0.0003353721948975187
+  ],
+  "odds_ratio": 0.7863597738863588,
+  "or_ci": [
+   0.5596812370900478,
+   1.1048462106781618
+  ],
+  "p_value": 0.16596766633478421,
+  "first_orders": 86846,
+  "sensitivity": {
+   "counting_canceled_orders_too": {
+    "days": 180,
+    "late": 0.01362088535754824,
+    "on_time": 0.018732748822860853,
+    "n_late": 2643,
+    "n_on_time": 49272,
+    "difference_ci": [
+     -0.00907521435674466,
+     0.00019427925999843977
+    ],
+    "odds_ratio": 0.7804476456597168,
+    "or_ci": [
+     0.5555188535607076,
+     1.0964497851182866
+    ],
+    "p_value": 0.15296985944951308
+   },
+   "from_purchase_instead_of_delivery": {
+    "days": 180,
+    "late": 0.024383708467309754,
+    "on_time": 0.028633296599191848,
+    "n_late": 3732,
+    "n_on_time": 51723,
+    "difference_ci": [
+     -0.008966305847556508,
+     0.001386783540419492
+    ],
+    "odds_ratio": 0.8778362850858725,
+    "or_ci": [
+     0.7047890703792474,
+     1.0933718694001693
+    ],
+    "p_value": 0.24478560763343726
+   },
+   "within_90_days": {
+    "days": 90,
+    "late": 0.007880069190851432,
+    "on_time": 0.011690620832715957,
+    "n_late": 5203,
+    "n_on_time": 67490,
+    "difference_ci": [
+     -0.006040353222472485,
+     -0.0009106693889262465
+    ],
+    "odds_ratio": 0.742993806225138,
+    "or_ci": [
+     0.5378601953699159,
+     1.026362985848488
+    ],
+    "p_value": 0.07152822456784
+   },
+   "within_270_days": {
+    "days": 270,
+    "late": 0.017101710171017102,
+    "on_time": 0.026222403667996105,
+    "n_late": 1111,
+    "n_on_time": 31843,
+    "difference_ci": [
+     -0.015509728986073064,
+     0.0004849816413894856
+    ],
+    "odds_ratio": 0.6544251490111257,
+    "or_ci": [
+     0.41277029496135653,
+     1.037555950333899
+    ],
+    "p_value": 0.0713610928099178
+   }
+  },
+  "survival": {
+   "people": 86824,
+   "came_back": 1770,
+   "hazard_ratio": 0.7780333512136792,
+   "ci": [
+    0.6173884983152296,
+    0.9804780899752246
+   ],
+   "p_value": 0.03341646250525292
+  },
+  "not_first_after_all": 3006
+ }
+}

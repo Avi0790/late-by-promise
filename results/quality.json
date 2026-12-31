@@ -1,0 +1,141 @@
+{
+ "base": {
+  "late_rate": 0.06831233584116102,
+  "promised_days": 24.88308551840805,
+  "actual_days": 12.817421982816187,
+  "low_score_late": 0.636242282663107,
+  "low_score_on_time": 0.09372034071386523
+ },
+ "checks": [
+  {
+   "problem": "Recorded deliveries almost stop after 31 August 2018",
+   "rows": 6351,
+   "share": 0.06601665228735071,
+   "handling": "Orders bought in August are left out of the analysis. Slow ones are missing, so the month looks better than it was.",
+   "severity": "High",
+   "late_rate_without": null,
+   "largest_change": null,
+   "status": "handled by the rule described"
+  },
+  {
+   "problem": "Shipped, promise passed, no delivery ever recorded",
+   "rows": 1050,
+   "share": 0.011550900970275682,
+   "handling": "Left out of the main late rate, because no arrival is known. An upper late rate counts them as late.",
+   "severity": "High",
+   "late_rate_without": null,
+   "largest_change": null,
+   "status": "handled by the rule described"
+  },
+  {
+   "problem": "Canceled or unavailable orders",
+   "rows": 1091,
+   "share": 0.011784402678764311,
+   "handling": "Left out. Results describe delivered orders only. Some may have been canceled because they were slow, and that cannot be seen.",
+   "severity": "Medium",
+   "late_rate_without": null,
+   "largest_change": null,
+   "status": "handled by the rule described"
+  },
+  {
+   "problem": "Orders with several sellers",
+   "rows": 1160,
+   "share": 0.012910118862128834,
+   "handling": "Kept. The source has one handover time per order, so no seller is held responsible. Seller results use one-seller orders.",
+   "severity": "Medium",
+   "late_rate_without": 0.06905921616380283,
+   "largest_change": 0.005160848368883933,
+   "status": "tested: changes a result"
+  },
+  {
+   "problem": "Handed to the carrier before payment was approved",
+   "rows": 1264,
+   "share": 0.014067577794595557,
+   "handling": "Kept. Approval time is not used in any result or model.",
+   "severity": "Low",
+   "late_rate_without": 0.06903869598591231,
+   "largest_change": 0.0007263601447512896,
+   "status": "tested: no result moves by more than half a percentage point"
+  },
+  {
+   "problem": "Delivered before it was handed over",
+   "rows": 19,
+   "share": 0.00021145884343142055,
+   "handling": "Kept for late rates. Late ones are marked 'cannot be attributed'.",
+   "severity": "Low",
+   "late_rate_without": 0.06832678414391148,
+   "largest_change": 9.87684578629272e-05,
+   "status": "tested: no result moves by more than half a percentage point"
+  },
+  {
+   "problem": "No handover time",
+   "rows": 1,
+   "share": 1.112941281218003e-05,
+   "handling": "Kept for late rates, left out of handover rates.",
+   "severity": "Low",
+   "late_rate_without": 0.06830196658913089,
+   "largest_change": 0.00010618195638567585,
+   "status": "tested: no result moves by more than half a percentage point"
+  },
+  {
+   "problem": "Distance unknown (postcode not in the map file)",
+   "rows": 451,
+   "share": 0.005019365178293193,
+   "handling": "Kept. The model accepts missing values. Left out of distance bands.",
+   "severity": "Low",
+   "late_rate_without": 0.06818715674321316,
+   "largest_change": 0.0006254706556629852,
+   "status": "tested: no result moves by more than half a percentage point"
+  },
+  {
+   "problem": "Product category unknown",
+   "rows": 1328,
+   "share": 0.014779860214575079,
+   "handling": "Kept under 'unknown'.",
+   "severity": "Low",
+   "late_rate_without": 0.06825267724007049,
+   "largest_change": 0.0009421809337072373,
+   "status": "tested: no result moves by more than half a percentage point"
+  },
+  {
+   "problem": "No review",
+   "rows": 622,
+   "share": 0.0069224947691759785,
+   "handling": "Left out of review results. Late orders lack a review more often.",
+   "severity": "Low",
+   "late_rate_without": 0.06716351003025889,
+   "largest_change": 0.0011488258109021293,
+   "status": "tested: no result moves by more than half a percentage point"
+  },
+  {
+   "problem": "More than one review for an order",
+   "rows": 521,
+   "share": 0.005798424075145795,
+   "handling": "The first answer is used: it is closest to the delivery.",
+   "severity": "Low",
+   "late_rate_without": 0.06839730888493356,
+   "largest_change": 0.00013659411811683952,
+   "status": "tested: no result moves by more than half a percentage point"
+  },
+  {
+   "problem": "Orders without items",
+   "rows": 775,
+   "share": 0.007793566034130791,
+   "handling": "Cannot be analyzed. None of them has the status 'delivered'.",
+   "severity": "Low",
+   "late_rate_without": null,
+   "largest_change": null,
+   "status": "handled by the rule described"
+  },
+  {
+   "problem": "Review score but no survey date",
+   "rows": 0,
+   "share": 0.0,
+   "handling": "Nothing to do.",
+   "severity": "None",
+   "late_rate_without": null,
+   "largest_change": null,
+   "status": "handled by the rule described"
+  }
+ ]
+}
