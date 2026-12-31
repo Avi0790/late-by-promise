@@ -27,7 +27,7 @@
 
 ## GitHub Actions
 
-Version 2 passed on GitHub on 31 December 2026, for the pull request and on `main`. Its first run failed: library versions were not fixed, and two tied sellers changed places. Both were corrected. This round has not run on GitHub yet.
+Version 2 passed on GitHub on 31 December 2026, for the pull request and on `main`. Its first run failed: library versions were not fixed, and two tied sellers changed places. Both were corrected. For this round, see the checks on its pull request.
 
 ## Not done
 
